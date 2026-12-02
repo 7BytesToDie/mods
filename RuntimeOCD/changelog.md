@@ -1,3 +1,17 @@
+# RuntimeOCD 1.1.0
+
+- New feature: The console command ocd suspects followed by a mod's name lists the mods whose patches or code acted on that mod's work, one line each, most severe first, with their severity counts and the kinds of conflict. It also counts the mod's own problems and the exceptions that involve it, and ends with the path of the mod's report. It works in a game that wrote no new report, and on a client for Harmony patches, failed code lookups and exceptions.
+- New feature: Each mod's report now starts with the other mods that acted on its work, most severe first, with each entry's kind, config file and id.
+- New feature: The full report is also written as full_report.html, a self-contained web page that any browser opens from disk. The summary points to it.
+- New feature: README.md now ships in the mod folder, with every setting, report file and console command.
+- Improved: Links in the reports are defined at the end of each file, so they read as names instead of folder paths in a plain text editor.
+- Improved: ocd report shows a short digest of the last report instead of the whole summary: entries by severity and kind, the mods with the most severe entries, and where the full report is.
+- Improved: ocd patches shows one line per game method, with the mods in the order their patches run, after a count per kind of overlap.
+- Improved: ocd exceptions shows one line per kind of exception, with how often it happened and the mods involved. The game log still explains each one.
+- Improved: Lists in the console show at most 15 lines, then how many more there are and where to find them.
+- Improved: report.json says whether each entry is a copy RuntimeOCD removed as identical.
+
+
 # RuntimeOCD 1.0.0
 
 - Improved: The mod folder is now RuntimeOCD instead of ___RuntimeOCD, since RuntimeOCD no longer needs to load early. Delete the old ___RuntimeOCD folder when updating: both folders have the same mod name, and the game loads the old one and ignores the new one.
