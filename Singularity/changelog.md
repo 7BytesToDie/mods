@@ -1,3 +1,9 @@
+# Singularity 7.0.1
+
+- Fixed: An sgop operation using modsetting() could fail to load when no game was running, such as when creating a world in the world editor. sgop now gets the setting from Gears the same way a cond does, so both always get the same value (see blocks.xml).
+- Improved: An sgop that uses modsetting() now requires Gears. Put such patches inside mod_loaded('Gears'), or loading stops with an error naming Gears (see blocks.xml).
+
+
 # Singularity 7.0.0
 
 - New feature: SG_IsFacing requirement, which passes when an entity is looking toward the other entity of the event (attributes target and cone, see blocks.xml).
