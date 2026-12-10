@@ -1,3 +1,9 @@
+# RuntimeOCD 2.0.0
+
+- 7DTD 3.5 compatibility: Built for the 7DTD 3.5 logging system. This version does not run on 3.4.
+- 7DTD 3.5 compatibility: Exception groups for errors the game logs together with a note (mod event errors, XML patch and config load failures) now show the exception's own message, followed by the game's note. Before, the note replaced the message (for example "Error while executing ModEvent" instead of "Method not found").
+
+
 # RuntimeOCD 1.1.0
 
 - New feature: The console command ocd suspects followed by a mod's name lists the mods whose patches or code acted on that mod's work, one line each, most severe first, with their severity counts and the kinds of conflict. It also counts the mod's own problems and the exceptions that involve it, and ends with the path of the mod's report. It works in a game that wrote no new report, and on a client for Harmony patches, failed code lookups and exceptions.
