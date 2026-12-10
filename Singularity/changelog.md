@@ -1,3 +1,9 @@
+# Singularity 8.0.0
+
+- 7DTD 3.5 compatibility: Rebuilt for 7DTD 3.5. This version does not run on 3.4.
+- 7DTD 3.5 compatibility: Fixed explosions throwing errors on 3.5 when Nonlethal Explosives is enabled (XFX enables it).
+
+
 # Singularity 7.0.1
 
 - Fixed: An sgop operation using modsetting() could fail to load when no game was running, such as when creating a world in the world editor. sgop now gets the setting from Gears the same way a cond does, so both always get the same value (see blocks.xml).
