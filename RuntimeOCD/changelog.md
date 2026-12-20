@@ -1,3 +1,14 @@
+# RuntimeOCD 2.1.0
+
+- New feature: Collision of resized entities now matches their size. The game multiplies an entity's collision by every new size on top of the size it already has. So a zombie resized more than once collides as if it were bigger or smaller than it looks. That covers size buffs, mods that give entities random sizes, and every resized entity on players who join a server. On by default (FixSetScaleColliders in settings.json). If another mod also patches how entities are resized, the fix steps aside and the game log names that mod.
+- New feature: Failed Patch entries (high). When a mod's Harmony patch class targets a method that is not there, the game log and the report name the mod and the patch. They also say that none of that class's patches were applied, nor the mod's classes after it, and that the rest of the mod's start-up code did not run.
+- New feature: Skipped Patch entries (info) name the mod behind Harmony's "Skipping optional patch" warning.
+- Improved: Missing Member entries name the getter or setter of a property instead of get_X or set_X. They also list members of another kind with the same name, such as a field where a property was asked for, and say when Harmony looked the member up as the target of a patch.
+- Improved: ocd lookups also lists failed and skipped patches.
+- Fixed: When an exception was wrapped and rethrown, as Harmony does when a patch fails, its group said no mod code was on the stack even when a mod had called it. The group now names that mod and the type it was rethrown as, and ocd suspects lists it for that mod.
+- Fixed: The same wrapped exception from a second mod was only counted in the first mod's group, so it never got a log line of its own.
+
+
 # RuntimeOCD 2.0.0
 
 - 7DTD 3.5 compatibility: Built for the 7DTD 3.5 logging system. This version does not run on 3.4.
