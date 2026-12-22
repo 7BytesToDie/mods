@@ -1,4 +1,4 @@
-# Sends changed descriptions to the Nexus mod pages. See nexus/nexus.py.
+# Sends changed descriptions and summaries to the Nexus mod pages. See nexus/nexus.py.
 name: Nexus pages
 
 on:
@@ -17,7 +17,7 @@ on:
         type: string
 
 permissions:
-  contents: write   # new description files, and the nexus-live branch
+  contents: write   # new text files, and the nexus-live branch
 
 concurrency:
   group: nexus-pages
@@ -60,9 +60,9 @@ jobs:
           if git -C ../live rev-parse -q --verify HEAD > /dev/null; then
             git push origin nexus-live
           fi
-          git add nexus/descriptions 2> /dev/null || true
+          git add nexus
           if ! git diff --cached --quiet; then
-            git commit -qm "Save descriptions from Nexus"
+            git commit -qm "Save page texts from Nexus"
             git pull -q --rebase origin main
             git push origin HEAD:main
           fi

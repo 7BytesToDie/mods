@@ -1,16 +1,18 @@
-"""Keeps the Nexus mod pages in step with the descriptions in this folder.
+"""Keeps the Nexus mod pages in step with the texts in this folder.
 
-descriptions/<id>.txt  one mod page each, in BBCode; ids and page links are in site/mods.json
+descriptions/<id>.txt  the full page text, in BBCode
+summaries/<id>.txt     the short text on mod tiles, plain, up to 350 characters
 footer.txt             put wherever a description says {{footer}}
 
-The nexus-live branch holds the text each page had when this script last read or
-changed it, exactly as Nexus stores it. A page that no longer matches was edited on the website, and is never
+The ids and page links are in site/mods.json. The nexus-live branch holds the texts
+each page had when this script last read or changed them, exactly as Nexus returned
+them. A text that no longer matches was edited on the website, and is never
 overwritten unless asked.
 
 Usage: nexus.py publish|overwrite|fetch LIVE_FOLDER [mod id]
-  publish    create missing description files, send changed ones
+  publish    create missing files, send changed ones
   overwrite  the same, but replace edits made on the website
-  fetch      bring edits made on the website into the description files
+  fetch      bring edits made on the website into the files
 """
 import difflib
 import html
@@ -27,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 API = os.environ.get("NEXUS_API", "https://api.nexusmods.com/v3")
 PAUSE = float(os.environ.get("NEXUS_PAUSE", "2"))
 FOOTER = "{{footer}}"
+SUMMARY_LIMIT = 350
 
 
 def tidy(text):
@@ -75,40 +78,62 @@ def call(method, path, body=None):
         time.sleep(PAUSE * 2 ** attempt)
 
 
+def one_line(text):
+    """Nexus collapses all whitespace in a summary."""
+    return " ".join(html.unescape(text).split()) + "\n"
+
+
 def page(mod):
+    """Returns the id for changing the page, and its texts as Nexus returns them."""
     game, number = re.fullmatch(r"https://www\.nexusmods\.com/([^/]+)/mods/(\d+)", mod["nexus"]).groups()
     data = call("GET", f"/games/{game}/mods/{number}")["data"]
-    if not (data.get("description") or "").strip():
-        raise RuntimeError("Nexus returned no description")
-    return data["id"], data["description"]
+    # Only the batch call returns the summary. It wants the game and mod numbers in one id.
+    uid = str(int(data["game_id"]) << 32 | int(data["game_scoped_id"]))
+    details = call("POST", "/mods/batch", {"mod_ids": [uid]})["data"]["mods"]
+    summary = next((row["summary"] for row in details if row["id"] == uid), "")
+    return data["id"], {"description": data["description"] or "", "summary": summary}
 
 
-def build(source, footer):
+def build_description(source, footer):
     text = tidy(source.replace(FOOTER, footer.strip()))
-    if not text.strip():
-        raise RuntimeError("the description file is empty")
     if marker := re.search(r"\{\{.*?\}\}", text):
         raise RuntimeError(f"unknown marker {marker.group()}")
     return text
+
+
+def build_summary(source, footer):
+    text = one_line(source)
+    if len(text) - 1 > SUMMARY_LIMIT:
+        raise RuntimeError(f"the summary has {len(text) - 1} characters, the limit is {SUMMARY_LIMIT}")
+    return text
+
+
+# For each text: its folder, the folder of its records, and how to read and build it.
+KINDS = {"description": ("descriptions", ".", decode, build_description),
+         "summary": ("summaries", "summaries", one_line, build_summary)}
 
 
 def diff(before, after, names):
     return "".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), *names, n=1))
 
 
-def sync(mod, mode, live_dir, footer):
+def sync(mod, kind, mode, live_dir, footer, number, stored):
     """Returns what happened, whether it needs attention, and a diff to show."""
-    source, record = HERE / "descriptions" / f"{mod['id']}.txt", live_dir / f"{mod['id']}.txt"
+    folder, records, plain, build = KINDS[kind]
+    source, record = HERE / folder / f"{mod['id']}.txt", live_dir / records / f"{mod['id']}.txt"
     text = read(source)
-    known = decode(record.read_text(encoding="utf-8")) if record.exists() else None
-    number, stored = page(mod)
-    live = decode(stored)
+    known = plain(record.read_text(encoding="utf-8")) if record.exists() else None
+    live = plain(stored)
     edited = known is not None and live != known
 
     if text is None or (mode == "fetch" and edited):
+        if not live.strip():
+            return "empty on Nexus", True, ""
         write(source, live.replace(footer.strip(), FOOTER))
         write(record, stored)
-        return "saved the live page to git", False, ""
+        return "saved the live text to git", False, ""
+    if not text.strip():
+        raise RuntimeError("the file is empty")
     wanted = build(text, footer)
     if live == wanted:
         write(record, stored)
@@ -118,15 +143,15 @@ def sync(mod, mode, live_dir, footer):
     if mode != "overwrite" and live != known:
         if wanted == known:
             return "edited on the website; run this workflow with 'fetch' to keep that", False, ""
-        return ("NOT sent: the page was edited on the website", True,
+        return ("NOT sent: it was edited on the website", True,
                 diff(known or wanted, live, ("last sent", "now on the website")))
 
-    call("PATCH", f"/mods/{number}", {"description": wanted.rstrip("\n")})
+    call("PATCH", f"/mods/{number}", {kind: wanted.rstrip("\n")})
     after = live
     for _ in range(5):
         time.sleep(PAUSE)
-        stored = page(mod)[1]
-        after = decode(stored)
+        stored = page(mod)[1][kind]
+        after = plain(stored)
         if after != live:
             break
     if after == live:
@@ -150,19 +175,29 @@ def main(mode, live_dir, only=""):
     footer = read(HERE / "footer.txt")
     rows, details, failed = [], [], False
     for mod in mods:
+        results, problem, live = [], "", None
         try:
-            result, attention, changes = sync(mod, mode, Path(live_dir), footer)
+            live = page(mod)
         except (RuntimeError, KeyError, TypeError, AttributeError) as error:
-            result, attention, changes = f"FAILED: {error}", True, ""
-        failed |= attention
-        print(f"{'::error::' if attention else ''}{mod['name']}: {result}")
-        rows.append(f"| [{mod['name']}]({mod.get('nexus', '')}) | {result.replace('|', '/')} |")
-        if changes:
-            print(changes)
-            details.append(f"### {mod['name']}\n\n~~~~diff\n{changes}~~~~\n")
+            problem = f"FAILED: {error}"
+        for kind in KINDS:
+            result, attention, changes = problem, True, ""
+            if live:
+                number, stored = live
+                try:
+                    result, attention, changes = sync(mod, kind, mode, Path(live_dir), footer, number, stored[kind])
+                except RuntimeError as error:
+                    result = f"FAILED: {error}"
+            failed |= attention
+            print(f"{'::error::' if attention else ''}{mod['name']}, {kind}: {result}")
+            results.append(result.replace("|", "/"))
+            if changes:
+                print(changes)
+                details.append(f"### {mod['name']}, {kind}\n\n~~~~diff\n{changes}~~~~\n")
+        rows.append(f"| [{mod['name']}]({mod.get('nexus', '')}) | {' | '.join(results)} |")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as out:
-            out.write("\n".join(["| Mod | Result |", "|---|---|", *rows, "", *details]) + "\n")
+            out.write("\n".join(["| Mod | Description | Summary |", "|---|---|---|", *rows, "", *details]) + "\n")
     return failed
 
 
