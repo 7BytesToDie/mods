@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BYTEBLAZAR mods</title>
+<meta name="description" content="Changelogs and downloads for BYTEBLAZAR's 7 Days to Die mods.">
+<meta property="og:title" content="BYTEBLAZAR mods">
+<meta property="og:description" content="Changelogs and downloads for BYTEBLAZAR's 7 Days to Die mods.">
+<meta name="theme-color" content="#2fe6f5">
+<meta name="claude:search" content="Website design for BYTEBLAZAR's 7 Days to Die mods. A glowing black-hole disk seen through a space helmet visor shows every release as a clickable segment, above a list of mods, their changelogs, a search console and a tool that shows what changed since your installed version. Dark, cyan and green. Also: mod portfolio, changelog site, release notes.">
+<link rel="icon" href="avatar.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--void:#020608;--plate:#0b1417;--plate2:#132126;--line:#263c44;--steel:#8fb4be;--ink:#e3eff1;--soft:#a9c0c6;--cyan:#2fe6f5;--green:#2df08a;--disk:linear-gradient(90deg,var(--cyan),#3df5d0 55%,var(--green));--head:Saira,"Arial Narrow",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-padding-top:24px;background:var(--plate)}
+body{margin:0;background:var(--plate);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--steel)}
+a:hover{text-decoration-color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px);font-weight:700;font-stretch:88%}
+p{margin:0}
+code{font:.88em var(--mono);color:#bdf6e4;overflow-wrap:anywhere}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* Visor: the disk, and everything that floats on the glass */
+#hero{position:relative;background:var(--void);height:max(640px,min(100svh,920px));overflow:clip;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.mod #hero{height:max(520px,min(74svh,680px))}
+#disk{position:absolute;inset:0;width:100%;height:100%}
+#hero.hot{cursor:pointer}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 57%,#cfeef40b 57.2%,#cfeef404 66%,transparent 66.2%,transparent 68%,#cfeef408 68.2%,transparent 71%)}
+nav{position:absolute;z-index:4;inset:0 0 auto;padding:18px 0 34px;background:linear-gradient(#020608e6 30%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:6px 26px}
+nav a{text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:12px;text-shadow:0 0 12px #000}
+nav a:hover{color:var(--green)}
+nav a:first-child{margin-right:auto;font:600 19px var(--mono);letter-spacing:.02em}
+nav img{width:46px;height:46px;border-radius:50%}
+.say{position:absolute;z-index:2;inset:0;pointer-events:none;display:flex;align-items:center}
+.say .wrap>*{max-width:470px}
+.say h1{font-size:clamp(50px,7.4vw,104px);font-weight:750;font-stretch:80%;letter-spacing:-.02em;max-width:none!important;text-shadow:0 0 40px #000}
+body:not(.mod) .say h1{font:600 clamp(44px,6vw,84px)/1.05 var(--mono);letter-spacing:-.035em}
+.mod .say h1{font-size:clamp(40px,5.6vw,78px);max-width:620px!important}
+.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin-top:16px;text-shadow:0 0 14px #000,0 0 4px #000}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go a{pointer-events:auto;font:650 17px var(--head);text-decoration:none;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:#1a2d34;color:var(--ink)}
+.go a:first-child{background:var(--disk);color:#00140f}
+.go a:hover{filter:brightness(1.2)}
+#read{margin-top:30px;min-height:104px;font-size:15px;line-height:1.45;color:var(--soft);text-shadow:0 0 10px #000,0 0 3px #000}
+#read b{display:block;font:650 20px/1.2 var(--head);color:var(--ink);margin-bottom:4px}
+#read a{pointer-events:auto;display:inline-block;padding:6px 0;color:var(--green);font-weight:500}
+#read small{display:block;font-size:14px;color:var(--steel);margin-top:2px}
+.rim{position:absolute;z-index:2;left:0;bottom:-1px;width:100%;height:clamp(60px,9vw,130px);pointer-events:none}
+
+/* Chin plate: the console */
+.chin{position:relative;z-index:5;margin-top:-58px;display:grid;justify-items:center;padding-inline:16px}
+.key{width:min(600px,100%);padding:9px;background:linear-gradient(90deg,#94bcc5,#4d7884 40%,#4b7763);clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,20px 100%)}
+.key label{display:flex;align-items:center;gap:12px;background:#050b0d;height:62px;padding:0 34px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,16px 100%);font:500 26px var(--mono);color:#a8cbd2}
+.key:focus-within{background:var(--disk)}
+.key input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:400 17px var(--mono);height:100%}
+.key input::placeholder{color:#7f9ba3;opacity:1}
+#hits{position:absolute;top:calc(100% + 6px);width:min(760px,100% - 32px);max-height:min(60vh,520px);overflow:auto;background:#050b0d;border:1px solid #3c5a64;box-shadow:0 30px 60px #000c}
+#hits a,#hits p{display:block;padding:13px 20px;text-decoration:none;font-size:15px;line-height:1.45;color:var(--soft);border-bottom:1px solid #15252b}
+#hits b{display:block;font:650 17px var(--head);color:var(--ink)}
+#hits a:hover,#hits a.on{background:#10262b}
+mark{background:none;color:var(--green)}
+
+section{padding-block:clamp(56px,8vw,104px)}
+.intro{max-width:62ch;margin-top:14px;color:var(--soft)}
+
+/* Mod list */
+#mods{padding-top:clamp(60px,7vw,90px)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 150px;gap:8px 40px;align-items:center;padding-block:24px;border-top:1px solid var(--line);text-decoration:none}
+.list{margin-top:38px;border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;inset:0 -50vw;background:var(--plate2);opacity:0;z-index:-1;transition:opacity .15s}
+.row:hover::before,.row:focus-visible::before{opacity:1}
+.list{isolation:isolate}
+.row h3{font-size:clamp(28px,3.5vw,42px);font-weight:700;font-stretch:84%}
+.row p{font-size:16px;line-height:1.45;color:var(--soft);margin-top:7px;max-width:52ch}
+.row small{font-size:14px;color:var(--steel);display:block;margin-top:5px}
+.bits{display:flex;align-items:flex-end;gap:3px;height:46px;direction:rtl}
+.bits i{flex:1 1 0;max-width:16px;background:var(--c);height:var(--h)}
+.ver{text-align:right;font:700 25px/1.1 var(--head)}
+.ver small{font:400 14px/1.4 "IBM Plex Sans",sans-serif}
+
+/* Latest */
+#latest{background:var(--void)}
+.feed{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.feed a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding-block:20px;border-top:1px solid var(--line);text-decoration:none}
+.feed time{font:400 14px/1.3 "IBM Plex Sans",sans-serif;color:var(--steel)}
+.feed time b{display:block;font:700 32px/1 var(--head);color:var(--ink)}
+.feed h3{font-size:22px;font-weight:650}
+.feed a:hover h3{color:var(--green)}
+.feed p{font-size:15px;line-height:1.5;color:var(--soft);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Quotes */
+.big{font:650 clamp(34px,6vw,76px)/1.06 var(--head);font-stretch:82%;letter-spacing:-.01em;max-width:17ch;margin-top:26px;text-wrap:balance}
+#said{background:linear-gradient(100deg,#06343c,#07382c)}
+blockquote{margin:0}
+#said cite{font-style:normal;display:inline-block;margin-top:14px;font-size:15px;color:#b9dcd8}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:64px}
+.duo blockquote p{font-size:19px;line-height:1.45}
+
+/* Mod page */
+.since{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:end;padding-bottom:34px}
+.since label{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 var(--head);font-stretch:88%}
+select{display:block;margin-top:14px;height:50px;width:min(330px,100%);padding:0 14px;background:#050b0d;color:var(--ink);border:1px solid #4d7884;font:500 17px "IBM Plex Sans",sans-serif}
+.sum{display:flex;gap:34px;flex-wrap:wrap}
+.sum div{font-size:15px;color:var(--soft)}
+.sum b{display:block;font:700 46px/1 var(--head);color:var(--ink)}
+.note{grid-column:1/-1;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px;border-top:1px solid var(--line)}
+.chips button{height:44px;padding:0 18px;border:1px solid #3c5a64;background:none;color:var(--ink);font:500 16px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--green)}
+.chips [aria-pressed=true]{background:var(--ink);color:#041013;border-color:var(--ink)}
+details{border-top:1px solid var(--line);scroll-margin-top:20px}
+summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding-block:20px;cursor:pointer;list-style:none;color:var(--steel);font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:30px;font-weight:700;color:var(--ink)}
+summary::after{content:"Open";margin-left:auto;color:var(--ink)}
+details[open]>summary::after{content:"Close"}
+summary:hover h3{color:var(--green)}
+.notes{padding-bottom:34px;display:grid;gap:12px}
+.notes>div{display:grid;grid-template-columns:130px minmax(0,72ch);gap:20px}
+.notes span{font:650 16px/1.7 var(--head)}
+.notes h4{font:650 21px/1.2 var(--head);margin:18px 0 2px}
+.new{color:var(--green)}.improved{color:var(--cyan)}.compat{color:#fff}.fixed,.removed{color:var(--steel)}
+footer{background:#020608;padding-block:52px 60px;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer img{width:84px;height:84px;border-radius:50%}
+footer p{flex:1 1 280px}
+footer a{padding-block:10px;color:var(--ink)}
+
+@media(max-width:860px){
+ .say{align-items:flex-end;padding-bottom:clamp(96px,17vw,140px)}
+ #hero{height:max(740px,min(100svh,900px))}.mod #hero{height:860px}
+ .say::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#020608d9 45%);z-index:-1}
+ #read{margin-top:16px;min-height:112px}.go{margin-top:16px}.lead{margin-top:10px}
+ .row{grid-template-columns:minmax(0,1fr) auto}.row .bits{grid-column:1/-1;height:34px}.row>div:first-child{grid-row:1}.ver{grid-row:1;grid-column:2;align-self:start}
+ .feed,.duo,.since{grid-template-columns:minmax(0,1fr)}
+ .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:520px){nav .wrap{gap:18px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="hero">
+ <canvas id="disk" role="img" aria-label="A glowing disk with one ring per mod and one segment per release. The same releases are listed below."></canvas>
+ <nav aria-label="Main"><div class="wrap">
+  <a href="#home"><img src="avatar.svg" alt="">BYTEBLAZAR</a>
+  <a href="#mods">Mods</a><a href="#latest" class="x">Latest</a>
+  <a href="https://discord.gg/WpVPJWj7Xk">Discord</a>
+  <a href="https://ko-fi.com/byteblazar" class="x">Ko-fi</a>
+ </div></nav>
+ <div class="say"><div class="wrap">
+  <h1 id="title">BYTEBLAZAR</h1>
+  <p class="lead" id="lead">Mods for 7 Days to Die. Smarter animals, walls that hit back, and sleep you have to earn.</p>
+  <div class="go" id="go"></div>
+  <div id="read" aria-live="polite">Loading the release history.</div>
+ </div></div>
+ <svg class="rim" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="rg"><stop offset="0" stop-color="#8fb4be"/><stop offset=".45" stop-color="#5b8590"/><stop offset="1" stop-color="#4b7763"/></linearGradient></defs>
+  <path d="M0 0Q720 205 1440 0V130H0Z" fill="#0b1417"/>
+  <path d="M0 0Q720 205 1440 0V13Q720 216 0 13Z" fill="url(#rg)"/>
+  <path d="M0 26Q720 227 1440 26" fill="none" stroke="#263c44" stroke-width="2"/>
+ </svg>
+</header>
+<div class="chin">
+ <div class="key"><label for="q"><span aria-hidden="true">&gt;_</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="search every release" aria-label="Search every release"></label></div>
+ <div id="hits" hidden></div>
+</div>
+
+<main id="home-view">
+ <section id="mods"><div class="wrap">
+  <h2>Pick a mod</h2>
+  <p class="intro">Bars show each release, oldest to newest. Taller means more changed.</p>
+  <div class="list" id="list"></div>
+ </div></section>
+ <section id="latest"><div class="wrap"><h2>Latest releases</h2><div class="feed" id="feed"></div></div></section>
+ <section id="said"><div class="wrap">
+  <h2 style="font-size:24px;font-weight:600">Actual release notes</h2>
+  <blockquote><p class="big">Why do I do this to myself? I need sleep. Good night.</p><cite><a href="#natural-selection-2-0-0">Natural Selection 2.0.0</a></cite></blockquote>
+  <div class="duo">
+   <blockquote><p>XML Loader missing xpath function workaround (mental note: remember to roll this back in 2.2 because Alloc said he already patched it)</p><cite><a href="#screamers-1-1-1-1">Screamers 1.1.1.1</a></cite></blockquote>
+   <blockquote><p>Rolled back conditional I added in 1.1.1.1 as a workaround for the temporarily missing xpath function (I forgot to this long ago)</p><cite><a href="#screamers-1-1-1-4">Screamers 1.1.1.4</a></cite></blockquote>
+   <blockquote><p>Refactored code to simplify the implementation of patches for alternative 24-hour cycle settings (yes, I don't want to have to update these ever - sue me)</p><cite><a href="#7-days-of-insomnia-1-2-0-0">7 Days of Insomnia 1.2.0.0</a></cite></blockquote>
+  </div>
+ </div></section>
+</main>
+
+<main id="mod-view" hidden><section><div class="wrap">
+ <div class="since">
+  <div><label for="have">Which version do you have?</label><select id="have"></select></div>
+  <div class="sum" id="sum"></div>
+  <p class="note" id="note"></p>
+ </div>
+ <div class="chips" id="chips" role="group" aria-label="Kind of change"></div>
+ <div id="log"></div>
+</div></section></main>
+
+<footer><div class="wrap">
+ <img src="avatar.svg" alt="BYTEBLAZAR's helmet, with a blazar reflected in the visor">
+ <p>Changelogs come straight from the public repo. Downloads live on Nexus and ModsFire.</p>
+ <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a>
+</div></footer>
+
+<script src="site.js"></script>
+</body>
+</html>

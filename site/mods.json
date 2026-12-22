@@ -1,0 +1,16 @@
+[
+{"dir":"AdvancedSkyManager","id":"advanced-sky-manager","name":"Advanced Sky Manager","tag":"Fixes astronomically overlooked astronomical nonsense... and then some.","needs":"singularity"},
+{"dir":"HostileArchitecture","id":"hostile-architecture","name":"Hostile Architecture","tag":"Makes breaking blocks painfully realistic (for enemies, not players)."},
+{"dir":"ByteblazarsScreamers","id":"screamers","name":"Screamers","tag":"Makes screamers more... interesting."},
+{"dir":"XFX","id":"xfx","name":"XFX","tag":"Stun grenades, Flash Thunder shells, deafness, and explosions that can knock you down and injure you.","needs":"singularity","nexus":"https://www.nexusmods.com/7daystodie/mods/8362"},
+{"dir":"ByteblazarsRWGTweaks","id":"rwg-tweaks","name":"RWG Tweaks","tag":"Configurable tweaks for random world generation: POIs, traders, player spawns, biomes."},
+{"dir":"RuntimeOCD","id":"runtimeocd","name":"RuntimeOCD","tag":"Reports where mods break each other's XML or stop a config file from loading, and fixes the clashes that have a clear fix."},
+{"dir":"NaturalSelection","id":"natural-selection","name":"Natural Selection","tag":"Animals behave more like real animals.","needs":"singularity","nexus":"https://www.nexusmods.com/7daystodie/mods/8528"},
+{"dir":"7DaysOfInsomnia","id":"7-days-of-insomnia","name":"7 Days of Insomnia","tag":"The only sleeping mod that doesn't want you to sleep. Also the fanciest one as of 2024."},
+{"dir":"Singularity","id":"singularity","name":"Singularity","tag":"The core mod the others build on.","nexus":"https://www.nexusmods.com/7daystodie/mods/8361"},
+{"dir":"NoBlurryTextures","id":"no-blurry-textures","name":"No Blurry Textures","tag":"Keeps textures sharp by making the textures of other mods streamable and giving the game the texture memory it needs."},
+{"dir":"OlfactoryScreamers","id":"olfactory-screamers","name":"Olfactory Screamers","tag":"Introduces a new system for spawning screamers based on smell."},
+{"dir":"NoGlowingAnimals","id":"no-glowing-animals","name":"No Glowing Animals","tag":"Removes the weird saran wrap from animals.","needs":"singularity"},
+{"dir":"NotSoEmpty","id":"not-so-empty","name":"Not So Empty","tag":"Fewer empty containers when loot abundance is low, and special containers are now affected by Loot Abundance too."},
+{"dir":"BetterLighting","id":"better-lighting","name":"Better Lighting","tag":"My take on world lighting."}
+]
