@@ -1,0 +1,68 @@
+# Sends changed descriptions to the Nexus mod pages. See nexus/nexus.py.
+name: Nexus pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["nexus/**", ".github/workflows/nexus.yml"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "publish: send changes. fetch: bring website edits into git. overwrite: send, replacing website edits."
+        type: choice
+        options: [publish, fetch, overwrite]
+        default: publish
+      mod:
+        description: "Only this mod (its id in site/mods.json). Empty: all."
+        type: string
+
+permissions:
+  contents: write   # new description files, and the nexus-live branch
+
+concurrency:
+  group: nexus-pages
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+
+      - name: Get the last known state of the pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git ls-remote --heads origin nexus-live)" ]]; then
+            git fetch --depth=1 origin nexus-live:nexus-live
+            git worktree add ../live nexus-live
+          else
+            git worktree add --orphan -b nexus-live ../live
+          fi
+
+      - name: Sync the pages
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          MODE: ${{ inputs.mode || 'publish' }}
+          MOD: ${{ inputs.mod }}
+        run: python3 nexus/nexus.py "$MODE" ../live ${MOD:+"$MOD"}
+
+      # Also after a failure: other pages may have been sent.
+      - name: Save the state of the pages
+        if: always()
+        run: |
+          set -euo pipefail
+          git -C ../live add -A
+          git -C ../live diff --cached --quiet || git -C ../live commit -qm "Record the live pages"
+          if git -C ../live rev-parse -q --verify HEAD > /dev/null; then
+            git push origin nexus-live
+          fi
+          git add nexus/descriptions 2> /dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "Save descriptions from Nexus"
+            git pull -q --rebase origin main
+            git push origin HEAD:main
+          fi
