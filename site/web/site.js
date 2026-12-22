@@ -201,7 +201,7 @@ let W = 0, H = 0, R = 1, focused = -1, hover = null, mouse = null, px = 0, py = 
 function focus(i) { focused = i; flare = 1; }
 function goal() {
   const wide = W > 860, m = focused >= 0;
-  const x = wide ? W * (m ? 0.74 : 0.71) : W / 2, y = wide ? H * 0.45 : H * (m ? 0.21 : 0.33);
+  const x = wide ? W * (m ? 0.74 : 0.735) : W / 2, y = wide ? H * 0.45 : H * (m ? 0.21 : 0.33);
   const base = wide ? Math.min(W * 0.32, H * 0.50) : m ? Math.min(W * 0.46, 175) : Math.min(W * 0.60, H * 0.36);
   // A chosen mod's ring is scaled to the same size on screen, whichever ring it is.
   return {x, y, k: m ? base * 0.86 / ringR(focused) : base, f: m ? 1 : 0};

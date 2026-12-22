@@ -18,9 +18,9 @@
 <meta name="claude:search" content="Website design for BYTEBLAZAR's 7 Days to Die mods. A glowing black-hole disk seen through a space helmet visor shows every release as a clickable segment, above a list of mods, their changelogs, a search console and a tool that shows what changed since your installed version. Dark, cyan and green. Also: mod portfolio, changelog site, release notes.">
 <link rel="icon" href="avatar.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Goldman:wght@700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wdth,wght@75..125,400..800&display=swap">
 <style>
-:root{color-scheme:dark;--void:#020608;--plate:#0b1417;--plate2:#132126;--line:#263c44;--steel:#8fb4be;--ink:#e3eff1;--soft:#a9c0c6;--cyan:#2fe6f5;--green:#2df08a;--disk:linear-gradient(90deg,var(--cyan),#3df5d0 55%,var(--green));--head:Saira,"Arial Narrow",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+:root{color-scheme:dark;--void:#020608;--plate:#0b1417;--plate2:#132126;--line:#263c44;--steel:#8fb4be;--ink:#e3eff1;--soft:#a9c0c6;--cyan:#2fe6f5;--green:#2df08a;--disk:linear-gradient(90deg,var(--cyan),#3df5d0 55%,var(--green));--head:Saira,"Arial Narrow",sans-serif;--name:Goldman,Saira,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-padding-top:24px;background:var(--plate)}
 body{margin:0;background:var(--plate);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
@@ -44,14 +44,14 @@ nav{position:absolute;z-index:4;inset:0 0 auto;padding:18px 0 34px;background:li
 nav .wrap{display:flex;align-items:center;gap:6px 26px}
 nav a{text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:12px;text-shadow:0 0 12px #000}
 nav a:hover{color:var(--green)}
-nav a:first-child{margin-right:auto;font:600 19px var(--mono);letter-spacing:.02em}
+nav a:first-child{margin-right:auto;font:700 17px var(--name);letter-spacing:.06em}
 nav .tip{padding:0 18px;background:var(--disk);color:#00140f;font:650 17px var(--head);text-shadow:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 nav .tip:hover{color:#00140f;filter:brightness(1.2)}
 nav img{width:46px;height:46px;border-radius:50%}
 .say{position:absolute;z-index:2;inset:0;pointer-events:none;display:flex;align-items:center}
 .say .wrap>*{max-width:470px}
 .say h1{font-size:clamp(50px,7.4vw,104px);font-weight:750;font-stretch:80%;letter-spacing:-.02em;max-width:none!important;text-shadow:0 0 40px #000}
-body:not(.mod) .say h1{font:600 clamp(44px,6vw,84px)/1.05 var(--mono);letter-spacing:-.035em}
+body:not(.mod) .say h1{font:700 clamp(33px,3.85vw,64px)/1.1 var(--name);letter-spacing:.07em;white-space:nowrap}
 .mod .say h1{font-size:clamp(40px,5.6vw,78px);max-width:620px!important}
 .lead{font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin-top:16px;text-shadow:0 0 14px #000,0 0 4px #000}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -183,12 +183,13 @@ footer a{padding-block:10px;color:var(--ink)}
  .say{align-items:flex-end;padding-bottom:clamp(96px,17vw,140px)}
  #hero{height:max(740px,min(100svh,900px))}.mod #hero{height:860px}
  .say::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#020608d9 45%);z-index:-1}
+ body:not(.mod) .say h1{font-size:min(10vw,66px)}
  #read{margin-top:16px;min-height:112px}.go{margin-top:16px}.lead{margin-top:10px}
  .row{grid-template-columns:minmax(0,1fr) auto}.row .bits{grid-column:1/-1;height:34px}.row>div:first-child{grid-row:1}.row .ver{grid-row:1;grid-column:2;align-self:start}
  .feed,.duo,.since,#about .wrap{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:17px;gap:8px}nav .tip{padding:0 14px}.throw{padding:14px 16px 16px 98px;font-size:27px;white-space:nowrap}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
+@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:13px;gap:8px}nav img{width:40px;height:40px}.say .go{gap:8px}.say .go a{padding:0 12px;font-size:clamp(15px,4.2vw,17px)}nav .tip{padding:0 14px}.throw{padding:14px 16px 16px 98px;font-size:27px;white-space:nowrap}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
