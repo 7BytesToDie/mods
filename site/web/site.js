@@ -136,7 +136,7 @@ function route(initial) {
     if (r) requestAnimationFrame(() => $('r-' + r.id).scrollIntoView());
     else scrollTo(0, 0);
   } else {
-    if (['mods', 'latest'].includes(hash)) $(hash).scrollIntoView();
+    if (['mods', 'latest', 'about'].includes(hash)) $(hash).scrollIntoView();
     else if (!initial) scrollTo(0, 0);
   }
 }

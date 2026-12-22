@@ -124,6 +124,11 @@ blockquote{margin:0}
 .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:64px}
 .duo blockquote p{font-size:19px;line-height:1.45}
 
+/* About */
+#about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:26px 64px;align-items:start}
+#about .bio{display:grid;gap:18px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--soft);max-width:62ch}
+#about .bio p:first-child{color:var(--ink)}
+
 /* Ko-fi */
 #tip{background:var(--void);padding-block:clamp(44px,6vw,72px)}
 #tip .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
@@ -169,7 +174,7 @@ footer a{padding-block:10px;color:var(--ink)}
  .say::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#020608d9 45%);z-index:-1}
  #read{margin-top:16px;min-height:112px}.go{margin-top:16px}.lead{margin-top:10px}
  .row{grid-template-columns:minmax(0,1fr) auto}.row .bits{grid-column:1/-1;height:34px}.row>div:first-child{grid-row:1}.row .ver{grid-row:1;grid-column:2;align-self:start}
- .feed,.duo,.since{grid-template-columns:minmax(0,1fr)}
+ .feed,.duo,.since,#about .wrap{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:17px;gap:8px}nav .tip{padding:0 14px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
@@ -181,7 +186,7 @@ footer a{padding-block:10px;color:var(--ink)}
  <canvas id="disk" role="img" aria-label="A glowing disk with one ring per mod and one segment per release. The same releases are listed below."></canvas>
  <nav aria-label="Main"><div class="wrap">
   <a href="#home"><img src="avatar.svg" alt="">BYTEBLAZAR</a>
-  <a href="#mods" class="x">Mods</a><a href="#latest" class="x">Latest</a>
+  <a href="#mods" class="x">Mods</a><a href="#latest" class="x">Latest</a><a href="#about" class="x">About</a>
   <a href="https://discord.gg/WpVPJWj7Xk">Discord</a>
   <a href="https://ko-fi.com/byteblazar" class="tip">Ko-fi</a>
  </div></nav>
@@ -217,6 +222,16 @@ footer a{padding-block:10px;color:var(--ink)}
   <div id="older"></div>
  </div></section>
  <section id="latest"><div class="wrap"><h2>Latest releases</h2><div class="feed" id="feed"></div></div></section>
+ <section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div class="bio">
+   <p>Freelance developer with experience in security, webdev, parsers, reverse engineering, and probably other stuff I can't even remember right now.</p>
+   <p>Creating mods on and off since ~2009. Quality over quantity is my motto.</p>
+   <p>Full-time cat parent.</p>
+   <p>If it seems like I went MIA, you can safely assume I'm consumed researching or developing something <a href="https://xkcd.com/974/">unnecessarily complicated</a>.</p>
+   <p>That, or I'm truly dead. Don't hesitate to reach out if that's your suspicion.</p>
+  </div>
+ </div></section>
  <section id="said"><div class="wrap">
   <h2 style="font-size:24px;font-weight:600">Actual release notes</h2>
   <blockquote><p class="big">Why do I do this to myself? I need sleep. Good night.</p><cite><a href="#natural-selection-2-0-0">Natural Selection 2.0.0</a></cite></blockquote>
