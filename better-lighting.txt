@@ -1,0 +1,44 @@
+[quote][size=5][color=#3c78d8][b]Update 2026-11-27[/b][/color]: I recommend everyone playing 7DTD 3.4+ to try [url=https://www.nexusmods.com/7daystodie/mods/3287]Torch[/url]'s new Global Illumination and software Ray Tracing options instead of this.
+<br />
+<br />Better Lighting remains an effective tweak to the game's own lighting system that comes at no performance cost, is server-side, and has no requirements, but the visual quality of true Global Illumination in Torch is above and beyond anything that could ever be achieved via a few XML tweaks, and Laydor spent untold hours optimizing it to the point even my potato PC can run it at acceptable framerates. 
+<br />
+<br />Do yourselves a favor and check it out.[/size][/quote]
+<br />
+<br />[center][size=1][youtube]DsiwTCjnMx0[/youtube]
+<br />
+<br />[color=#d9d2e9][font=Impact][size=6]Recommendations[/size][/font][/color]
+<br />
+<br />[size=4]Lower Brightness in the game's Video settings to 0% (or close) to enjoy truly dark nights. Moonlight was not touched, so it's not pitch black, you can still (barely) see at night.
+<br />[img]https://i.ibb.co/rf5jhwF9/brightness-0.png[/img]
+<br />
+<br />If you install the optional Reshade preset, turn off SSAO. The included Glamayre Fast Effects shader looks better and performs better, so this actually improves performance.
+<br />[img]https://i.ibb.co/bMZ5B6fm/ssao-off.png[/img]
+<br />
+<br />Goes great with some of [url=https://next.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads]my other mods[/url]﻿. if survival and horror are your thing, they might be right up your alley.
+<br />
+<br />[font=Impact][color=#d9d2e9][size=6]Compatibility Notes[/size][/color][/font][/size]
+<br />
+<br />[size=4]I've been using this since V1, and it works the same in V2 and V3. Likely works in earlier versions of the game too, but it will most likely look way too dark.
+<br />Not compatible with other mods that mess with world lighting.
+<br />If you install this and it somehow looks off, make sure none of your other mods are touching worldglobal.xml.[/size][/size][/center]
+<br />[center][size=4]Important note regarding [url=https://www.nexusmods.com/7daystodie/mods/8518]Rainstorm[/url]: With Rainstorm 1.0.2, I still recommend setting Brightness to 0% (or close), but with Rainstorm 1.1.0, setting brightness too low will lead to pitch black nights. I [i]might[/i] work on a client-side approach when using both mods sometime in the future, but no promises.[/size][size=1] [/size]
+<br />
+<br />
+<br />[line]
+<br />[size=1][color=#d9d2e9][font=Impact][size=6]Installation[/size][/font][/color][/size]
+<br />
+<br />[left][list]
+<br />[*][size=1][size=4]Download the zip file(s) manually.[/size][/size][/*]
+<br />[*][size=1][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
+<br />[*][size=1][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
+<br />[/list][size=1]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size][/left]
+<br />[line]
+<br />
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />

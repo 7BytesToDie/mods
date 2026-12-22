@@ -1,0 +1,78 @@
+[center][img]https://s7.gifyu.com/images/SeJy9.gif[/img][/center]
+<br />[left][color=#6fa8dc][size=6][b]What this mod is[/b][/size][/color]
+<br />[size=4]A sleeping system aiming to be realistic, immersive, and fun, mainly for those who seek to enhance the survival aspects of the game.[/size]
+<br />
+<br />[color=#6fa8dc][size=6][b]What this mod is not[/b][/size][/color]
+<br />[size=4]Simply a quick way to skip the night, which is something you may be after if you mostly enjoy the looter-shooter/sandbox aspects of the game. While skipping the night [i]is[/i] possible with this mod, there are better mods for that out there if that's all you care about.[/size]
+<br />
+<br />[color=#ff7700][size=6][b]Important notes about time-skipping in V1.5.0.0+[/b][/size][/color]
+<br />[size=4]Time-skipping supports up to 12 players. Servers with a [b]Max Players[/b] setting ([i]ServerMaxPlayerCount[/i]) of 13 or more will not skip time when players sleep.
+<br />
+<br />If you play solo and want time to be skipped when you sleep, set [b]Server Enabled[/b] to [b]Offline[/b], as seen in the image.[/size]
+<br />
+<br />[center][size=4][img]https://i.ibb.co/gcBTFHX/7doi-offline.png[/img][/size][/center]
+<br />[size=4]If your group is smaller than 13 people and you want time to be skipped, set [b]Max Players[/b] (or [i]ServerMaxPlayerCount [/i]in dedicated servers) to the size of your group, otherwise [b][color=#ff0000]less time will be skipped than you expect.[/color][/b][/size]
+<br />
+<br />[center][size=4][img]https://i.ibb.co/rG2xsP80/7doi-onlinex2.png[/img]
+<br />[img]https://i.ibb.co/b56Pws7g/7doi-serverconfig.png[/img][/size][/center]
+<br />
+<br />
+<br />
+<br />[color=#6fa8dc][size=6][b]Features[/b][/size][/color]
+<br />[list]
+<br />[*][size=4]([color=#ff7700][b]New![/b][/color]) Time is gradually skipped when you sleep, and the amount of time skipped this way is dynamically adjusted based on the maximum number of players in that server. [color=#00ff00]This is now the default behavior. No need to install an optional patch for this anymore.[/color][/size][/*]
+<br />[*][size=4]([color=#ff7700][b]New![/b][/color]) Effects are dynamically adjusted to your chosen 24-hour cycle. [color=#00ff00]No need to install separate patches for this anymore either.[/color][/size][/*]
+<br />[*][size=4]Server-side.[/size][/*]
+<br />[*][size=4]EAC-friendly.[/size][/*]
+<br />[*][size=4]Designed with multiplayer in mind (but works the same in single player).[/size][/*]
+<br />[*][size=4]Not overpowered or punishing, and has built-in mechanisms against abuse that don't hinder the gameplay otherwise.[/size][/*]
+<br />[*][size=4]Realistic but prioritizing fun over realism.[/size][/*]
+<br />[*][size=4]Designed to be as compatible as possible with other mods out of the box.[/size][/*]
+<br />[*][size=4]Sleep helps you recover from injuries and infections, not just regular damage, with limitations, at the cost of a little hunger and thirst.[/size][/*]
+<br />[*][size=4]You cannot see and your hearing is impaired while you sleep.[/size][/*]
+<br />[*][size=4]You can sleep on bedrolls, beds, couches, mattresses, and other types of blocks might be added in the future. Beds from other mods are also supported.[/size][/*]
+<br />[*][size=4]Sleeping on good quality beds increases the healing rates.[/size][/*]
+<br />[*][size=4]Random chance of snoring attracts nearby zombies to your location. Nearby players can also hear the snoring, and get ready for the consequences...[/size][/*]
+<br />[*][size=4]Integrates with the new challenge system from A22/1.0, adding 10 new sleep-related challenges (see pictures)[/size][/*]
+<br />[*][size=4]Implements sleep as a new need system with its own rules, but it is fairly forgiving.[/size][/*]
+<br />[*][size=4]Adds new sleep-related status effects, including an Alertness buff that triggers whenever you get attacked (simulating a fight-or-flight response), Sleep Deprivation, Severe Sleep Deprivation, Insomnia, a Refreshed status (after uninterrupted sleep), and more ([size=4]see pictures for more info)[/size].[/size][/*]
+<br />[*][size=4]Uses various visual and sound effects for immersion.[/size][/*]
+<br />[*][size=4]Adds 2 new items: Sedatives and Stimulants. You can find them in loot and traders, or craft them at the chemistry table.[/size][/*]
+<br />[*][size=4]I went ahead and translated my ridiculous ingame descriptions into all 12 languages supported by the game. Translations are by no means great but hey, I am only human... (for now). Gern geschehen, de nada, de rien, prego, どういたしまして, 천만에요, nie ma za co, Пожалуйста, rica ederim, 不客气, 不客氣. [/size][/*]
+<br />[/list]
+<br />
+<br />[center][font=Arial][color=#00ff00][b]This video shows the first version of the mod (1.0.0.0b). Numerous things have been improved since.[/b][/color][/font][youtube]wx-3twK7vRs[/youtube][/center]
+<br />[color=#6fa8dc][b][size=6]How to Use[/size][/b][/color]
+<br />[list]
+<br />[*][size=4]Stand on top of a bed or bedroll, stay still, and then crouch to begin trying to sleep.[/size][/*]
+<br />[*][size=4]While you are trying to sleep (counting sheep), you can cancel at any time by moving around or standing up.[/size][/*]
+<br />[*][size=4]Once you fall asleep, you will not be able to move around, but you will be able to use your inventory and other menus. Standing up at this stage will not wake you up. Your character will have to wake up on their own, which can take as little as 20 seconds or as much as 100, depending on your general health.[/size][/*]
+<br />[*][size=4]Getting attacked, getting diarrhea (when the sound plays during Dysentery), or getting too hungry or too thirsty, will wake[size=4] up [/size]the character before they get enough sleep.[/size][/*]
+<br />[*][size=4]Once your character wakes up, they will get a Refreshed status (green bed icon), which indicates how many seconds will be added to all attempts to fall asleep until that status ends. This is a measure against abuse of the sleeping system and it's also somewhat realistic, because it's generally not so easy to fall asleep again once you already got some sleep.[/size][/*]
+<br />[/list]
+<br />[color=#6fa8dc][b][size=6]Known Issues[/size][/b][/color]
+<br />[list]
+<br />[*][size=4][b](1.0b336 /1.1b4)[/b] [size=4]If you want the new challenges added by this mod to load correctly[/size], you need to start a new game after installing this. It's not a bug in this mod, it's a bug in the game itself (the Fun Pimps have to fix this, not I). The rest of the mod works fine even if you don't.[/size][/*]
+<br />[*][size=4]Compatibility issues are very unlikely as of v1.4.0.1, but still possible. I highly recommend to install [url=https://www.nexusmods.com/7daystodie/mods/6920]RuntimeOCD[/url]﻿, which can automatically solve the most likely compatibility issues between this and other mods.[/size][/*]
+<br />[*][size=4]If you set ServerMaxPlayerCount (the max number of players) to a higher value than the number of actual players that will play in the server, time skipped when players sleep will be less than you expect. It's recommended to limit the max number of players to the actual number of people playing, or otherwise set it to 13 or higher to disable time skipping altogether. This is by design, as it allows the mod to remain server-side and EAC-friendly.[/size][/*]
+<br />[/list][/left]
+<br />[size=1]
+<br />[size=6][b][color=#6fa8dc]Installation[/color][/b][/size][/size]
+<br />[list]
+<br />[*][size=1][size=4]Download the zip file(s) manually.[/size][/size][/*]
+<br />[*][size=1][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
+<br />[*][size=1][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
+<br />[/list][size=1]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size]
+<br />
+<br />[line]
+<br />[center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />
+<br />
+<br />

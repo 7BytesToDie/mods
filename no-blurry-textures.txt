@@ -1,0 +1,27 @@
+[size=5]Tired of seeing random blurry textures as you play?
+<br />
+<br />So was I, until I figured out how to disable Unity's Texture Streaming altogether, which is the cause.
+<br />
+<br />Then I played around some more and found a more stable and performant approach by tweaking its memory budget.[/size]
+<br />
+<br />[size=1][size=2][color=#ff0000][b]Disclaimer[/b][/color]: this mod will not do miracles. In my tests, it performed great, even in mid-range hardware, but depending on *your* hardware and setup, you are bound to see a decrease in performance and/or stability while using it. As long as you don't add way too many mods with new assets, stay away from unoptimized mods, eat veggies, exercise regularly, and get good sleep, everything should be fine. Proud of you for reading the fine print, by the way![/size][/size]
+<br />
+<br />[center][line]
+<br />[font=Impact][size=6]Installation[/size][/font]
+<br />[left][list]
+<br />[*][size=4]Download the zip file(s) manually.[/size][/*]
+<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/*]
+<br />[*][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+<br />[/list]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/left]
+<br />[line]
+<br />
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url]
+<br />
+<br />[/center]
+<br />
