@@ -72,14 +72,15 @@ def main(repo, target):
     shutil.copytree(HERE / "web", target, dirs_exist_ok=True)
     mods = json.loads((HERE / "mods.json").read_text(encoding="utf-8"))
     folders = {norm(path.parent.name): path.parent for path in sorted(repo.glob("*/changelog.md"))}
-    # A mod that mods.json does not list yet still gets a page.
-    for name in folders.keys() - {norm(mod["dir"]) for mod in mods}:
+    # mods.json sets the order on the site; "main" mods come first and larger.
+    # A mod that it does not list yet still gets a page.
+    for name in sorted(folders.keys() - {norm(mod.get("dir", "")) for mod in mods}):
         folder = folders[name].name
         mods.append({"dir": folder, "id": re.sub(r"[^a-z0-9]+", "-", folder.lower()).strip("-"),
                      "name": re.sub(r"(?<=[a-z])(?=[A-Z])", " ", folder), "tag": ""})
     when, releases = dates(repo), []
     for mod in mods:
-        folder = folders.get(norm(mod["dir"]))
+        folder = folders.get(norm(mod.get("dir", "")))
         if not folder:
             continue
         info_file = folder / "releases.json"

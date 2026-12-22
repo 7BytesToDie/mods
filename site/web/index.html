@@ -72,6 +72,24 @@ section{padding-block:clamp(56px,8vw,104px)}
 .intro{max-width:62ch;margin-top:14px;color:var(--soft)}
 
 /* Mod list */
+#stars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+#stars a{position:relative;display:flex;flex-direction:column;padding:26px 28px 28px;text-decoration:none;background:linear-gradient(165deg,#15282e,#0f1b1f 70%);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);transition:background-color .2s}
+#stars a:hover{background:linear-gradient(165deg,#1f434b,#12282a 70%)}
+#stars a:focus-visible{outline-offset:-4px}
+#stars svg{width:min(230px,72%);align-self:center;margin-bottom:18px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#stars a:hover svg{transform:rotate(24deg) scale(1.04)}
+#stars h3{font-size:clamp(29px,2.9vw,40px);font-weight:700;font-stretch:80%}
+#stars p{margin-top:10px;font-size:17px;line-height:1.45;color:var(--soft)}
+#stars a>small{margin-top:8px;font-size:14px;color:var(--steel)}
+#stars .ver{margin-top:auto;padding-top:20px;text-align:left}
+#stars .ver small{display:block;margin-top:4px;color:var(--steel)}
+.next{margin-top:clamp(56px,7vw,92px)}
+.small{font-size:clamp(26px,3vw,34px)}
+#older{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:26px}
+#older a{padding-block:16px;border-top:1px solid var(--line);text-decoration:none}
+#older h3{font-size:20px;font-weight:650;line-height:1.2}
+#older a:hover h3{color:var(--green)}
+#older p{font-size:15px;line-height:1.45;color:var(--soft);margin-top:4px}
 #mods{padding-top:clamp(60px,7vw,90px)}
 .row{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) 150px;gap:8px 40px;align-items:center;padding-block:24px;border-top:1px solid var(--line);text-decoration:none}
 .list{margin-top:38px;border-bottom:1px solid var(--line)}
@@ -135,15 +153,17 @@ footer p{flex:1 1 280px}
 footer a{padding-block:10px;color:var(--ink)}
 
 @media(max-width:860px){
+ #stars{grid-template-columns:minmax(0,1fr)}#older{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #stars a{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:0 18px;align-items:start}#stars svg{grid-column:2;grid-row:1/4;width:112px;margin:0}#stars a>:not(svg){grid-column:1}#stars p{font-size:16px}
  .say{align-items:flex-end;padding-bottom:clamp(96px,17vw,140px)}
  #hero{height:max(740px,min(100svh,900px))}.mod #hero{height:860px}
  .say::before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#020608d9 45%);z-index:-1}
  #read{margin-top:16px;min-height:112px}.go{margin-top:16px}.lead{margin-top:10px}
- .row{grid-template-columns:minmax(0,1fr) auto}.row .bits{grid-column:1/-1;height:34px}.row>div:first-child{grid-row:1}.ver{grid-row:1;grid-column:2;align-self:start}
+ .row{grid-template-columns:minmax(0,1fr) auto}.row .bits{grid-column:1/-1;height:34px}.row>div:first-child{grid-row:1}.row .ver{grid-row:1;grid-column:2;align-self:start}
  .feed,.duo,.since{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media(max-width:520px){nav .wrap{gap:18px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
+@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:18px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -158,12 +178,14 @@ footer a{padding-block:10px;color:var(--ink)}
  </div></nav>
  <div class="say"><div class="wrap">
   <h1 id="title">BYTEBLAZAR</h1>
-  <p class="lead" id="lead">Mods for 7 Days to Die. Smarter animals, walls that hit back, and sleep you have to earn.</p>
+  <p class="lead" id="lead">Mods for 7 Days to Die. Animals with instincts, textures that stay sharp, and a tool that tells you which mod broke what.</p>
   <div class="go" id="go"></div>
   <div id="read" aria-live="polite">Loading the release history.</div>
  </div></div>
  <svg class="rim" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="rg"><stop offset="0" stop-color="#8fb4be"/><stop offset=".45" stop-color="#5b8590"/><stop offset="1" stop-color="#4b7763"/></linearGradient></defs>
+  <defs><linearGradient id="seg" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#16d8ff"/><stop offset=".45" stop-color="#3df5f5"/><stop offset="1" stop-color="#1fd65f"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#eaffff"/><stop offset=".34" stop-color="#74f4ff"/><stop offset=".6" stop-color="#12b8f2" stop-opacity=".45"/><stop offset="1" stop-color="#0891c8" stop-opacity="0"/></radialGradient></defs>
   <path d="M0 0Q720 205 1440 0V130H0Z" fill="#0b1417"/>
   <path d="M0 0Q720 205 1440 0V13Q720 216 0 13Z" fill="url(#rg)"/>
   <path d="M0 26Q720 227 1440 26" fill="none" stroke="#263c44" stroke-width="2"/>
@@ -176,9 +198,14 @@ footer a{padding-block:10px;color:var(--ink)}
 
 <main id="home-view">
  <section id="mods"><div class="wrap">
-  <h2>Pick a mod</h2>
+  <h2>Start with these</h2>
+  <div id="stars"></div>
+  <h2 class="next">Then change the game</h2>
   <p class="intro">Bars show each release, oldest to newest. Taller means more changed.</p>
   <div class="list" id="list"></div>
+  <h2 class="next small">Smaller and older mods</h2>
+  <p class="intro">Mostly outdated, or on their way to being replaced by the bigger mods.</p>
+  <div id="older"></div>
  </div></section>
  <section id="latest"><div class="wrap"><h2>Latest releases</h2><div class="feed" id="feed"></div></div></section>
  <section id="said"><div class="wrap">

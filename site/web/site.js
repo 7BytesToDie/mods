@@ -13,9 +13,9 @@ catch { $('read').textContent = 'The release history did not load. Reload the pa
 
 const mods = data.mods, all = data.releases, byId = {}, byRelease = {};
 const byDir = {};
-for (const m of mods) { byId[m.id] = m; byDir[m.dir.toLowerCase()] = m; m.ring = -1; m.rel = all.filter(r => r.m === m.id); }
-// Mods with the fewest releases take the inner rings, so segments stay about the same size.
-const rings = mods.filter(m => m.rel.length).sort((a, b) => a.rel.length - b.rel.length);
+for (const m of mods) { byId[m.id] = m; if (m.dir) byDir[m.dir.toLowerCase()] = m; m.ring = -1; m.rel = all.filter(r => r.m === m.id); }
+// The order in mods.json: the most important mod gets the outermost ring.
+const rings = mods.filter(m => m.rel.length).reverse();
 rings.forEach((m, i) => { m.ring = i; });
 for (const r of all) {
   r.id = r.m + '-' + r.v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -33,13 +33,24 @@ const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const mix = t => `rgb(${47 - 2 * t | 0},${230 + 10 * t | 0},${245 - 107 * t | 0})`;
 
 /* ---------- Home ---------- */
-$('list').innerHTML = [...mods].sort((a, b) => (b.rel[0]?.d || '').localeCompare(a.rel[0]?.d || '')).map(m => {
-  const uses = mods.filter(x => x.needs === m.id).map(x => x.name);
-  const extra = m.needs ? `Needs ${byId[m.needs].name}` : uses.length ? `Needed by ${uses.join(', ')}` : '';
-  return `<a class="row" href="#${m.id}"><div><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${extra ? `<small>${esc(extra)}</small>` : ''}</div>
+const needs = m => {
+  const uses = mods.filter(x => x.needs === m.id && x.main).map(x => x.name);
+  const text = m.needs ? `Needs ${byId[m.needs].name}` : uses.length ? `Needed by ${uses.join(' and ')}` : '';
+  return text && `<small>${esc(text)}</small>`;
+};
+const version = m => m.rel.length ? `${esc(m.rel[0].v)}<small>${day(m.rel[0].d)}<br>${count(m.rel.length, 'release')}</small>` : '';
+// The mod's own ring from the disk, newest release first from the top.
+const ring = m => {
+  const n = m.rel.length || 24, step = 360 / n, at = a => `${(100 + 78 * Math.sin(a * TAU / 360)).toFixed(1)} ${(100 - 78 * Math.cos(a * TAU / 360)).toFixed(1)}`;
+  const arcs = Array.from({length: n}, (_, i) => `<path d="M${at(i * step + 1.4)}A78 78 0 0 1 ${at((i + 1) * step - 1.4)}" opacity="${m.rel[i] ? (.2 + .8 * m.rel[i].w ** 1.6).toFixed(2) : .22}"/>`);
+  return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="url(#halo)"/><g fill="none" stroke="url(#seg)" stroke-width="22">${arcs.join('')}</g></svg>`;
+};
+const main = mods.filter(m => m.main);
+$('stars').innerHTML = main.slice(0, 3).map(m => `<a href="#${m.id}">${ring(m)}<h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${needs(m)}${m.rel.length ? `<div class="ver">${esc(m.rel[0].v)}<small>${day(m.rel[0].d)}, ${count(m.rel.length, 'release')}</small></div>` : ''}</a>`).join('');
+$('list').innerHTML = main.slice(3).map(m => `<a class="row" href="#${m.id}"><div><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${needs(m)}</div>
   <div class="bits" aria-hidden="true">${m.rel.map((r, i) => `<i style="--h:${r.w * 100 | 0}%;--c:${mix(1 - i / m.rel.length)}"></i>`).join('')}</div>
-  <div class="ver">${m.rel.length ? `${esc(m.rel[0].v)}<small>${day(m.rel[0].d)}<br>${count(m.rel.length, 'release')}</small>` : '<small>No changelog yet</small>'}</div></a>`;
-}).join('');
+  <div class="ver">${version(m)}</div></a>`).join('');
+$('older').innerHTML = mods.filter(m => !m.main).map(m => `<a href="#${m.id}"><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p></a>`).join('');
 const recent = all.filter(r => r.d).sort((a, b) => b.d.localeCompare(a.d));
 $('feed').innerHTML = recent.slice(0, 8).map(r =>
   `<a href="#${r.id}"><time datetime="${r.d}"><b>${day(r.d, {day: 'numeric'})}</b>${day(r.d, {month: 'short', year: 'numeric'})}</time>
@@ -242,7 +253,7 @@ function draw(t) {
   disk.addColorStop(0, '#16d8ff'); disk.addColorStop(.42, '#3df5f5'); disk.addColorStop(.64, '#2df09a'); disk.addColorStop(1, '#1fd65f');
   g.strokeStyle = disk;
   for (const m of rings) {
-    const [cx, cy] = place(m.ring), r = ringR(m.ring) * k, dim = 1 - cam.f * (focused === m.ring || focused < 0 ? 0 : 0.86);
+    const [cx, cy] = place(m.ring), r = ringR(m.ring) * k, dim = (m.main || focused === m.ring ? 1 : 0.55) * (1 - cam.f * (focused === m.ring || focused < 0 ? 0 : 0.86));
     m.rel.forEach((rel, i) => {
       const [a, b] = segment(m, i), hot = rel === hover || (rel === pick && !hover);
       // The side turning towards the viewer looks brighter, as in a real disk.
