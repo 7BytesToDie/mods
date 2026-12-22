@@ -1,0 +1,1 @@
+Makes animals behave in more believable ways and interact more with each other, and with zombies. Compatible with 3.X

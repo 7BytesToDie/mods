@@ -1,0 +1,1 @@
+Find out which mod broke what. Shows where mods overwrite each other's config XML or Harmony patches, stop files from loading or flood the log with errors, which mods are involved and what the game will do about it. Fixes the clashes that

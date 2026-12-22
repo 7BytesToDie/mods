@@ -1,0 +1,1 @@
+Mutes traders and gives them generic subtitles with translations. Compatible with v3

@@ -1,0 +1,1 @@
+Enemies take real damage from the blocks they attack, and enough returned damage tears their arms off. Four realism presets, arm and facial dismemberment, optional statistics and logging, all configurable. Only the host needs it.

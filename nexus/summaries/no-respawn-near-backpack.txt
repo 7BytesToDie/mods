@@ -1,0 +1,1 @@
+Disables the option to spawn near the backpack and adds an option to respawn in one of the world's starting spawn points on death.

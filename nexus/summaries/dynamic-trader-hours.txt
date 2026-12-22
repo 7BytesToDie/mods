@@ -1,0 +1,1 @@
+Automatically adjusts trader opening and closing times based on your chosen Daylight Length. Compatible with v1 and v2

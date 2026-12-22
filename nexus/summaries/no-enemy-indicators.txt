@@ -1,0 +1,1 @@
+Hides red indicators normally shown in the compass during 'clear' quests (yellow indicators remain).
