@@ -1,0 +1,1 @@
+Definitive fix for random blurry textures. Compatible with v1, v2, v3, and probably beyond.
