@@ -7,6 +7,13 @@
 <meta name="description" content="Changelogs and downloads for BYTEBLAZAR's 7 Days to Die mods.">
 <meta property="og:title" content="BYTEBLAZAR mods">
 <meta property="og:description" content="Changelogs and downloads for BYTEBLAZAR's 7 Days to Die mods.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7bytestodie.github.io/mods/">
+<meta property="og:image" content="https://7bytestodie.github.io/mods/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BYTEBLAZAR's helmet with a blazar reflected in the visor">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2fe6f5">
 <meta name="claude:search" content="Website design for BYTEBLAZAR's 7 Days to Die mods. A glowing black-hole disk seen through a space helmet visor shows every release as a clickable segment, above a list of mods, their changelogs, a search console and a tool that shows what changed since your installed version. Dark, cyan and green. Also: mod portfolio, changelog site, release notes.">
 <link rel="icon" href="avatar.svg">
@@ -134,7 +141,11 @@ blockquote{margin:0}
 #tip .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
 #tip h2{max-width:22ch}
 #tip .intro{margin-top:14px;font-size:19px}
-#tip .go{margin:0}
+.throw{position:relative;display:flex;align-items:center;min-height:112px;margin-left:58px;padding:14px 44px 16px 112px;background:#ff5a16;color:#1b0700;font:800 clamp(30px,3.4vw,44px)/1 var(--head);font-stretch:84%;text-decoration:none;box-shadow:0 0 70px #ff5a1640;transition:background .2s}
+.throw img{position:absolute;left:-58px;top:50%;width:150px;height:auto;transform:translateY(-50%) rotate(-10deg);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.throw small{display:block;margin-top:7px;font:600 17px/1 var(--head)}
+.throw:hover{background:#ff7438}
+.throw:hover img{transform:translateY(-58%) rotate(8deg) scale(1.1)}
 
 /* Mod page */
 .since{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:end;padding-bottom:34px}
@@ -177,7 +188,7 @@ footer a{padding-block:10px;color:var(--ink)}
  .feed,.duo,.since,#about .wrap{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:17px;gap:8px}nav .tip{padding:0 14px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
+@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:17px;gap:8px}nav .tip{padding:0 14px}.throw{padding:14px 16px 16px 98px;font-size:27px;white-space:nowrap}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -255,7 +266,7 @@ footer a{padding-block:10px;color:var(--ink)}
 
 <section id="tip"><div class="wrap">
  <div><h2>I'm not saying I need money, but I need money.</h2><p class="intro">Throw money at me if you can afford it. Thanks.</p></div>
- <div class="go"><a href="https://ko-fi.com/byteblazar">Throw money</a></div>
+ <a class="throw" href="https://ko-fi.com/byteblazar"><img src="kofi.svg" alt="" width="150" height="121"><span>Throw money<small>on Ko-fi</small></span></a>
 </div></section>
 
 <footer><div class="wrap">
