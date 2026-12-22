@@ -7,8 +7,4 @@ This is also one of the more recent features of [url=https://www.nexusmods.com/7
 
 This glow is particularly noticeable when you lower Brightness in the video settings to make nights darker. If you do that, I also recommend you to check out [url=https://www.nexusmods.com/7daystodie/mods/7977]Better Lighting[/url] to configure global illumination in such a way automatic exposure is limited to prevent unrealistic transitions from well-illuminated areas to dark ones and vice versa.[/size]
 [line]
-[center]
-[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
-[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
-[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
-[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+{{footer}}
