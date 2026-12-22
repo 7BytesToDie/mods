@@ -123,14 +123,6 @@ section{padding-block:clamp(56px,8vw,104px)}
 .feed a:hover h3{color:var(--green)}
 .feed p{font-size:15px;line-height:1.5;color:var(--soft);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
-/* Quotes */
-.big{font:650 clamp(34px,6vw,76px)/1.06 var(--head);font-stretch:82%;letter-spacing:-.01em;max-width:17ch;margin-top:26px;text-wrap:balance}
-#said{background:linear-gradient(100deg,#06343c,#07382c)}
-blockquote{margin:0}
-#said cite{font-style:normal;display:inline-block;margin-top:14px;font-size:15px;color:#b9dcd8}
-.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:64px}
-.duo blockquote p{font-size:19px;line-height:1.45}
-
 /* About */
 #about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:26px 64px;align-items:start}
 #about .bio{display:grid;gap:18px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--soft);max-width:62ch}
@@ -186,7 +178,7 @@ footer a{padding-block:10px;color:var(--ink)}
  body:not(.mod) .say h1{font-size:min(10vw,66px)}
  #read{margin-top:16px;min-height:112px}.go{margin-top:16px}.lead{margin-top:10px}
  .row{grid-template-columns:minmax(0,1fr) auto}.row .bits{grid-column:1/-1;height:34px}.row>div:first-child{grid-row:1}.row .ver{grid-row:1;grid-column:2;align-self:start}
- .feed,.duo,.since,#about .wrap{grid-template-columns:minmax(0,1fr)}
+ .feed,.since,#about .wrap{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:13px;gap:8px}nav img{width:40px;height:40px}.say .go{gap:8px}.say .go a{padding:0 12px;font-size:clamp(15px,4.2vw,17px)}nav .tip{padding:0 14px}.throw{padding:14px 16px 16px 98px;font-size:27px;white-space:nowrap}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
@@ -242,15 +234,6 @@ footer a{padding-block:10px;color:var(--ink)}
    <p>Full-time cat parent.</p>
    <p>If it seems like I went MIA, you can safely assume I'm consumed researching or developing something <a href="https://xkcd.com/974/">unnecessarily complicated</a>.</p>
    <p>That, or I'm truly dead. Don't hesitate to reach out if that's your suspicion.</p>
-  </div>
- </div></section>
- <section id="said"><div class="wrap">
-  <h2 style="font-size:24px;font-weight:600">Actual release notes</h2>
-  <blockquote><p class="big">Why do I do this to myself? I need sleep. Good night.</p><cite><a href="#natural-selection-2-0-0">Natural Selection 2.0.0</a></cite></blockquote>
-  <div class="duo">
-   <blockquote><p>XML Loader missing xpath function workaround (mental note: remember to roll this back in 2.2 because Alloc said he already patched it)</p><cite><a href="#screamers-1-1-1-1">Screamers 1.1.1.1</a></cite></blockquote>
-   <blockquote><p>Rolled back conditional I added in 1.1.1.1 as a workaround for the temporarily missing xpath function (I forgot to this long ago)</p><cite><a href="#screamers-1-1-1-4">Screamers 1.1.1.4</a></cite></blockquote>
-   <blockquote><p>Refactored code to simplify the implementation of patches for alternative 24-hour cycle settings (yes, I don't want to have to update these ever - sue me)</p><cite><a href="#7-days-of-insomnia-1-2-0-0">7 Days of Insomnia 1.2.0.0</a></cite></blockquote>
   </div>
  </div></section>
 </main>
