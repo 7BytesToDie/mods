@@ -1,30 +1,27 @@
-[color=#00ff00]&lt;ADHD_Section&gt;[/color]
-<br />[center]
-<br />[img]https://s13.gifyu.com/images/bqzWt.gif[/img][/center]
-<br />
-<br />[quote][size=5][b][font=Comic Sans MS]This mod needs to be installed in servers [color=#ffff00]and[/color] in clients.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Some of the mods that [color=#ffff00]require [/color]this mod [color=#00ff00]do not[/color] need to be installed in clients, which is good for you! This is by design, to help hosts and players alike.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
-<br />[line]
-<br />[size=4]This mod does absolutely [b]nothing[/b] on its own. It is a library that allows other mods to do some fancy new stuff. All of its features are disabled by default and must be enabled via XML.
-<br />
-<br />If you are a player, download and install this mod whenever another mod requires it, otherwise things will not work as intended.
-<br />
-<br />If you are a mod author, download and see [i]blocks.xml[/i] for details. You can also take a look at mods requiring this mod for real examples of what can be done with it. More features are planned for future updates, so be sure to track it![/size]
-<br />[line]
-<br />[size=4][font=Impact][size=6]Installation[/size][/font][/size]
-<br />[left][list]
-<br />[*][size=4][size=4]Download the zip file(s) manually.[/size][/size][/*]
-<br />[*][size=4][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
-<br />[*][size=4][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
-<br />[/list][size=4]
-<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
-<br />
-<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size][/left]
-<br />[line]
-<br />[center]
-<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
-<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
-<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
-<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
-<br />
-<br />
-<br />
+[color=#00ff00]<ADHD_Section>[/color]
+[center]
+[img]https://s13.gifyu.com/images/bqzWt.gif[/img][/center]
+
+[quote][size=5][b][font=Comic Sans MS]This mod needs to be installed in servers [color=#ffff00]and[/color] in clients.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Some of the mods that [color=#ffff00]require [/color]this mod [color=#00ff00]do not[/color] need to be installed in clients, which is good for you! This is by design, to help hosts and players alike.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]</ADHD_Section>[/color]
+[line]
+[size=4]This mod does absolutely [b]nothing[/b] on its own. It is a library that allows other mods to do some fancy new stuff. All of its features are disabled by default and must be enabled via XML.
+
+If you are a player, download and install this mod whenever another mod requires it, otherwise things will not work as intended.
+
+If you are a mod author, download and see [i]blocks.xml[/i] for details. You can also take a look at mods requiring this mod for real examples of what can be done with it. More features are planned for future updates, so be sure to track it![/size]
+[line]
+[size=4][font=Impact][size=6]Installation[/size][/font][/size]
+[left][list]
+[*][size=4][size=4]Download the zip file(s) manually.[/size][/size][/*]
+[*][size=4][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
+[*][size=4][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
+[/list][size=4]
+[size=5]C:\Users\[color=#00ff00]YourUserName[/color]\AppData\Roaming\7DaysToDie\Mods[/size]
+
+[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size][/left]
+[line]
+[center]
+[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]

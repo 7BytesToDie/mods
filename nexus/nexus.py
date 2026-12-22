@@ -4,7 +4,7 @@ descriptions/<id>.txt  one mod page each, in BBCode; ids and page links are in s
 footer.txt             put wherever a description says {{footer}}
 
 The nexus-live branch holds the text each page had when this script last read or
-changed it. A page that no longer matches was edited on the website, and is never
+changed it, exactly as Nexus stores it. A page that no longer matches was edited on the website, and is never
 overwritten unless asked.
 
 Usage: nexus.py publish|overwrite|fetch LIVE_FOLDER [mod id]
@@ -13,6 +13,7 @@ Usage: nexus.py publish|overwrite|fetch LIVE_FOLDER [mod id]
   fetch      bring edits made on the website into the description files
 """
 import difflib
+import html
 import json
 import os
 import re
@@ -30,6 +31,15 @@ FOOTER = "{{footer}}"
 
 def tidy(text):
     return text.replace("\r\n", "\n").rstrip() + "\n"
+
+
+def decode(stored):
+    """Nexus stores pages with HTML line breaks and entities, but takes plain BBCode."""
+    return tidy(html.unescape(stored.replace("\r\n", "\n").replace("\n<br />", "\n")))
+
+
+def encode(text):
+    return html.escape(text, quote=False).replace("\\", "&#92;").replace("\n", "\n<br />")
 
 
 def read(path):
@@ -70,7 +80,7 @@ def page(mod):
     data = call("GET", f"/games/{game}/mods/{number}")["data"]
     if not (data.get("description") or "").strip():
         raise RuntimeError("Nexus returned no description")
-    return data["id"], tidy(data["description"])
+    return data["id"], data["description"]
 
 
 def build(source, footer):
@@ -89,17 +99,19 @@ def diff(before, after, names):
 def sync(mod, mode, live_dir, footer):
     """Returns what happened, whether it needs attention, and a diff to show."""
     source, record = HERE / "descriptions" / f"{mod['id']}.txt", live_dir / f"{mod['id']}.txt"
-    text, known = read(source), read(record)
-    number, live = page(mod)
+    text = read(source)
+    known = decode(record.read_text(encoding="utf-8")) if record.exists() else None
+    number, stored = page(mod)
+    live = decode(stored)
     edited = known is not None and live != known
 
     if text is None or (mode == "fetch" and edited):
         write(source, live.replace(footer.strip(), FOOTER))
-        write(record, live)
+        write(record, stored)
         return "saved the live page to git", False, ""
     wanted = build(text, footer)
     if live == wanted:
-        write(record, live)
+        write(record, stored)
         return "up to date", False, ""
     if mode == "fetch":
         return "no edits on the website", False, ""
@@ -113,14 +125,15 @@ def sync(mod, mode, live_dir, footer):
     after = live
     for _ in range(5):
         time.sleep(PAUSE)
-        after = page(mod)[1]
+        stored = page(mod)[1]
+        after = decode(stored)
         if after != live:
             break
     if after == live:
         # Accepted, but reads still give the old text: trust the answer to the PATCH.
-        write(record, wanted)
+        write(record, encode(wanted.rstrip("\n")))
         return "sent, but Nexus still shows the old text; check the page", True, ""
-    write(record, after)
+    write(record, stored)
     if after != wanted:
         return "sent, but Nexus changed the text", True, diff(wanted, after, ("sent", "stored by Nexus"))
     return "sent", False, ""

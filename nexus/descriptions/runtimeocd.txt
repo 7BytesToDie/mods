@@ -1,116 +1,115 @@
-[color=#00ff00]&lt;ADHD_Section&gt;[/color]
-<br />[center][img]https://s15.gifyu.com/images/bcBAK.gif[/img][/center]
-<br />
-<br />[quote][size=5][b][font=Comic Sans MS]Install it on the [color=#00ff00]host or dedicated server[/color] for conflict reports and the XML fixes. Players who join don't need it for those. Installing it on their side as well adds the vanilla bug fixes, the screen effect and sound filter fixes, and the explanations in their own game log.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]It never edits your other mods' files, and nothing depends on it. If anything goes wrong, it switches itself off and the game carries on without it.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled[/color] to play with this mod installed.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
-<br />[line]
-<br />
-<br />[quote][size=5][b][color=#00ffff]RuntimeOCD is finally stable.[/color][/b][/size]
-<br />[size=4]It took long because I kept getting sidetracked, but here we are. It does the same job as before, but much better, it now also looks at code mods and at the game log, and it fixes a couple of vanilla bugs on top of that. Read on for details.
-<br />
-<br />[b]Updating from 0.x:[/b] delete the old [color=#00ff00]___RuntimeOCD[/color] folder from your Mods folder first, or the game keeps loading the old version. Your settings carry over.[/size][/quote]
-<br />[size=4]7 Days to Die applies every mod's XML changes one after another, in load order. When two mods touch the same thing, the later one quietly wins, and when something breaks, the game's error rarely says which mod did it.
-<br />
-<br />[b]RuntimeOCD[/b] obsessively watches every one of those changes as it happens. Once every mod is in, it checks each config file the way the game is about to read it, and writes a report saying what went wrong, what the game will do about it, and which mods are behind it. Where a clash has one clear fix, it fixes it on the spot. It also keeps an eye on the mods that change the game's code, and on the game log. And along the way, it fixes a couple of bugs in the game itself.
-<br />
-<br />It needs no changes to other mods and works with any number of them, including mods made to patch other mods and mods that turn load errors into warnings.
-<br />
-<br />This page is the short version. Everything here, and every setting and console command, is covered in more detail in [color=#00ff00]README.md[/color].[/size]
-<br />
-<br />[font=Impact][size=6]Safe by design[/size][/font]
-<br />[size=4]A troubleshooting tool is no good if it becomes the trouble, so RuntimeOCD stays out of the way:[/size]
-<br />[list]
-<br />[*][size=4][b]It never edits another mod's files.[/b] Its changes to the game's XML happen in memory while the game loads; the only files it writes are its own reports and settings.[/size][/*]
-<br />[*][size=4][b]It changes the game's XML in only two cases,[/b] both where the result is what every mod involved asked for: it removes a copy that is identical to an earlier one, and it merges buff lists that several mods add to (see below).[/size][/*]
-<br />[*][size=4][b]To find code conflicts and explain errors, it only reads.[/b] It looks at the list of Harmony patches and at the game log, and catches no errors, so every error happens and is logged exactly as it would be without it.[/size][/*]
-<br />[*][size=4][b]It doesn't hide real problems.[/b] When a mod breaks a config file badly enough that the game stops loading it, the game still shows its error, so players notice and mod authors find out. RuntimeOCD adds the cause to the game log, so the explanation travels with any log you share.[/size][/*]
-<br />[*][size=4][b]Every feature can step aside.[/b] If a game update or another mod breaks one of its features, that feature logs a warning and switches itself off, and the game carries on as if RuntimeOCD weren't there. Each fix can also be turned off in the settings.[/size][/*]
-<br />[*][size=4][b]Nothing depends on it.[/b] Remove it at any time; no mod and no save needs it.[/size][/*]
-<br />[/list]
-<br />[font=Impact][size=6]The report[/size][/font]
-<br />[size=4]Every report starts with a summary: how serious each kind of conflict is, what's new and what's resolved since the last report, and the mods the game found but didn't load, with critical problems listed right there. Each mod gets its own file that starts with the other mods that acted on its work, most severe first, and one file holds everything to share, readable in any web browser. Reports go next to the game's own log files, and are written as soon as the game has loaded its config files, so a game that gets stuck later, for example after you click Spawn, still leaves one behind. You can see what the summary looks like on the images.[/size]
-<br />
-<br />[font=Impact][size=6]Why not just read ConfigsDump?[/size][/font]
-<br />[size=4]The game already writes every patched config file to a [color=#00ff00]ConfigsDump[/color] folder in your save, with comments saying which mod made each change. That's a good place to look once you know what you're looking for. Finding it in the first place is the hard part:[/size]
-<br />[list]
-<br />[*][size=4][b]It only shows the end result.[/b] Each comment names the last mod to change something, not who it belonged to before. A value Mod B overwrote, or an element Mod B removed, no longer says it was Mod A's. Worse, a mod that replaces an element's contents also wipes the comments inside it, so every earlier mod's changes there lose their names too.[/size][/*]
-<br />[*][size=4][b]A conflict looks like perfectly normal XML.[/b] Two items with the same name, a buff listed twice, an entry another file can't find: whether the game keeps the first, keeps the last, counts both or stops loading the file depends on the file and the element, and the dump won't tell you. RuntimeOCD knows, file by file, because it was checked against the game's own loading code.[/size][/*]
-<br />[*][size=4][b]What didn't happen leaves no trace.[/b] A patch that matched nothing, or a patch file that stopped halfway, simply isn't there.[/size][/*]
-<br />[*][size=4][b]Some of it isn't in the dump at all:[/b] Harmony patches, Localization.csv, and the main menu's UI files.[/size][/*]
-<br />[*][size=4][b]It's tens of thousands of lines across dozens of files,[/b] with no index. The report starts from the conflicts and tells you which file and which mods to look at.[/size][/*]
-<br />[*][size=4][b]And a dump can't fix anything.[/b] RuntimeOCD also repairs the clashes that have one clear fix (see below).[/size][/*]
-<br />[/list]
-<br />[font=Impact][size=6]Why not just read the log?[/size][/font]
-<br />[size=4]The log has everything, in theory. In practice:[/size]
-<br />[list]
-<br />[*][size=4][b]Code mods can undo each other without a word.[/b] Mods that ship a DLL change the game's code with Harmony. Two mods rewriting the same method, a mod skipping a method another mod rewrote, or several mods changing the same return value leave nothing in the log. The report lists every such overlap and names the mods.[/size][/*]
-<br />[*][size=4][b]Errors rarely name a mod.[/b] A stack trace names methods, and when a mod's patch is involved, the method may still look like the game's own. RuntimeOCD works out which mods' code is on the stack and which mods patch the method that failed.[/size][/*]
-<br />[*][size=4][b]Repeats drown everything else.[/b] One broken mod can write the same error every frame, pushing the line that matters out of sight. The errors stay in the log, but RuntimeOCD writes its explanation once, right after the first error of each kind, and keeps count of the rest.[/size][/*]
-<br />[*][size=4][b]A broken code patch can quietly take half a mod with it.[/b] When a mod patches a part of the game that this version no longer has, Harmony skips that patch and usually the mod's later ones too, and the mod's setup stops there. The log shows one error that names neither the mod nor what was lost. RuntimeOCD names the mod and the patch, says what didn't load, and lists it in that mod's report.[/size][/*]
-<br />[*][size=4][b]Some warnings are anonymous or alarming for no reason.[/b] Harmony's "Could not find" and "Skipping optional patch" warnings don't say which mod asked, and the game's own Harmony mod warns that a type "will fail on consoles", which is harmless on PC and servers. RuntimeOCD explains both, right below the warning.[/size][/*]
-<br />[*][size=4][b]Where an error happens isn't always where it starts.[/b] A mod can leave the game's data in a state that makes the game's own code fail later. So RuntimeOCD names the mods involved instead of blaming one, and tells you when no mod code was on the stack at all.[/size][/*]
-<br />[/list]
-<br />[font=Impact][size=6]What it fixes on its own[/size][/font]
-<br />[list]
-<br />[*][size=4][b]Identical copies.[/b] Two mods adding the exact same thing, or one mod installed twice, can stop the game loading a whole file. When the copies are identical, removing one changes nothing, so RuntimeOCD removes it and says so. Copies that differ in any way are left for the game to fail on.[/size][/*]
-<br />[*][size=4][b]Buff lists.[/b] Blocks that buff you when you walk on them, and explosion buffs, are lists several mods like to add to. The game keeps only the last one. RuntimeOCD merges them so every mod's entries apply.[/size][/*]
-<br />[*][size=4][b]Screen effects and sound filters.[/b] When several buffs or items use the same blur, greyscale or stunned effect, the game lets the last one decide for everyone, so one buff ending can turn off an effect another buff still wants. RuntimeOCD keeps track of every source, shows the strongest, and stops an effect only when nothing holds it anymore.[/size][/*]
-<br />[*][size=4][b]Bugs in the base game,[/b] which mods tend to set off: looting and lockpicking windows that never finish when mods shorten their time to zero, buff actions that silently skip the rest of their buffs after one the target already got, and zombies resized more than once, by size buffs or mods that give them random sizes, that bump into you and squeeze through gaps as if they were bigger or smaller than they look.[/size][/*]
-<br />[/list]
-<br />[size=4]Every fix, and the conflict report, can be switched off in [color=#00ff00]settings.json[/color], in the RuntimeOCD folder inside the game's data folder.[/size]
-<br />
-<br />[font=Impact][size=6]Console commands[/size][/font]
-<br />[size=4]Open the console with F1 and type:[/size]
-<br />[list]
-<br />[*][size=4][b]ocd suspects MyMod[/b]: the mods whose patches or code acted on MyMod's work, one line each, most severe first.[/size][/*]
-<br />[*][size=4][b]ocd report[/b]: a short digest of the last report, and where to find it.[/size][/*]
-<br />[*][size=4][b]ocd status[/b]: the settings in use, and where the settings and reports are.[/size][/*]
-<br />[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [color=#00ff00]README.md[/color].[/size]
-<br />[line]
-<br />
-<br />[font=Impact][size=6]F.A.Q.[/size][/font]
-<br />[size=4][b]Will it break my mods?[/b]
-<br />It's built not to. It never edits their files, only changes the game's XML where every mod involved gets what it asked for, and reads the game log and the list of Harmony patches without changing either. If one of its features runs into trouble, that feature switches itself off. See "Safe by design" above.
-<br />
-<br />[b]Which mod broke my mod?[/b]
-<br />Type [b]ocd suspects[/b] and the mod's name in the console. It lists the mods that removed, overrode or rewrote that mod's work, most severe first, and where its report is. It names the mods involved, not who is at fault: a mod made to patch another is often meant to do exactly this.
-<br />
-<br />[b]Where's the report?[/b]
-<br />Next to the game's log files: on Windows, [color=#00ff00]AppData/Roaming/7DaysToDie/logs/RuntimeOCD_reports[/color], the folder the game's "open" button in the top right corner of the console opens. [color=#00ff00]full_report.html[/color] opens in any web browser. Type [b]ocd report[/b] in the console for a digest and the exact folder.
-<br />
-<br />[b]I started a game and got no new report. Is it broken?[/b]
-<br />Probably not. By default a new report is made only when your mods change: a mod added, removed, updated or edited, or the load order changed. The game log says so when it skips one. To get a report every time, set [color=#00ff00]ConflictReports[/color] to [color=#00ff00]EveryGame[/color] in settings.json. To get just one fresh report, delete [color=#00ff00]last-report.txt[/color] next to settings.json.
-<br />
-<br />[b]Is every conflict in the report a problem?[/b]
-<br />No. Plenty are intended: a mod made to patch another mod will show up a lot, and that's its job. Start with the Critical and High entries. Low and Info ones are usually fine.
-<br />
-<br />[b]My log is full of exceptions. Which mod is it?[/b]
-<br />Look for the RuntimeOCD line right after the first one of each kind: it says where the error was thrown and which mods are involved. [b]ocd exceptions[/b] lists every kind with how often it happened.
-<br />
-<br />[b]A mod stopped working after a game update. Why?[/b]
-<br />Look for a Failed Patch or Missing Member entry for that mod, in its report or in the game log right after the error. It says which part of the game the mod looked for and no longer found, and which of the mod's patches didn't load because of it. That usually means the mod needs an update for this version of the game.
-<br />
-<br />[b]On a server, does every player need it?[/b]
-<br />No. The reports and the config fixes only need it on the server. The vanilla bug fixes, the screen effect and sound filter fixes, and the explanations in the log work on each machine that has it, so they only apply for players who install it too.
-<br />
-<br />[b]Does it work with Better Mod Compatibility?[/b]
-<br />Yes. That mod turns some errors that would stop a file loading into warnings, so RuntimeOCD still reports those conflicts as they would play out without it, and says at the top of the report that Better Mod Compatibility is installed, since some severities may be overstated.[/size]
-<br />
-<br />[line]
-<br />[font=Impact][size=6]Installation[/size][/font]
-<br />[left][list]
-<br />[*][size=4]Updating from 0.x? Delete the old ___RuntimeOCD folder first.[/size][/*]
-<br />[*][size=4]Download the zip file(s) manually.[/size][/*]
-<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
-<br />[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
-<br />[/list]
-<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
-<br />
-<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
-<br />[/left]
-<br />[line]
-<br />[center]
-<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
-<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
-<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
-<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
-<br />
+[color=#00ff00]<ADHD_Section>[/color]
+[center][img]https://s15.gifyu.com/images/bcBAK.gif[/img][/center]
+
+[quote][size=5][b][font=Comic Sans MS]Install it on the [color=#00ff00]host or dedicated server[/color] for conflict reports and the XML fixes. Players who join don't need it for those. Installing it on their side as well adds the vanilla bug fixes, the screen effect and sound filter fixes, and the explanations in their own game log.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]It never edits your other mods' files, and nothing depends on it. If anything goes wrong, it switches itself off and the game carries on without it.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled[/color] to play with this mod installed.[/font][/b][/size][/quote][color=#00ff00]</ADHD_Section>[/color]
+[line]
+
+[quote][size=5][b][color=#00ffff]RuntimeOCD is finally stable.[/color][/b][/size]
+[size=4]It took long because I kept getting sidetracked, but here we are. It does the same job as before, but much better, it now also looks at code mods and at the game log, and it fixes a couple of vanilla bugs on top of that. Read on for details.
+
+[b]Updating from 0.x:[/b] delete the old [color=#00ff00]___RuntimeOCD[/color] folder from your Mods folder first, or the game keeps loading the old version. Your settings carry over.[/size][/quote]
+[size=4]7 Days to Die applies every mod's XML changes one after another, in load order. When two mods touch the same thing, the later one quietly wins, and when something breaks, the game's error rarely says which mod did it.
+
+[b]RuntimeOCD[/b] obsessively watches every one of those changes as it happens. Once every mod is in, it checks each config file the way the game is about to read it, and writes a report saying what went wrong, what the game will do about it, and which mods are behind it. Where a clash has one clear fix, it fixes it on the spot. It also keeps an eye on the mods that change the game's code, and on the game log. And along the way, it fixes a couple of bugs in the game itself.
+
+It needs no changes to other mods and works with any number of them, including mods made to patch other mods and mods that turn load errors into warnings.
+
+This page is the short version. Everything here, and every setting and console command, is covered in more detail in [color=#00ff00]README.md[/color].[/size]
+
+[font=Impact][size=6]Safe by design[/size][/font]
+[size=4]A troubleshooting tool is no good if it becomes the trouble, so RuntimeOCD stays out of the way:[/size]
+[list]
+[*][size=4][b]It never edits another mod's files.[/b] Its changes to the game's XML happen in memory while the game loads; the only files it writes are its own reports and settings.[/size][/*]
+[*][size=4][b]It changes the game's XML in only two cases,[/b] both where the result is what every mod involved asked for: it removes a copy that is identical to an earlier one, and it merges buff lists that several mods add to (see below).[/size][/*]
+[*][size=4][b]To find code conflicts and explain errors, it only reads.[/b] It looks at the list of Harmony patches and at the game log, and catches no errors, so every error happens and is logged exactly as it would be without it.[/size][/*]
+[*][size=4][b]It doesn't hide real problems.[/b] When a mod breaks a config file badly enough that the game stops loading it, the game still shows its error, so players notice and mod authors find out. RuntimeOCD adds the cause to the game log, so the explanation travels with any log you share.[/size][/*]
+[*][size=4][b]Every feature can step aside.[/b] If a game update or another mod breaks one of its features, that feature logs a warning and switches itself off, and the game carries on as if RuntimeOCD weren't there. Each fix can also be turned off in the settings.[/size][/*]
+[*][size=4][b]Nothing depends on it.[/b] Remove it at any time; no mod and no save needs it.[/size][/*]
+[/list]
+[font=Impact][size=6]The report[/size][/font]
+[size=4]Every report starts with a summary: how serious each kind of conflict is, what's new and what's resolved since the last report, and the mods the game found but didn't load, with critical problems listed right there. Each mod gets its own file that starts with the other mods that acted on its work, most severe first, and one file holds everything to share, readable in any web browser. Reports go next to the game's own log files, and are written as soon as the game has loaded its config files, so a game that gets stuck later, for example after you click Spawn, still leaves one behind. You can see what the summary looks like on the images.[/size]
+
+[font=Impact][size=6]Why not just read ConfigsDump?[/size][/font]
+[size=4]The game already writes every patched config file to a [color=#00ff00]ConfigsDump[/color] folder in your save, with comments saying which mod made each change. That's a good place to look once you know what you're looking for. Finding it in the first place is the hard part:[/size]
+[list]
+[*][size=4][b]It only shows the end result.[/b] Each comment names the last mod to change something, not who it belonged to before. A value Mod B overwrote, or an element Mod B removed, no longer says it was Mod A's. Worse, a mod that replaces an element's contents also wipes the comments inside it, so every earlier mod's changes there lose their names too.[/size][/*]
+[*][size=4][b]A conflict looks like perfectly normal XML.[/b] Two items with the same name, a buff listed twice, an entry another file can't find: whether the game keeps the first, keeps the last, counts both or stops loading the file depends on the file and the element, and the dump won't tell you. RuntimeOCD knows, file by file, because it was checked against the game's own loading code.[/size][/*]
+[*][size=4][b]What didn't happen leaves no trace.[/b] A patch that matched nothing, or a patch file that stopped halfway, simply isn't there.[/size][/*]
+[*][size=4][b]Some of it isn't in the dump at all:[/b] Harmony patches, Localization.csv, and the main menu's UI files.[/size][/*]
+[*][size=4][b]It's tens of thousands of lines across dozens of files,[/b] with no index. The report starts from the conflicts and tells you which file and which mods to look at.[/size][/*]
+[*][size=4][b]And a dump can't fix anything.[/b] RuntimeOCD also repairs the clashes that have one clear fix (see below).[/size][/*]
+[/list]
+[font=Impact][size=6]Why not just read the log?[/size][/font]
+[size=4]The log has everything, in theory. In practice:[/size]
+[list]
+[*][size=4][b]Code mods can undo each other without a word.[/b] Mods that ship a DLL change the game's code with Harmony. Two mods rewriting the same method, a mod skipping a method another mod rewrote, or several mods changing the same return value leave nothing in the log. The report lists every such overlap and names the mods.[/size][/*]
+[*][size=4][b]Errors rarely name a mod.[/b] A stack trace names methods, and when a mod's patch is involved, the method may still look like the game's own. RuntimeOCD works out which mods' code is on the stack and which mods patch the method that failed.[/size][/*]
+[*][size=4][b]Repeats drown everything else.[/b] One broken mod can write the same error every frame, pushing the line that matters out of sight. The errors stay in the log, but RuntimeOCD writes its explanation once, right after the first error of each kind, and keeps count of the rest.[/size][/*]
+[*][size=4][b]A broken code patch can quietly take half a mod with it.[/b] When a mod patches a part of the game that this version no longer has, Harmony skips that patch and usually the mod's later ones too, and the mod's setup stops there. The log shows one error that names neither the mod nor what was lost. RuntimeOCD names the mod and the patch, says what didn't load, and lists it in that mod's report.[/size][/*]
+[*][size=4][b]Some warnings are anonymous or alarming for no reason.[/b] Harmony's "Could not find" and "Skipping optional patch" warnings don't say which mod asked, and the game's own Harmony mod warns that a type "will fail on consoles", which is harmless on PC and servers. RuntimeOCD explains both, right below the warning.[/size][/*]
+[*][size=4][b]Where an error happens isn't always where it starts.[/b] A mod can leave the game's data in a state that makes the game's own code fail later. So RuntimeOCD names the mods involved instead of blaming one, and tells you when no mod code was on the stack at all.[/size][/*]
+[/list]
+[font=Impact][size=6]What it fixes on its own[/size][/font]
+[list]
+[*][size=4][b]Identical copies.[/b] Two mods adding the exact same thing, or one mod installed twice, can stop the game loading a whole file. When the copies are identical, removing one changes nothing, so RuntimeOCD removes it and says so. Copies that differ in any way are left for the game to fail on.[/size][/*]
+[*][size=4][b]Buff lists.[/b] Blocks that buff you when you walk on them, and explosion buffs, are lists several mods like to add to. The game keeps only the last one. RuntimeOCD merges them so every mod's entries apply.[/size][/*]
+[*][size=4][b]Screen effects and sound filters.[/b] When several buffs or items use the same blur, greyscale or stunned effect, the game lets the last one decide for everyone, so one buff ending can turn off an effect another buff still wants. RuntimeOCD keeps track of every source, shows the strongest, and stops an effect only when nothing holds it anymore.[/size][/*]
+[*][size=4][b]Bugs in the base game,[/b] which mods tend to set off: looting and lockpicking windows that never finish when mods shorten their time to zero, buff actions that silently skip the rest of their buffs after one the target already got, and zombies resized more than once, by size buffs or mods that give them random sizes, that bump into you and squeeze through gaps as if they were bigger or smaller than they look.[/size][/*]
+[/list]
+[size=4]Every fix, and the conflict report, can be switched off in [color=#00ff00]settings.json[/color], in the RuntimeOCD folder inside the game's data folder.[/size]
+
+[font=Impact][size=6]Console commands[/size][/font]
+[size=4]Open the console with F1 and type:[/size]
+[list]
+[*][size=4][b]ocd suspects MyMod[/b]: the mods whose patches or code acted on MyMod's work, one line each, most severe first.[/size][/*]
+[*][size=4][b]ocd report[/b]: a short digest of the last report, and where to find it.[/size][/*]
+[*][size=4][b]ocd status[/b]: the settings in use, and where the settings and reports are.[/size][/*]
+[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [color=#00ff00]README.md[/color].[/size]
+[line]
+
+[font=Impact][size=6]F.A.Q.[/size][/font]
+[size=4][b]Will it break my mods?[/b]
+It's built not to. It never edits their files, only changes the game's XML where every mod involved gets what it asked for, and reads the game log and the list of Harmony patches without changing either. If one of its features runs into trouble, that feature switches itself off. See "Safe by design" above.
+
+[b]Which mod broke my mod?[/b]
+Type [b]ocd suspects[/b] and the mod's name in the console. It lists the mods that removed, overrode or rewrote that mod's work, most severe first, and where its report is. It names the mods involved, not who is at fault: a mod made to patch another is often meant to do exactly this.
+
+[b]Where's the report?[/b]
+Next to the game's log files: on Windows, [color=#00ff00]AppData/Roaming/7DaysToDie/logs/RuntimeOCD_reports[/color], the folder the game's "open" button in the top right corner of the console opens. [color=#00ff00]full_report.html[/color] opens in any web browser. Type [b]ocd report[/b] in the console for a digest and the exact folder.
+
+[b]I started a game and got no new report. Is it broken?[/b]
+Probably not. By default a new report is made only when your mods change: a mod added, removed, updated or edited, or the load order changed. The game log says so when it skips one. To get a report every time, set [color=#00ff00]ConflictReports[/color] to [color=#00ff00]EveryGame[/color] in settings.json. To get just one fresh report, delete [color=#00ff00]last-report.txt[/color] next to settings.json.
+
+[b]Is every conflict in the report a problem?[/b]
+No. Plenty are intended: a mod made to patch another mod will show up a lot, and that's its job. Start with the Critical and High entries. Low and Info ones are usually fine.
+
+[b]My log is full of exceptions. Which mod is it?[/b]
+Look for the RuntimeOCD line right after the first one of each kind: it says where the error was thrown and which mods are involved. [b]ocd exceptions[/b] lists every kind with how often it happened.
+
+[b]A mod stopped working after a game update. Why?[/b]
+Look for a Failed Patch or Missing Member entry for that mod, in its report or in the game log right after the error. It says which part of the game the mod looked for and no longer found, and which of the mod's patches didn't load because of it. That usually means the mod needs an update for this version of the game.
+
+[b]On a server, does every player need it?[/b]
+No. The reports and the config fixes only need it on the server. The vanilla bug fixes, the screen effect and sound filter fixes, and the explanations in the log work on each machine that has it, so they only apply for players who install it too.
+
+[b]Does it work with Better Mod Compatibility?[/b]
+Yes. That mod turns some errors that would stop a file loading into warnings, so RuntimeOCD still reports those conflicts as they would play out without it, and says at the top of the report that Better Mod Compatibility is installed, since some severities may be overstated.[/size]
+
+[line]
+[font=Impact][size=6]Installation[/size][/font]
+[left][list]
+[*][size=4]Updating from 0.x? Delete the old ___RuntimeOCD folder first.[/size][/*]
+[*][size=4]Download the zip file(s) manually.[/size][/*]
+[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
+[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+[/list]
+[size=5]C:\Users\[color=#00ff00]YourUserName[/color]\AppData\Roaming\7DaysToDie\Mods[/size]
+
+[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
+[/left]
+[line]
+[center]
+[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]

@@ -1,12 +1,11 @@
 [size=5]You start a [b]clear [/b]quest. Most enemies in the POI are "cleverly" hidden in ceilings and closets and whatnot, perfectly scripted to surprise you and hopefully jump scare you...
-<br />
-<br />...except all of them show as red dots on your compass, almost completely defeating the purpose.
-<br />
-<br />This mod fixes that by hiding those red dots (orange dots are preserved).[/size]
-<br />
-<br />[line]
-<br />
-<br />[center][url=https://next.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img]https://i.postimg.cc/1XtRKPDd/my-mods-button.png[/img][/url]    [url=https://ko-fi.com/A0A5105PK7][img]https://i.postimg.cc/MHPVGVJ1/kofi3.png[/img][/url]﻿
-<br />
-<br />[img]https://s13.gifyu.com/images/SeP4B.gif[/img][/center]
-<br />
+
+...except all of them show as red dots on your compass, almost completely defeating the purpose.
+
+This mod fixes that by hiding those red dots (orange dots are preserved).[/size]
+
+[line]
+
+[center][url=https://next.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads][img]https://i.postimg.cc/1XtRKPDd/my-mods-button.png[/img][/url]    [url=https://ko-fi.com/A0A5105PK7][img]https://i.postimg.cc/MHPVGVJ1/kofi3.png[/img][/url]﻿
+
+[img]https://s13.gifyu.com/images/SeP4B.gif[/img][/center]

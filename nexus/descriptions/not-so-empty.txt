@@ -1,27 +1,21 @@
 [size=4]If you ever tried lowering Loot Abundance under 100%, you might have noticed containers often have no items as a result. This design is intentional, but not great if you ask me.
-<br />
-<br />This tiny mod tweaks loot abundance so that every time it detects a container is empty as a result of loot abundance (as opposed to just having bad luck), one extra roll is made, with a chance of spawning one item. The chance of this roll succeeding is the loot abundance value itself, so at 50% loot abundance, it's a 50% chance, and at 25% it's 25%, etc.
-<br />
-<br />In addition to that, it applies an XML tweak that causes all containers to honor loot abundance, so things are more balanced at the lower end of the scale.
-<br />
-<br />I made this for personal use long ago and it works fine, but I never released it because I figured most people would not be interested. Today I test that theory.
-<br />
-<br />This should be server-side, but it's not EAC-friendly if used client-side.[/size]
-<br />[line]
-<br />[size=6][b]Installation[/b][/size]
-<br />[list]
-<br />[*][size=4]Download the zip file(s) manually.[/size][/*]
-<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/*]
-<br />[*][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
-<br />[/list]
-<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
-<br />
-<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
-<br />[line]
-<br />[center]
-<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
-<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
-<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
-<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
-<br />
-<br />
+
+This tiny mod tweaks loot abundance so that every time it detects a container is empty as a result of loot abundance (as opposed to just having bad luck), one extra roll is made, with a chance of spawning one item. The chance of this roll succeeding is the loot abundance value itself, so at 50% loot abundance, it's a 50% chance, and at 25% it's 25%, etc.
+
+In addition to that, it applies an XML tweak that causes all containers to honor loot abundance, so things are more balanced at the lower end of the scale.
+
+I made this for personal use long ago and it works fine, but I never released it because I figured most people would not be interested. Today I test that theory.
+
+This should be server-side, but it's not EAC-friendly if used client-side.[/size]
+[line]
+[size=6][b]Installation[/b][/size]
+[list]
+[*][size=4]Download the zip file(s) manually.[/size][/*]
+[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/*]
+[*][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+[/list]
+[size=5]C:\Users\[color=#00ff00]YourUserName[/color]\AppData\Roaming\7DaysToDie\Mods[/size]
+
+[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
+[line]
+{{footer}}

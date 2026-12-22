@@ -1,60 +1,59 @@
-[color=#00ff00]&lt;ADHD_Section&gt;[/color]
-<br />[center][img]https://s13.gifyu.com/images/bvaE3.gif[/img][/center]
-<br />
-<br />[quote][size=5][b][font=Comic Sans MS][color=#00ffff]THIS MOD REQUIRES [url=https://www.nexusmods.com/7daystodie/mods/8361]SINGULARITY[/url][/color][/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS][url=https://www.nexusmods.com/7daystodie/mods/4017][font=Arial Black]Gears[/font][/url] is [color=#00ff00]optional.[/color] Install it if you want to tweak the settings in-game. Without it, everything runs on the tuned defaults.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod needs to be installed in servers, but [color=#00ff00]does not [/color]need to be installed in clients.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
-<br />[line]
-<br />
-<br />[size=4][b]TL;DR[/b] (please read in [url=https://youtu.be/XmtXC_n6X6Q]Sir David Attenborough[/url]'s voice; dramatic pauses mandatory):[/size]
-<br />[quote][size=4][color=#AAFFAA][i]Dawn, in the wasteland. A coyote lifts its head from a fresh carcass. Something is coming. A bear. The coyote weighs its chances... and does not like them. It abandons the meal.
-<br />
-<br />Here, every creature must make the oldest decision of all: fight, or flee. The wolf pack counts its numbers. The mountain lion waits for you to look away. The deer approaches the fallen slowly, listening. And the dead, having nothing left to lose, simply keep coming.
-<br />
-<br />You will hunt. But you are no longer the only hunter.[/i][/color][/size][/quote]
-<br />[center][img]https://i.postimg.cc/mrxqv98N/wip1.gif[/img][/center]
-<br />
-<br />[size=4]In vanilla 7 Days to Die, animals come in two flavors: the ones that run away from you and the ones that run at you. That's the whole decision tree. Nobody weighs the odds, nobody gets hungry, and a deer will happily graze next to a horde of zombies.
-<br />
-<br />[b]Natural Selection[/b] throws that out and gives every animal a brain, a stomach, and a healthy sense of fear. Same animals, same models, completely different wilderness.[/size]
-<br />
-<br />[font=Impact][size=6]What changes[/size][/font]
-<br />[list]
-<br />[*][size=4][b]Fight or flight, for real.[/b] Before engaging, every animal compares its own strength (health, damage, pack size, hunger) against yours (health, level, and that burning stick in your hand). A lone wolf won't pick a fight with a bear. A full pack is a different story.[/size][/*]
-<br />[*][size=4][b]Packs, herds and flocks.[/b] Predators hunt in packs led by an alpha and get bolder as their numbers grow. Deer move in herds, chickens in flocks, and prey stays skittish no matter how many of them there are.[/size][/*]
-<br />[*][size=4][b]Stalkers.[/b] Some predators don't charge. They creep closer while you're not looking and freeze the moment you turn around. Mountain lions are especially fond of this. Check behind you.[/size][/*]
-<br />[*][size=4][b]Fire, noise and rage.[/b] A torch makes you look a lot scarier, fire sends animals running, and gunshots can startle even the big predators. Corner a wounded animal, though, and it might decide it has nothing left to lose.[/size][/*]
-<br />[*][size=4][b]A food chain.[/b] Predators hunt prey, each other, and zombies. Hungry animals eat corpses and heal while they digest, scavengers clean up carrion, some species are perfectly happy to eat their own, and timid animals cautiously check out the dead before moving on.[/size][/*]
-<br />[*][size=4][b]No more free kills.[/b] Animals no longer stand around while you shoot them from hiding or let your traps chew on them. They retreat to safety. Predators keep chasing as long as they can see you, so you have to lose them, not just outlast them.[/size][/*]
-<br />[*][size=4][b]Faster predators.[/b] You can't casually outrun a wolf anymore. Want it worse? Brutal mode makes everything that outruns a human in real life outrun you in-game too.[/size][/*]
-<br />[*][size=4][b]Zombie animals don't care.[/b] They never flee, never startle, and eat anything, but they don't heal from it either.[/size][/*]
-<br />[*][size=4][b]Every animal is an individual.[/b] Each one rolls its own size and personality at spawn and keeps them across saves. Bigger animals are tougher and yield more when harvested.[/size][/*]
-<br />[*][size=4][b]Rebalanced spawns.[/b] Spawn rates were reworked per biome to fit the new behavior, with population presets ranging from Sparse to, well... Horde.[/size][/*]
-<br />[*][size=4][b]No more glowing animals.[/b] The vanilla saran wrap effect on mountain lions, stags, coyotes and bears is gone. Credit to [url=https://www.nexusmods.com/7daystodie/mods/11690]Daemonjax[/url] for finding the property behind it; this mod just fixes it automatically, with no asset hacking required.[/size][/*]
-<br />[/list]
-<br />[url=https://www.nexusmods.com/7daystodie/mods/4017][img]https://s7092910.github.io/Gears/_next/static/media/Supports-Gears-badge.3oe1dz_56lc7x.png[/img][/url]
-<br />[font=Impact][size=6]Make it yours[/size][/font]
-<br />[size=4]With [url=https://www.nexusmods.com/7daystodie/mods/4017]Gears[/url] installed, almost everything above can be tuned: how confident animals are, how much torches and noise scare them, pack sizes, which species scavenge, spawn density per biome, speed, size variation, harvest yield, and more. Too much? Most features can be dialed back or switched to vanilla behavior individually.
-<br />
-<br />Settings are saved [b]per world[/b], so you can have a peaceful countryside in one save and a nature documentary gone horribly wrong in another. You'll find them in the [b]Mods[/b] tab when starting a new game or loading a save. Every setting has a tooltip explaining what vanilla does, what Natural Selection changes, and which way to turn it. Check the images for a full tour.[/size]
-<br />
-<br />[font=Impact][size=6]Compatibility[/size][/font]
-<br />[size=4]Natural Selection replaces animal AI. Other mods that also rework animal AI or rewrite animal entity classes are very likely to conflict with it. The same goes for mods that tweak animal spawn rates or entity groups.[/size]
-<br />
-<br />[line]
-<br />[font=Impact][size=6]Installation[/size][/font]
-<br />[left][list]
-<br />[*][size=4]Note: Make sure to install the requirements first. This mod requires [url=https://www.nexusmods.com/7daystodie/mods/8361]Singularity[/url]. [url=https://www.nexusmods.com/7daystodie/mods/4017]Gears[/url] is optional.[/size][/*]
-<br />[*][size=4]Download the zip file(s) manually.[/size][/*]
-<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
-<br />[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
-<br />[/list]
-<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
-<br />
-<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
-<br />[/left]
-<br />[line]
-<br />[center]
-<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
-<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
-<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
-<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
-<br />
+[color=#00ff00]<ADHD_Section>[/color]
+[center][img]https://s13.gifyu.com/images/bvaE3.gif[/img][/center]
+
+[quote][size=5][b][font=Comic Sans MS][color=#00ffff]THIS MOD REQUIRES [url=https://www.nexusmods.com/7daystodie/mods/8361]SINGULARITY[/url][/color][/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS][url=https://www.nexusmods.com/7daystodie/mods/4017][font=Arial Black]Gears[/font][/url] is [color=#00ff00]optional.[/color] Install it if you want to tweak the settings in-game. Without it, everything runs on the tuned defaults.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod needs to be installed in servers, but [color=#00ff00]does not [/color]need to be installed in clients.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]</ADHD_Section>[/color]
+[line]
+
+[size=4][b]TL;DR[/b] (please read in [url=https://youtu.be/XmtXC_n6X6Q]Sir David Attenborough[/url]'s voice; dramatic pauses mandatory):[/size]
+[quote][size=4][color=#AAFFAA][i]Dawn, in the wasteland. A coyote lifts its head from a fresh carcass. Something is coming. A bear. The coyote weighs its chances... and does not like them. It abandons the meal.
+
+Here, every creature must make the oldest decision of all: fight, or flee. The wolf pack counts its numbers. The mountain lion waits for you to look away. The deer approaches the fallen slowly, listening. And the dead, having nothing left to lose, simply keep coming.
+
+You will hunt. But you are no longer the only hunter.[/i][/color][/size][/quote]
+[center][img]https://i.postimg.cc/mrxqv98N/wip1.gif[/img][/center]
+
+[size=4]In vanilla 7 Days to Die, animals come in two flavors: the ones that run away from you and the ones that run at you. That's the whole decision tree. Nobody weighs the odds, nobody gets hungry, and a deer will happily graze next to a horde of zombies.
+
+[b]Natural Selection[/b] throws that out and gives every animal a brain, a stomach, and a healthy sense of fear. Same animals, same models, completely different wilderness.[/size]
+
+[font=Impact][size=6]What changes[/size][/font]
+[list]
+[*][size=4][b]Fight or flight, for real.[/b] Before engaging, every animal compares its own strength (health, damage, pack size, hunger) against yours (health, level, and that burning stick in your hand). A lone wolf won't pick a fight with a bear. A full pack is a different story.[/size][/*]
+[*][size=4][b]Packs, herds and flocks.[/b] Predators hunt in packs led by an alpha and get bolder as their numbers grow. Deer move in herds, chickens in flocks, and prey stays skittish no matter how many of them there are.[/size][/*]
+[*][size=4][b]Stalkers.[/b] Some predators don't charge. They creep closer while you're not looking and freeze the moment you turn around. Mountain lions are especially fond of this. Check behind you.[/size][/*]
+[*][size=4][b]Fire, noise and rage.[/b] A torch makes you look a lot scarier, fire sends animals running, and gunshots can startle even the big predators. Corner a wounded animal, though, and it might decide it has nothing left to lose.[/size][/*]
+[*][size=4][b]A food chain.[/b] Predators hunt prey, each other, and zombies. Hungry animals eat corpses and heal while they digest, scavengers clean up carrion, some species are perfectly happy to eat their own, and timid animals cautiously check out the dead before moving on.[/size][/*]
+[*][size=4][b]No more free kills.[/b] Animals no longer stand around while you shoot them from hiding or let your traps chew on them. They retreat to safety. Predators keep chasing as long as they can see you, so you have to lose them, not just outlast them.[/size][/*]
+[*][size=4][b]Faster predators.[/b] You can't casually outrun a wolf anymore. Want it worse? Brutal mode makes everything that outruns a human in real life outrun you in-game too.[/size][/*]
+[*][size=4][b]Zombie animals don't care.[/b] They never flee, never startle, and eat anything, but they don't heal from it either.[/size][/*]
+[*][size=4][b]Every animal is an individual.[/b] Each one rolls its own size and personality at spawn and keeps them across saves. Bigger animals are tougher and yield more when harvested.[/size][/*]
+[*][size=4][b]Rebalanced spawns.[/b] Spawn rates were reworked per biome to fit the new behavior, with population presets ranging from Sparse to, well... Horde.[/size][/*]
+[*][size=4][b]No more glowing animals.[/b] The vanilla saran wrap effect on mountain lions, stags, coyotes and bears is gone. Credit to [url=https://www.nexusmods.com/7daystodie/mods/11690]Daemonjax[/url] for finding the property behind it; this mod just fixes it automatically, with no asset hacking required.[/size][/*]
+[/list]
+[url=https://www.nexusmods.com/7daystodie/mods/4017][img]https://s7092910.github.io/Gears/_next/static/media/Supports-Gears-badge.3oe1dz_56lc7x.png[/img][/url]
+[font=Impact][size=6]Make it yours[/size][/font]
+[size=4]With [url=https://www.nexusmods.com/7daystodie/mods/4017]Gears[/url] installed, almost everything above can be tuned: how confident animals are, how much torches and noise scare them, pack sizes, which species scavenge, spawn density per biome, speed, size variation, harvest yield, and more. Too much? Most features can be dialed back or switched to vanilla behavior individually.
+
+Settings are saved [b]per world[/b], so you can have a peaceful countryside in one save and a nature documentary gone horribly wrong in another. You'll find them in the [b]Mods[/b] tab when starting a new game or loading a save. Every setting has a tooltip explaining what vanilla does, what Natural Selection changes, and which way to turn it. Check the images for a full tour.[/size]
+
+[font=Impact][size=6]Compatibility[/size][/font]
+[size=4]Natural Selection replaces animal AI. Other mods that also rework animal AI or rewrite animal entity classes are very likely to conflict with it. The same goes for mods that tweak animal spawn rates or entity groups.[/size]
+
+[line]
+[font=Impact][size=6]Installation[/size][/font]
+[left][list]
+[*][size=4]Note: Make sure to install the requirements first. This mod requires [url=https://www.nexusmods.com/7daystodie/mods/8361]Singularity[/url]. [url=https://www.nexusmods.com/7daystodie/mods/4017]Gears[/url] is optional.[/size][/*]
+[*][size=4]Download the zip file(s) manually.[/size][/*]
+[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
+[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+[/list]
+[size=5]C:\Users\[color=#00ff00]YourUserName[/color]\AppData\Roaming\7DaysToDie\Mods[/size]
+
+[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
+[/left]
+[line]
+[center]
+[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
