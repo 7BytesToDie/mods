@@ -38,6 +38,8 @@ nav .wrap{display:flex;align-items:center;gap:6px 26px}
 nav a{text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:12px;text-shadow:0 0 12px #000}
 nav a:hover{color:var(--green)}
 nav a:first-child{margin-right:auto;font:600 19px var(--mono);letter-spacing:.02em}
+nav .tip{padding:0 18px;background:var(--disk);color:#00140f;font:650 17px var(--head);text-shadow:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+nav .tip:hover{color:#00140f;filter:brightness(1.2)}
 nav img{width:46px;height:46px;border-radius:50%}
 .say{position:absolute;z-index:2;inset:0;pointer-events:none;display:flex;align-items:center}
 .say .wrap>*{max-width:470px}
@@ -122,6 +124,12 @@ blockquote{margin:0}
 .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:64px}
 .duo blockquote p{font-size:19px;line-height:1.45}
 
+/* Ko-fi */
+#tip{background:var(--void);padding-block:clamp(44px,6vw,72px)}
+#tip .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+#tip .intro{margin-top:10px}
+#tip .go{margin:0}
+
 /* Mod page */
 .since{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:end;padding-bottom:34px}
 .since label{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 var(--head);font-stretch:88%}
@@ -163,7 +171,7 @@ footer a{padding-block:10px;color:var(--ink)}
  .feed,.duo,.since{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:18px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
+@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:17px;gap:8px}nav .tip{padding:0 14px}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -172,9 +180,9 @@ footer a{padding-block:10px;color:var(--ink)}
  <canvas id="disk" role="img" aria-label="A glowing disk with one ring per mod and one segment per release. The same releases are listed below."></canvas>
  <nav aria-label="Main"><div class="wrap">
   <a href="#home"><img src="avatar.svg" alt="">BYTEBLAZAR</a>
-  <a href="#mods">Mods</a><a href="#latest" class="x">Latest</a>
+  <a href="#mods" class="x">Mods</a><a href="#latest" class="x">Latest</a>
   <a href="https://discord.gg/WpVPJWj7Xk">Discord</a>
-  <a href="https://ko-fi.com/byteblazar" class="x">Ko-fi</a>
+  <a href="https://ko-fi.com/byteblazar" class="tip">Ko-fi</a>
  </div></nav>
  <div class="say"><div class="wrap">
   <h1 id="title">BYTEBLAZAR</h1>
@@ -229,9 +237,14 @@ footer a{padding-block:10px;color:var(--ink)}
  <div id="log"></div>
 </div></section></main>
 
+<section id="tip"><div class="wrap">
+ <div><h2>Buy me a coffee</h2><p class="intro">My mods are free. If one of them made your game better, Ko-fi is the place to say thanks.</p></div>
+ <div class="go"><a href="https://ko-fi.com/byteblazar">Support me on Ko-fi</a></div>
+</div></section>
+
 <footer><div class="wrap">
  <img src="avatar.svg" alt="BYTEBLAZAR's helmet, with a blazar reflected in the visor">
- <p>Changelogs come straight from the public repo. Downloads live on Nexus and ModsFire.</p>
+ <p>Changelogs come straight from the public repo. Downloads live on Nexus.</p>
  <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a>
 </div></footer>
 

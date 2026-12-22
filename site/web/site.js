@@ -82,7 +82,7 @@ function log(open) {
     : jumps.length ? 'Read the major versions first, they can change an existing setup: ' + jumps.map(r => `<a href="#${r.id}">${esc(r.v)}</a>`).join(', ') + '.'
     : 'No major version in between.';
   $('log').innerHTML = shown.map((r, i) => `<details id="r-${r.id}" ${open === r.id || (!open && i < 2) || kind !== 'all' ? 'open' : ''}>
-    <summary><h3>${esc(r.v)}</h3><span>${day(r.d)}</span><span>${count(r.n, 'change')}</span>${r.game ? `<span>Game version ${esc(r.game)}</span>` : ''}</summary><div class="notes">${body(r)}${r.modsfire ? `<p><a href="${link(r.modsfire)}">Download ${esc(r.v)} from ModsFire</a></p>` : ''}</div></details>`).join('');
+    <summary><h3>${esc(r.v)}</h3><span>${day(r.d)}</span><span>${count(r.n, 'change')}</span>${r.game ? `<span>Game version ${esc(r.game)}</span>` : ''}</summary><div class="notes">${body(r)}</div></details>`).join('');
 }
 function openMod(m, release) {
   if (shownMod !== m || release) {
@@ -115,7 +115,6 @@ function buttons(m) {
   if (!m) return `<a href="${NEXUS}">Get them on Nexus</a><a href="#mods">Browse the mods</a>`;
   const top = m.rel[0];
   return `<a href="${link(m.nexus)}">Get ${top ? esc(top.v) : 'it'} on Nexus</a>`
-    + (top?.modsfire ? `<a href="${link(top.modsfire)}">ModsFire mirror</a>` : '')
     + (m.needs ? `<a href="#${m.needs}">Needs ${esc(byId[m.needs].name)}</a>` : '');
 }
 function route(initial) {

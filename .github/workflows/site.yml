@@ -1,5 +1,4 @@
-# Runs when a release adds its notes: mirrors the new zip to ModsFire,
-# then rebuilds the website from the changelogs.
+# Rebuilds the website from the changelogs whenever a release adds its notes.
 name: Website
 
 on:
@@ -15,28 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  mirror:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          ref: main
-          fetch-depth: 0
-      - name: Mirror new releases to ModsFire
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MODSFIRE_TOKEN: ${{ secrets.MODSFIRE_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 site/mirror.py
-
   build:
-    needs: mirror
-    # A failed mirror must not hold back the release notes.
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -48,7 +26,6 @@ jobs:
 
   deploy:
     needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

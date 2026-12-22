@@ -92,7 +92,8 @@ def main(repo, target):
             extra = info.get(version, {})
             release = {"m": mod["id"], "v": version, "d": extra.get("date") or when.get(key(name, version)),
                        "c": blocks(body)}
-            release.update({k: extra[k] for k in ("game", "modsfire") if extra.get(k)})
+            if extra.get("game"):
+                release["game"] = extra["game"]
             releases.append(release)
         # The newest release knows the mod's page, so mods.json only needs it for mods without one.
         pages = [entry["nexus"] for entry in info.values() if entry.get("nexus")]
