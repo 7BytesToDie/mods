@@ -1,0 +1,31 @@
+[color=#00ff00]&lt;ADHD_Section&gt;[/color]
+<br />[center][img]https://s13.gifyu.com/images/bvaQ6.gif[/img][/center]
+<br />
+<br />[quote][size=5][b][font=Comic Sans MS][color=#00ffff]THIS MOD REQUIRES [url=https://www.nexusmods.com/7daystodie/mods/4017][/url][/color][/font][/b][/size][size=6][b][font=Comic Sans MS][color=#00ffff][url=https://www.nexusmods.com/7daystodie/mods/4017][font=Arial Black]Gears[/font][/url][/color][/font][/b][/size][size=5][b][font=Comic Sans MS][color=#00ffff][url=https://www.nexusmods.com/7daystodie/mods/4017][/url][/color][/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod needs to be installed [color=#00ff00]only during Random World Generation.[/color] After you generate your world, it's neither needed in clients nor in servers (keeping it doesn't hurt though).[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]while using this mod.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
+<br />[line]
+<br />[size=4]Random world generation is tuned through rwgmixer.xml, but many of the decisions that shape a world are made in code and have no XML equivalent. This mod exposes those decisions as in-game settings, so you can adjust them through the Gears menu without editing any files. Everything is off by default; turning every setting off returns the world generator to vanilla behavior.[/size]
+<br />
+<br />[size=4]It is designed to run alongside other RWG mods, especially the XML-only ones that edit rwgmixer.xml. Mods that make cities larger, allow traders in any biome, or change biome sizes and township counts all keep working, because this mod edits none of the XML those mods touch; it only adds settings for the parts of generation rwgmixer.xml cannot reach. Think of it as the layer that fills in what rwgmixer.xml cannot express, not as a replacement for the mods that edit rwgmixer.xml.[/size]
+<br />
+<br />[size=4]Settings are grouped into four tabs: POIs, Traders, World, and Advanced. Each tab and setting has a tooltip explaining what it does and how it interacts with the vanilla baseline.[/size]
+<br />
+<br />
+<br />[url=https://www.nexusmods.com/7daystodie/mods/4017][img]https://s7092910.github.io/Gears/_next/static/media/Supports-Gears-badge.3oe1dz_56lc7x.png[/img][/url]
+<br />[font=Impact][size=6]Installation[/size][/font]
+<br />[left][list]
+<br />[*][size=4]Note: Make sure to install the requirements first. This mod requires [url=https://www.nexusmods.com/7daystodie/mods/2409]Quartz [/url]and [url=https://www.nexusmods.com/7daystodie/mods/4017]Gears[/url].[/size][/*]
+<br />[*][size=4]Download the zip file(s) manually.[/size][/*]
+<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
+<br />[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+<br />[/list]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
+<br />[/left]
+<br />[line]
+<br />[center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />

@@ -1,0 +1,49 @@
+[quote][color=#ff0000][size=4][b]v3.0 Note: Do not use the new sandbox option to disable the heatmap, because this mod relies on the heatmap system under the hood. Install No Heat Generation just like in previous versions if you would prefer screamers not to spawn based on heat/noise.[/b][/size][/color][/quote]
+<br />[size=3]In 7 Days to Die, screamer spawning is determined by the heatmap system, which depends on:[/size]
+<br />
+<br />[list]
+<br />[*][size=3]How much noise you make[/size][/*]
+<br />[*][size=3]Activity at your base (crafting/smelting queues)[/size][/*]
+<br />[*][size=3]Literal heat sources (torches, campfires)[/size][/*]
+<br />[/list][size=3]
+<br />This mod introduces a new system that is independent from the heatmap, and is instead tied to the smell system that was reintroduced in v2.5.
+<br />
+<br />Olfactory Screamers are cunning hunters that track survivors over long distances. Once survivors are found, screamers don't simply strike: they stalk them first until they have an advantage. Such situations are:[/size]
+<br />
+<br />[list]
+<br />[*][size=3]When you are cornered (indoors)[/size][/*]
+<br />[*][size=3]When you are outside at night[/size][/*]
+<br />[*][size=3]When you have leg injuries[/size][/*]
+<br />[*][size=3]When you are fatigued[/size][/*]
+<br />[*][size=3]When you use a bedroll ([url=https://www.nexusmods.com/7daystodie/mods/5439]7 Days of Insomnia[/url]﻿ compatibility)[/size][/*]
+<br />[/list][size=3]
+<br />This makes their appearances both less predictable and more intense. Hunger, thirst and infections are NOT considered, because a screamer striking while you are dying of any of those things would not be fun at all, would it? It can still happen by chance if any of the other criteria are met though, so [b]please don't hate me too much if it happens.[/b][/size]
+<br />
+<br />[quote][size=3][size=3][size=3]Note: If screamer spawns seem way too unpredictable, keep in mind the game is hard-coded to drop roughly 80% of the attempts to spawn the screamer with a pure-XML approach, so only 1 out of 5 attempts make it through (even without mods, this is simply how the game works).[/size] Avoiding screamer spawns is not as hard though: simply keep that smell counter as low as possible for as long as you can.[/size][/size][/quote][size=3]
+<br />[color=#00ff00]100% XML, fully server-side, EAC-friendly, and also compatible with pretty much everything. Can be installed or uninstalled at any time.[/color]
+<br />
+<br />[size=3]This mod was designed to be used together with [url=https://www.nexusmods.com/7daystodie/mods/9252]No Heat Generation[/url] and my older [url=https://www.nexusmods.com/7daystodie/mods/5277]Byteblazar's Screamers[/url]﻿, but I'm releasing them separately for modularity. Using all three simultaneously is recommended if you got bored/tired of screamers and you want to try something a bit more exciting.[/size]
+<br />
+<br />Credit to [url=https://next.nexusmods.com/profile/sharplittleclaws]sharplittleclaws [/url]for [url=https://www.nexusmods.com/7daystodie/mods/5277?tab=posts]the original idea.[/url]
+<br />Credit to myself for expanding on the idea and implementing it.[/size]
+<br />
+<br />[line]
+<br />[size=1]
+<br />[size=6][b]Installation[/b][/size][/size]
+<br />[list]
+<br />[*][size=1][size=4]Download the zip file(s) manually.[/size][/size][/*]
+<br />[*][size=1][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
+<br />[*][size=1][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
+<br />[/list][size=1]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size]
+<br />
+<br />[line]
+<br />[center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />
+<br />

@@ -1,0 +1,83 @@
+[color=#00ff00]&lt;ADHD_Section&gt;[/color]
+<br />[center]
+<br />[img]https://s13.gifyu.com/images/bvaLH.gif[/img]
+<br />[img]https://s13.gifyu.com/images/bvaLs.gif[/img][/center]
+<br />
+<br />
+<br />[quote][size=5][b][font=Comic Sans MS][color=#00ffff]THIS MOD REQUIRES [url=https://www.nexusmods.com/7daystodie/mods/8361]SINGULARITY[/url][/color][/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod makes both [url=https://www.nexusmods.com/7daystodie/mods/7313]Daylight Fix[/url] and [url=https://www.nexusmods.com/7daystodie/mods/7433]Dynamic Trader Hours[/url] obsolete. Both can be uninstalled mid-playthrough safely.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod is meant to be configured by hosts. The default configuration may not be ideal for you.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod needs to be installed by hosts, but [color=#00ff00]does not [/color]need to be installed by clients/guests.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
+<br />[line]
+<br />[size=4]There are broadly three parts to this mod:[/size]
+<br />
+<br />[list=1]
+<br />[*][size=4][size=4]It makes dawn and dusk times configurable, which is something users of Daylight Fix requested a few times. This indirectly affects gameplay mechanics that depend on the day/night cycle.[/size][/size][/*]
+<br />[*][size=4][size=4]It makes the sun's path in the sky more realistic in multiple ways.[/size][/size][/*]
+<br />[*][size=4][size=4]It adjusts traders and Restore Power quests when they would otherwise use vanilla values for opening/closing times. Traders set to open 24/7 are unaffected.[/size][/size][/*]
+<br />[/list]
+<br />[center][size=4][size=4][youtube]ZTGlIp14EG8[/youtube][/size][/size][/center]
+<br />
+<br />[center][line]
+<br />[size=4][size=4][font=Impact][size=6]Technical Info[/size][/font][/size][/size][/center]
+<br />[size=4][size=4]
+<br />7DTD’s simple linear sun motion is replaced with a realistic model based on standard astronomical formulas. Your chosen [b]dawn[/b] and [b]dusk[/b] times determine the day length, which in turn sets the [b]season[/b] (the sun’s declination). The [b]latitude[/b] you enter tells the mod where you are on the planet. Then, for any given in‑game time, the sun’s [b]altitude[/b] (how high it is) and [b]azimuth[/b] (compass direction) are computed from:[/size][/size]
+<br />
+<br />[code]sin(alt) = sin(lat) × sin(dec) + cos(lat) × cos(dec) × cos(hour angle)[/code]
+<br />[list]
+<br />[*][size=4][size=4][size=4][b]Hour angle[/b] is simply how many hours it is from noon (15° per hour).[/size][/size][/size][/*]
+<br />[*][size=4][size=4][b]Declination (dec)[/b] is the sun’s north‑south position in the sky, which changes with the seasons. It’s derived from your day length using another astronomical relation:[/size][/size]
+<br />
+<br />[code]cos(half‑day length) = –tan(latitude) × tan(declination)[/code][/*]
+<br />[/list][size=4][size=4]
+<br />This is the same math that real astronomers and navigators use. It automatically gives the sun a realistic arc: higher in summer, lower in winter, and rising/setting at different points on the horizon depending on the season and your latitude.[/size][/size]
+<br />
+<br />[center][size=4][size=4][img]https://s13.gifyu.com/images/bvUZv.gif[/img][/size][/size][/center]
+<br />[size=4][size=4][size=4]You can customize all parameters and individually turn features on or off by editing [color=#00ff00]blocks.xml[/color] with a text editor.[/size] Default values are close to real values for a summer solstice in New York:[/size][/size]
+<br />[list]
+<br />[*][size=4][size=4]Dawn at 5:00[/size][/size][/*]
+<br />[*][size=4][size=4]Dusk at 20:00[/size][/size][/*]
+<br />[*][size=4][size=4]Latitude 41 (ºN)[/size][/size][/*]
+<br />[/list][size=4][size=4]
+<br /> Other example values you can use:[/size][/size]
+<br />
+<br />[spoiler][quote][size=4][size=4]Shanghai, China (latitude 31)
+<br />-&gt; Summer solstice: dawn 5, dusk 19.
+<br />-&gt; Winter solstice: dawn 7, dusk 17.[/size][/size][/quote][quote][size=4][size=4]New York City, United States (latitude 41)
+<br />-&gt; Summer solstice: dawn 5, dusk 21.
+<br />-&gt; Winter solstice: dawn 7, dusk 17.[/size][/size][/quote][quote][size=4][size=4]Moscow, Russia (latitude 56)
+<br />-&gt; Summer solstice: dawn 4, dusk 21.
+<br />-&gt; Winter solstice: dawn 9, dusk 16.[/size][/size][/quote][quote][size=4][size=4]Berlin, Germany (latitude 53)
+<br />-&gt; Summer solstice: dawn 5, dusk 22.
+<br />-&gt; Winter solstice: dawn 8, dusk 16.[/size][/size][/quote][quote][size=4][size=4]London, United Kingdom (latitude 52)
+<br />-&gt; Summer solstice: dawn 5, dusk 21.
+<br />-&gt; Winter solstice: dawn 8, dusk 16.[/size][/size][/quote][quote][size=4][size=4]Toronto, Canada (latitude 44)
+<br />-&gt; Summer solstice: dawn 6, dusk 21.
+<br />-&gt; Winter solstice: dawn 8, dusk 17.[/size][/size][/quote][quote][size=4][size=4]Istanbul, Turkey (latitude 41)
+<br />-&gt; Summer solstice: dawn 6, dusk 21.
+<br />-&gt; Winter solstice: dawn 8, dusk 18.[/size][/size][/quote][quote][size=4][size=4]Tokyo, Japan (latitude 36)
+<br />-&gt; Summer solstice: dawn 4, dusk 19.
+<br />-&gt; Winter solstice: dawn 7, dusk 17.[/size][/size][/quote][quote][size=4][size=4]São Paulo, Brazil (latitude -23)
+<br />[size=4]-&gt; Summer solstice: dawn 5, dusk 19.[/size]
+<br />[size=4]-&gt; Winter solstice: dawn 7, dusk 17.[/size][/size][/size][/quote][quote][size=4][size=4]Warsaw, Poland (latitude 52)
+<br />-&gt; Summer solstice: dawn 4, dusk 21.
+<br />-&gt; Winter solstice: dawn 8, dusk 15.[/size][/size][/quote][/spoiler]
+<br />[size=4]
+<br />You can also look up this information easily in [url=https://www.suncalc.org]suncalc.org[/url]. Use a search engine if you want solstice or equinox dates for any given location and that web app will give you the dawn, dusk and latitude quickly (on the sidebar).[/size]
+<br />[center][line]
+<br />[size=4][font=Impact][size=6]Installation[/size][/font][/size]
+<br />
+<br />[left][list]
+<br />[*][size=4][size=4]Download the zip file(s) manually.[/size][/size][/*]
+<br />[*][size=4][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
+<br />[*][size=4][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
+<br />[/list][size=4]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size][/left]
+<br />[line]
+<br />
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url]
+<br />
+<br />[/center]
+<br />

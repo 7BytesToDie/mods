@@ -1,0 +1,29 @@
+[center][img]https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3RudzBiam92YWpwMTlna3ZhbHUxZjZlajFyNGZhNHQwejBkcWgxNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/I7yaiAdJFAXH6dVNgH/giphy.gif[/img][/center]
+<br />
+<br />This mod replaces normal screamers with feral screamers in the ZombieScouts entity group, which means you will rarely (if ever) see normal screamers now, and then it turns feral and radiated screamers into extra annoying ninjas, which adds to the challenge by giving them more chances of summoning scout hordes.
+<br />
+<br />To the brave ones out there willing to try this mod: [b]You have my respect.[/b] To the masochistic Chads who find themselves unable to go back to vanilla screamers (like my friends and I do): [b][size=5]Rock on, brothers.[/size][/b]
+<br />
+<br />[b][size=5]Disclaimer: [/size][/b]I originally made this server-side modlet for A21.2 and playtested it using close-to-default difficulty settings. It was challenging enough (and fun) at lower difficulties, but I presume this would make them [b]excessively dangerous at higher difficulties[/b]. Additionally, since this mod makes it harder to kill screamers fast, you are far more likely to run into the scenario of screamers chain-summoning each other, which not only is hard but also can get quite laggy if there are many of them at the same time. [b]You may need to run away on your vehicle when they catch you with your pants down (and they will).[/b] [b]You have been warned.[/b]
+<br />
+<br />[size=4][b]Note:[/b][/size] If you want to quickly test this mod, you can press F1 to open the console and use the [b]spawnscouts[/b] command, then wait around until screamers arrive at your location. Screamers spawned from the Entity Spawner (F6) do not summon scout hordes when they scream.
+<br />
+<br />[line]
+<br />[size=1]
+<br />[size=6][b]Installation[/b][/size][/size]
+<br />[list]
+<br />[*][size=1][size=4]Download the zip file(s) manually.[/size][/size][/*]
+<br />[*][size=1][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/*]
+<br />[*][size=1][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/*]
+<br />[/list][size=1]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size]
+<br />
+<br />[line]
+<br />[center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />

@@ -1,0 +1,30 @@
+[size=4]No Heat Generation prevents noises (gunshots, explosions, destroyed blocks), workstations (like the workbench and the forge), and light sources (torch, candle, etc) from spawning screamers. Unlike other mods though, this one does so by getting rid of heat generation, which means screamers can still be spawned by other mods using alternative methods (for example [url=https://www.nexusmods.com/7daystodie/mods/9253]by smell[/url]).[/size]
+<br />
+<br />[quote][size=4]Yes, I know there's now a sandbox option in 3.0 to lower or disable heat generation, but this mod does so in a way that allows other XML-only mods like Olfactory Screamers to continue to work as intended.[/size][/quote][size=4]
+<br />[color=#00ff00]100% XML, fully server-side, EAC-friendly, and also compatible with pretty much everything. Can be installed or uninstalled at any time.[/color]
+<br />
+<br />If you would prefer this mod not to remove heat generation from workstations (but still remove it from noises), delete the following file:[/size]
+<br />[quote][size=4][size=4]zzzzzzByteblazarsNoHeatGeneration/Config/blocks.xml[/size][/size][/quote][size=4]
+<br />If instead you want it to remove heat generation from [size=4]workstations [/size]but not from sounds, delete the following file:[/size]
+<br />[quote][size=4][size=4]zzzzzzByteblazarsNoHeatGeneration/Config/sounds.xml[/size][/size][/quote][size=4]
+<br />This mod was designed to be used together with [url=https://www.nexusmods.com/7daystodie/mods/9253]Olfactory Screamers[/url] and [url=https://www.nexusmods.com/7daystodie/mods/5277]Byteblazar's Screamers[/url], but I'm releasing them separately for modularity. Using all three simultaneously is recommended if you got bored/tired of screamers and you want to try something a bit more exciting.[/size]
+<br />
+<br />[line]
+<br />[size=4][size=1]
+<br />[size=6][b]Installation[/b][/size][/size][/size]
+<br />[list]
+<br />[*][size=4][size=1][size=4]Download the zip file(s) manually.[/size][/size][/size][/*]
+<br />[*][size=4][size=1][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/size][/size][/*]
+<br />[*][size=4][size=1][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/size][/size][/*]
+<br />[/list][size=4][size=1]
+<br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
+<br />
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/size][/size]
+<br />
+<br />[line]
+<br />[center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />

@@ -1,0 +1,15 @@
+[color=#ff0000][color=#00ff00]&lt;ADHD_Section&gt;[/color][/color]
+<br />[quote][size=5][b][font=Comic Sans MS][color=#00ffff]THIS MOD REQUIRES [url=https://www.nexusmods.com/7daystodie/mods/8361]SINGULARITY[/url][/color][/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]This mod needs to be installed by hosts, but [color=#00ff00]does not [/color]need to be installed by clients.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
+<br />[line]
+<br />[size=4]Recently, [url=https://www.nexusmods.com/7daystodie/users/910081]Daemonjax[/url] figured out how to remove this vanilla effect that causes some animals to glow in the dark (but not others) using UABEA. All I did here was simplify the installation process. Just drop this and [url=https://www.nexusmods.com/7daystodie/mods/8361]Singularity[/url] in your mods folder and you're done. If for whatever reason you don't want to install Singularity [i](shame on you)[/i], try [url=https://www.nexusmods.com/7daystodie/mods/11690]his approach instead.[/url] I promise it looks far more daunting than it is.
+<br />
+<br />This is also one of the more recent features of [url=https://www.nexusmods.com/7daystodie/mods/8528]Natural Selection[/url], which completely overhauls animal behavior to make it more realistic and unpredictable, while improving performance in some situations. If you install Natural Selection, you don't need this file.
+<br />
+<br />This glow is particularly noticeable when you lower Brightness in the video settings to make nights darker. If you do that, I also recommend you to check out [url=https://www.nexusmods.com/7daystodie/mods/7977]Better Lighting[/url] to configure global illumination in such a way automatic exposure is limited to prevent unrealistic transitions from well-illuminated areas to dark ones and vice versa.[/size]
+<br />[line]
+<br />[center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods?count=80&amp;sortBy=uniqueDownloads][img height=65]https://i.ibb.co/Q3JgCkTh/button-my-mods.png[/img][/url]
+<br />[url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img height=65]https://i.ibb.co/DHsR1xft/button-my-channel.png[/img][/url]
+<br />[url=http://discord.gg/WpVPJWj7Xk][img height=65]https://i.ibb.co/yc4Y5zwt/button-bytes-orbital-lab.png[/img][/url]
+<br />[url=https://ko-fi.com/byteblazar][img height=65]https://i.ibb.co/8ny3DLpT/button-support-me-on-ko-fi.png[/img][/url][/center]
+<br />
