@@ -7,7 +7,9 @@ footer.txt             put wherever a description says {{footer}}
 The ids and page links are in site/mods.json. The nexus-live branch holds the texts
 each page had when this script last read or changed them, exactly as Nexus returned
 them. A text that no longer matches was edited on the website, and is never
-overwritten unless asked.
+overwritten unless asked. Nexus returns only about the first 240 characters of a
+summary, so the branch holds longer ones as they were sent, and website edits to
+their endings go unnoticed.
 
 Usage: nexus.py publish|overwrite|fetch LIVE_FOLDER [mod id]
   publish    create missing files, send changed ones
@@ -30,6 +32,7 @@ API = os.environ.get("NEXUS_API", "https://api.nexusmods.com/v3")
 PAUSE = float(os.environ.get("NEXUS_PAUSE", "2"))
 FOOTER = "{{footer}}"
 SUMMARY_LIMIT = 350
+MAYBE_CUT = 200  # a returned summary this long may be missing its end
 
 
 def tidy(text):
@@ -113,6 +116,12 @@ KINDS = {"description": ("descriptions", ".", decode, build_description),
          "summary": ("summaries", "summaries", one_line, build_summary)}
 
 
+def same(kind, live, text):
+    """Whether Nexus's answer is this text, or for a long summary, the start of it."""
+    start = live.rstrip("\n")
+    return live == text or (kind == "summary" and len(start) >= MAYBE_CUT and text.startswith(start))
+
+
 def diff(before, after, names):
     return "".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), *names, n=1))
 
@@ -124,23 +133,26 @@ def sync(mod, kind, mode, live_dir, footer, number, stored):
     text = read(source)
     known = plain(record.read_text(encoding="utf-8")) if record.exists() else None
     live = plain(stored)
-    edited = known is not None and live != known
+    edited = known is not None and not same(kind, live, known)
 
     if text is None or (mode == "fetch" and edited):
         if not live.strip():
             return "empty on Nexus", True, ""
         write(source, live.replace(footer.strip(), FOOTER))
         write(record, stored)
+        if kind == "summary" and len(live) > MAYBE_CUT:
+            return "saved to git, but Nexus may have cut off the end; check the file against the page", True, ""
         return "saved the live text to git", False, ""
     if not text.strip():
         raise RuntimeError("the file is empty")
     wanted = build(text, footer)
-    if live == wanted:
-        write(record, stored)
+    # When only the unseen end of a long summary changed in git, it still has to be sent.
+    if same(kind, live, wanted) and (edited or known in (None, wanted)):
+        write(record, stored if live == wanted else wanted)
         return "up to date", False, ""
     if mode == "fetch":
         return "no edits on the website", False, ""
-    if mode != "overwrite" and live != known:
+    if mode != "overwrite" and (edited or known is None):
         if wanted == known:
             return "edited on the website; run this workflow with 'fetch' to keep that", False, ""
         return ("NOT sent: it was edited on the website", True,
@@ -152,16 +164,17 @@ def sync(mod, kind, mode, live_dir, footer, number, stored):
         time.sleep(PAUSE)
         stored = page(mod)[1][kind]
         after = plain(stored)
-        if after != live:
+        if after != live or same(kind, after, wanted):
             break
+    if same(kind, after, wanted):
+        write(record, stored if after == wanted else wanted)
+        return "sent" if after == wanted else "sent; Nexus returns only the start, which matches", False, ""
     if after == live:
         # Accepted, but reads still give the old text: trust the answer to the PATCH.
         write(record, encode(wanted.rstrip("\n")))
         return "sent, but Nexus still shows the old text; check the page", True, ""
     write(record, stored)
-    if after != wanted:
-        return "sent, but Nexus changed the text", True, diff(wanted, after, ("sent", "stored by Nexus"))
-    return "sent", False, ""
+    return "sent, but Nexus changed the text", True, diff(wanted, after, ("sent", "stored by Nexus"))
 
 
 def main(mode, live_dir, only=""):

@@ -1,1 +1,1 @@
-Mutes traders and gives them generic subtitles with translations. Compatible with v3
+Mutes the traders you choose, not just all or none, and gives them generic subtitles with translations. Compatible with v3

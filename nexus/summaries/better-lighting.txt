@@ -1,1 +1,1 @@
-Makes lighting consistent in indoors and outdoors. Boosts contrast between lights and shadows in bright areas. Gets rid of the inverse "eye adaptation" effect that occurs when you set Brightness too low. Compatible with 1.X to 3.X and
+Makes lighting consistent indoors and outdoors. Boosts contrast between lights and shadows in bright areas. Gets rid of the inverse "eye adaptation" effect that occurs when you set Brightness too low. Compatible with 1.X to 3.X and probably beyond

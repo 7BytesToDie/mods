@@ -1,1 +1,1 @@
-Disables the usual way of spawning screamers.
+Noise, workstations and lights no longer attract screamers. Other mods can still spawn them in their own ways, such as by smell.

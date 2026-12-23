@@ -1,1 +1,1 @@
-My own shared library. Extends XML modding with new features, such as shaderless screen effects, stopping entity movement via CVar, creation of nonlethal explosives, ammo-specific sounds, etc. Compatible with 3.X
+The framework behind my biggest mods. Players: install it when another mod requires it. Modders: group AI, stalking, hunger, nonlethal explosives, screen effects and more, all through XML. The current version needs 7DTD 3.5.

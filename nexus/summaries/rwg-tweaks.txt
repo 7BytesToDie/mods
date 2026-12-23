@@ -1,1 +1,1 @@
-Not your average RWG tweaks. Exposes RWG decisions that XML can't reach as in-game Gears settings: prevent duplicate POIs, control trader spawns, tune player spawns and biome layout. Works alongside other RWG mods. Only needed while
+Not your average RWG tweaks. Exposes RWG decisions that XML can't reach as in-game Gears settings: prevent duplicate POIs, control trader spawns, tune player spawns and biome layout. Works alongside other RWG mods. Only needed while generating a world.
