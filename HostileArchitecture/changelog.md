@@ -1,3 +1,11 @@
+# Hostile Architecture 1.5.0
+
+- New feature: "Spare Demolition" setting, under "Return Damage" (spareDemolishers in config.json). Demolition zombies take no returned damage and lose no limbs from hitting blocks, so they can still break through walls. It applies to every enemy whose class name contains Demolition. On by default, whichever preset you use; turn it off to get the previous behavior.
+- Improved: Rewrote the setting tooltips in every language. Each one says what the setting does, what the game does without it, and the default.
+- Improved: On/off settings are now selectors that show Enabled or Disabled. Your saved values are kept.
+- Improved: The settings menu uses one accent color.
+
+
 # ByteblazarsHostileArchitecture 1.4.0
 
 1.4.0 Hostile Architecture changes:
