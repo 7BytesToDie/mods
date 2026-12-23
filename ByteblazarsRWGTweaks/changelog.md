@@ -1,3 +1,25 @@
+# Byteblazar's RWG Tweaks 4.1.0
+
+- New feature: The mod now works without Gears, through config.json in the mod folder. When Gears is installed, its settings are used instead.
+- New feature: The mod now works on dedicated servers, through the same config.json. Before, it turned itself off when a server generated the world.
+- New feature: "Repeat distance (%)" setting. It changes how far apart copies of the same POI must be, from 50% to 300% of the game's distance. 100% by default.
+- Improved: POI searches are faster.
+- Improved: "Performance Mode" is gone. It saved time by giving up on some wilderness POIs, and the normal search no longer needs that.
+- Improved: "Radiation zone width" is now called "World edge buffer", because it never added radiation. It is limited to a quarter of the map on each side. Your saved value is kept.
+- Improved: Once you change any player spawn setting, all of them apply to every spawn point. Before, most spawn points ignored the difficulty, trader distance and spacing settings. If too few places qualify, spacing is relaxed first, then trader distance, and the game log says so.
+- Improved: "Alternative Priorities" keeps the free tiles closest to towns for player spawns. Its leftover POIs are spread over the whole map instead of favoring one side, and they skip biomes set below 100% under "Wilderness POI count (%)".
+- Improved: "Only as needed" under "Settlement duplicates" now looks at the POIs that fit the town's district and biome. Before, POIs that could not appear there counted as still available.
+- Improved: With "Log verbosity" on Normal, only problems are logged. Routine details start at Verbose.
+- Improved: Shorter setting names and rewritten tooltips in every language, with one accent color.
+- Improved: On/off settings are now selectors that show On or Off. Your saved values are kept.
+- Fixed: Pressing Cancel while a world was generating cleared data that the generation was still using.
+- Fixed: Trader limits counted traders that were picked but did not fit, so a biome could end up with fewer traders than its limit.
+- Fixed: Town blocks that had reached their building limit filled the log with warnings about empty lots.
+- Fixed: Biome weights could still be set to 0% after turning "Allow 0% biome weight" off.
+- Fixed: Problems with the whitelists and trader variants were only logged for the first world generated after starting the game.
+- Fixed: "Max spawn POI tier" did nothing inside towns, so with "Allow spawns in towns" on, players could spawn right next to a POI of any tier.
+
+
 # ByteblazarsRWGTweaks 4.0.0
 
 Migration from 3.0.0:
