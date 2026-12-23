@@ -42,7 +42,7 @@ const version = m => m.rel.length ? `${esc(m.rel[0].v)}<small>${day(m.rel[0].d)}
 // The mod's own ring from the disk, newest release first from the top.
 const ring = m => {
   const n = m.rel.length || 24, step = 360 / n, at = a => `${(100 + 78 * Math.sin(a * TAU / 360)).toFixed(1)} ${(100 - 78 * Math.cos(a * TAU / 360)).toFixed(1)}`;
-  const arcs = Array.from({length: n}, (_, i) => `<path d="M${at(i * step + 1.4)}A78 78 0 0 1 ${at((i + 1) * step - 1.4)}" opacity="${m.rel[i] ? (.2 + .8 * m.rel[i].w ** 1.6).toFixed(2) : .22}"/>`);
+  const arcs = Array.from({length: n}, (_, i) => `<path d="M${at(i * step + 1.4)}A78 78 0 ${+(n === 1)} 1 ${at((i + 1) * step - 1.4)}" opacity="${m.rel[i] ? (.2 + .8 * m.rel[i].w ** 1.6).toFixed(2) : .22}"/>`);
   return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="url(#halo)"/><g fill="none" stroke="url(#seg)" stroke-width="22">${arcs.join('')}</g></svg>`;
 };
 const main = mods.filter(m => m.main);
@@ -73,7 +73,7 @@ function log(open) {
   const list = have < 0 ? mod.rel : mod.rel.slice(0, have);
   const shown = list.filter(r => kind === 'all' || r.c.some(b => b[0] === kind));
   const tally = k => list.reduce((sum, r) => sum + r.c.filter(b => b[0] === k).length, 0);
-  $('sum').innerHTML = [[list.length, have < 0 ? 'releases' : 'releases to catch up on'], [tally('new'), 'new'], [tally('improved'), 'improved'], [tally('fixed'), 'fixed']]
+  $('sum').innerHTML = [[list.length, (list.length === 1 ? 'release' : 'releases') + (have < 0 ? '' : ' to catch up on')], [tally('new'), 'new'], [tally('improved'), 'improved'], [tally('fixed'), 'fixed']]
     .map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join('');
   const major = v => parseInt(v, 10);
   const jumps = have < 0 ? [] : list.filter((r, i) => major(r.v) > major((list[i + 1] || mod.rel[have]).v));
