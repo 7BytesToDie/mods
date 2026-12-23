@@ -7,23 +7,27 @@
 
 [size=4]You're looting a town. The brick walls look great. The sidewalk looks great. The zombie about to eat your face looks great. And right in the middle of it all sits a car that looks like it was painted from memory by someone who lost their glasses.
 
-That's what happens when the game runs out of texture memory: it starts lowering the resolution of its own textures to save space. And most of the time, the space was taken by textures from mods that the game has no way to shrink.
+Then you turn around, and the game stutters.
 
-[b]No Blurry Textures[/b] fixes both halves of that problem. The textures of your other mods learn to share, and the game gets the memory it needs to keep everything around you sharp.[/size]
+Both problems often start in the same place. Many mods have textures that the game can only load at full resolution, all the time, even for things you're nowhere near. They use up the texture memory, so the game blurs its own textures to make up for it. They also fill up your graphics card, and a full graphics card means stutter.
+
+[b]No Blurry Textures[/b] now takes on both. Older versions only fixed the blur, by letting the game use more memory, and your performance could pay for it. This version goes after the cause: it makes the textures of your other mods load only at the resolution they need. That leaves room to keep everything around you sharp, and takes a load off your graphics card.[/size]
 
 [font=Impact][size=6]What it does[/size][/font]
 [list]
-[*][size=4][b]Teaches your other mods to share.[/b] It makes copies of their asset bundles in which the game can load each texture at the resolution it actually needs, instead of everything at full resolution all the time. Your mods' own files are never touched.[/size][/*]
+[*][size=4][b]Teaches your other mods to share.[/b] It makes copies of their asset bundles in which the game can load each texture at the resolution it actually needs, instead of everything at full resolution all the time. That means less video memory in use, and less blur and stutter. Your mods' own files are never touched.[/size][/*]
 [*][size=4][b]Gives the game the texture memory it needs.[/b] When the textures around you need more than the game allows itself, the limit goes up, and they stay sharp. When they need less, it comes back down.[/size][/*]
-[*][size=4][b]Keeps an eye on your graphics card.[/b] The game likes to hold on to textures it no longer needs. On Windows, the mod checks how much video memory is really left and keeps those leftovers from filling it up. If the card is still running out, a chat message only you can see suggests a lower texture quality.[/size][/*]
+[*][size=4][b]Keeps your graphics card from filling up.[/b] A full card means stutter, and the game likes to hold on to textures it no longer needs. On Windows, the mod checks how much video memory is really left and keeps those leftovers from taking up the rest. If the card is still running out, a chat message only you can see suggests a lower texture quality.[/size][/*]
 [*][size=4][b]Names names.[/b] Type [b]nbt mods[/b] in the console to see which of your mods had textures that needed fixing, and what their authors can do about it.[/size][/*]
 [/list]
 
 [font=Impact][size=6]Is it for you?[/size][/font]
 [list]
-[*][size=4][b]You have video memory to spare:[/b] you'll probably never see a blurry texture, so you don't need this mod.[/size][/*]
+[*][size=4][b]You have video memory to spare:[/b] you probably don't get blurry textures or this kind of stutter, so you don't need this mod.[/size][/*]
 [*][size=4][b]You see blurry textures now and then:[/b] this mod was made for you.[/size][/*]
-[*][size=4][b]Your mod list is longer than your grocery list:[/b] give it a try, since fixing the textures of your mods can free up a lot of memory. If everything around you still doesn't fit on your graphics card after that, expect stutter. Lower the texture quality in the video options, or part ways with some of the mods that add new assets.[/size][/*]
+[*][size=4][b]Your game stutters since you added a lot of mods:[/b] a full graphics card is one possible cause, and the one this mod can help with. After you quit the game, its report (see the F.A.Q.) shows how long your video memory was full.[/size][/*]
+[*][size=4][b]You tried an older version and it cost you performance:[/b] this is the version to try again.[/size][/*]
+[*][size=4][b]Your mod list is longer than your grocery list:[/b] give it a try, since fixing the textures of your mods can free up a lot of memory. If everything around you still doesn't fit on your graphics card after that, you can still get stutter. Lower the texture quality in the video options, or part ways with some of the mods that add new assets.[/size][/*]
 [/list]
 
 [size=4][color=#ff0000][b]Disclaimer[/b][/color]: this mod will not do miracles. It can't add memory to your graphics card, and sharp textures take up more of it than blurry ones. As long as you don't go overboard with mods that add new assets, eat veggies, exercise regularly, and get good sleep, everything should be fine. Proud of you for reading the fine print, by the way![/size]
@@ -40,7 +44,7 @@ No. It works on copies, and if a copy can't be made or doesn't load, the game us
 About as much as the asset bundles it copies, or more if those were strongly compressed. It stops making copies when your drive gets down to 2 GB of free space.
 
 [b]Will I lose FPS?[/b]
-If everything fits on your graphics card, you shouldn't. If it doesn't, you may get stutter where you used to get blur. To compare, type [b]nbt budget off[/b] to go back to the game's own memory limit, and [b]nbt budget on[/b] to undo that.
+You shouldn't, as long as everything around you fits on your graphics card. If you have mods with textures that needed fixing, more of it fits than before. If it still doesn't fit, the mod puts sharp textures first, so you can get stutter where the game alone would show you blur. Lowering the texture quality helps with that. Some stutter is also normal the first time you play, while the mod prepares your other mods' textures. To compare, type [b]nbt budget off[/b] to go back to the game's own memory limit, and [b]nbt budget on[/b] to undo that.
 
 [b]How do I uninstall it?[/b]
 Delete the mod's folder, and then the copies, which are in [color=#00ff00]AppData\Roaming\7DaysToDie\NoBlurryTextures[/color]. No save depends on it.
