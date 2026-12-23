@@ -21,6 +21,12 @@ Both problems often start in the same place. Many mods have textures that the ga
 [*][size=4][b]Names names.[/b] Type [b]nbt mods[/b] in the console to see which of your mods had textures that needed fixing, and what their authors can do about it.[/size][/*]
 [/list]
 
+[font=Impact][size=6]Want the long version?[/size][/font]
+[list]
+[*][size=4][url=https://www.nexusmods.com/7daystodie/articles/1746]Why textures turn blurry, and what this mod does about it[/url], for anyone curious about what goes on under the hood.[/size][/*]
+[*][size=4][url=https://www.nexusmods.com/7daystodie/articles/1745]The checkbox that keeps your mod from blurring everyone's game[/url], for modders. If your mod adds textures, please read this one. It takes two minutes.[/size][/*]
+[/list]
+
 [font=Impact][size=6]Is it for you?[/size][/font]
 [list]
 [*][size=4][b]You have video memory to spare:[/b] you probably don't get blurry textures or this kind of stutter, so you don't need this mod.[/size][/*]
