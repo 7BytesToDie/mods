@@ -1,1 +1,1 @@
-Definitive fix for random blurry textures. Compatible with v1, v2, v3, and probably beyond.
+Fixes random blurry textures by giving the game the texture memory it needs and making your other mods share it. Built for 7DTD 3.5, but probably runs on earlier versions too.
