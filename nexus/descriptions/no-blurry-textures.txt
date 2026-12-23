@@ -1,20 +1,68 @@
-[size=5]Tired of seeing random blurry textures as you play?
+[color=#00ff00]<ADHD_Section>[/color]
+[quote][size=5][b][font=Comic Sans MS]This mod is [color=#00ff00]client-side only.[/color] Dedicated servers don't need it (having it there doesn't hurt though).[/font][/b][/size][/quote]
+[quote][size=5][b][font=Comic Sans MS]You get the full effect from your [color=#ffff00]second launch[/color] onwards. The first time you play, it prepares the textures of your other mods in the background, and a chat message tells you when to restart.[/font][/b][/size][/quote]
+[quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote]
+[color=#00ff00]</ADHD_Section>[/color]
+[line]
 
-So was I, until I figured out how to disable Unity's Texture Streaming altogether, which is the cause.
+[size=4]You're looting a town. The brick walls look great. The sidewalk looks great. The zombie about to eat your face looks great. And right in the middle of it all sits a car that looks like it was painted from memory by someone who lost their glasses.
 
-Then I played around some more and found a more stable and performant approach by tweaking its memory budget.[/size]
+That's what happens when the game runs out of texture memory: it starts lowering the resolution of its own textures to save space. And most of the time, the space was taken by textures from mods that the game has no way to shrink.
 
-[size=1][size=2][color=#ff0000][b]Disclaimer[/b][/color]: this mod will not do miracles. In my tests, it performed great, even in mid-range hardware, but depending on *your* hardware and setup, you are bound to see a decrease in performance and/or stability while using it. As long as you don't add way too many mods with new assets, stay away from unoptimized mods, eat veggies, exercise regularly, and get good sleep, everything should be fine. Proud of you for reading the fine print, by the way![/size][/size]
+[b]No Blurry Textures[/b] fixes both halves of that problem. The textures of your other mods learn to share, and the game gets the memory it needs to keep everything around you sharp.[/size]
 
-[center][line]
+[font=Impact][size=6]What it does[/size][/font]
+[list]
+[*][size=4][b]Teaches your other mods to share.[/b] It makes copies of their asset bundles in which the game can load each texture at the resolution it actually needs, instead of everything at full resolution all the time. Your mods' own files are never touched.[/size][/*]
+[*][size=4][b]Gives the game the texture memory it needs.[/b] When the textures around you need more than the game allows itself, the limit goes up, and they stay sharp. When they need less, it comes back down.[/size][/*]
+[*][size=4][b]Keeps an eye on your graphics card.[/b] The game likes to hold on to textures it no longer needs. On Windows, the mod checks how much video memory is really left and keeps those leftovers from filling it up. If the card is still running out, a chat message only you can see suggests a lower texture quality.[/size][/*]
+[*][size=4][b]Names names.[/b] Type [b]nbt mods[/b] in the console to see which of your mods had textures that needed fixing, and what their authors can do about it.[/size][/*]
+[/list]
+
+[font=Impact][size=6]Is it for you?[/size][/font]
+[list]
+[*][size=4][b]You have video memory to spare:[/b] you'll probably never see a blurry texture, so you don't need this mod.[/size][/*]
+[*][size=4][b]You see blurry textures now and then:[/b] this mod was made for you.[/size][/*]
+[*][size=4][b]Your mod list is longer than your grocery list:[/b] give it a try, since fixing the textures of your mods can free up a lot of memory. If everything around you still doesn't fit on your graphics card after that, expect stutter. Lower the texture quality in the video options, or part ways with some of the mods that add new assets.[/size][/*]
+[/list]
+
+[size=4][color=#ff0000][b]Disclaimer[/b][/color]: this mod will not do miracles. It can't add memory to your graphics card, and sharp textures take up more of it than blurry ones. As long as you don't go overboard with mods that add new assets, eat veggies, exercise regularly, and get good sleep, everything should be fine. Proud of you for reading the fine print, by the way![/size]
+[line]
+
+[font=Impact][size=6]F.A.Q.[/size][/font]
+[size=4][b]I installed it and still see blurry textures.[/b]
+Load into a world and type [b]nbt status[/b] in the console (F1). While it's still preparing your mods, the last line says what it's converting and how many are waiting. Once it only says "0 waiting", or the chat message says your mods' textures are optimized, restart the game. You only need to do this again when you add or update mods.
+
+[b]Does it change my other mods?[/b]
+No. It works on copies, and if a copy can't be made or doesn't load, the game uses the original. When a mod is updated, its copy is made again. When you remove a mod, its copy goes too.
+
+[b]How much disk space does it need?[/b]
+About as much as the asset bundles it copies, or more if those were strongly compressed. It stops making copies when your drive gets down to 2 GB of free space.
+
+[b]Will I lose FPS?[/b]
+If everything fits on your graphics card, you shouldn't. If it doesn't, you may get stutter where you used to get blur. To compare, type [b]nbt budget off[/b] to go back to the game's own memory limit, and [b]nbt budget on[/b] to undo that.
+
+[b]How do I uninstall it?[/b]
+Delete the mod's folder, and then the copies, which are in [color=#00ff00]AppData\Roaming\7DaysToDie\NoBlurryTextures[/color]. No save depends on it.
+
+[b]The console says it doesn't know the command.[/b]
+On someone else's server, the [b]nbt[/b] commands only work if the server has the mod too. Everything else works without that.
+
+[b]I need help, or I want to help.[/b]
+When you quit the game, the mod writes a small report to [color=#00ff00]AppData\Roaming\7DaysToDie\logs\NoBlurryTextures_LastSession.log[/color]. Please include it when you report a problem.[/size]
+
+[line]
 [font=Impact][size=6]Installation[/size][/font]
 [left][list]
+[*][size=4]Updating from an older version? Delete the old mod folder first.[/size][/*]
 [*][size=4]Download the zip file(s) manually.[/size][/*]
-[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/*]
-[*][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
+[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
 [/list]
+
 [size=5]C:\Users\[color=#00ff00]YourUserName[/color]\AppData\Roaming\7DaysToDie\Mods[/size]
 
-[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/left]
+[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
+[/left]
 [line]
-{{footer}}[/center]
+{{footer}}
