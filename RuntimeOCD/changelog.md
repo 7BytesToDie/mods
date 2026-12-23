@@ -1,3 +1,19 @@
+# RuntimeOCD 2.2.0
+
+- New feature: Dangling Reference entries cover many more missing names: Extends parents, entities, entity groups, spawners, recipe items, trader items and groups, challenge groups and their categories, factions, quest templates, and the biomes and blocks named in biomes.xml.
+- New feature: Missing blocks named by UpgradeBlock, DowngradeBlock, SiblingBlock, MirrorSibling, PlantGrowing.Next and PlantGrowing.GrowOnTop are reported. The game only looks them up after item_modifiers.xml, and one missing block ends the setup of all blocks and items.
+- New feature: Challenge groups with a missing category are reported. They leave players stuck on the loading screen.
+- New feature: Quests that a trader's quest list names before they are defined are reported. They cause an exception when a trader who uses that list builds its quests.
+- New feature: Repeated names are also checked in traders, npc, ui_display, spawning, biomes, gamestages, twitch, entityclasses, dmscontent, materials, painting, gameevents and item_modifiers.
+- New feature: Elements that the game does not accept, and that stop the file from loading, are also reported in traders, gameevents, sandbox_overrides, dialogs and trader_info.
+- New feature: The contents of client conditionals (evaluator="client") are checked. The entry names the condition it depends on, and two branches of the same conditional are never reported as clashing with each other.
+- Improved: When a name is missing because a mod renamed it or replaced the element that held it, the entry names that mod. Before, only removals were traced.
+- Improved: Dangling Reference entries name the mod that last wrote the broken name, not just the mod that added the element.
+- Improved: Entries about a file that stops loading at item_modifiers.xml or materials.xml say which later step the game skips as well.
+- Fixed: Entries about elements inside conditional blocks did not name the mods behind them.
+- Fixed: Repeated factions in npc.xml were never reported.
+
+
 # RuntimeOCD 2.1.0
 
 - New feature: Collision of resized entities now matches their size. The game multiplies an entity's collision by every new size on top of the size it already has. So a zombie resized more than once collides as if it were bigger or smaller than it looks. That covers size buffs, mods that give entities random sizes, and every resized entity on players who join a server. On by default (FixSetScaleColliders in settings.json). If another mod also patches how entities are resized, the fix steps aside and the game log names that mod.
