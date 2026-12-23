@@ -28,6 +28,7 @@
 <br />[*][size=4][b]Anime:[/b] Enemies always deal some damage and take none. Despite the name, this is still more realistic than vanilla because strong materials are significantly harder to break.[/size][/*]
 <br />[/list][/*]
 <br />[*][size=4][b]Dismemberment[/b][b]:[/b] Returned damage builds up on one arm. Enough of it tears off the lower arm, and more tears off the upper arm on the same side. A returned-damage hit that would kill an enemy can also take parts of its face. The arm that takes the damage is rolled on the server, so it won't always match the swing animation. Both effects have their own toggles and thresholds.[/size][/*]
+<br />[*][size=4][b]Spare Demolition[/b][b]:[/b] Demolition zombies take no returned damage and lose no limbs from hitting blocks, so they can still tunnel through your walls. On by default with every preset. Turn it off to have them hurt like any other enemy.[/size][/*]
 <br />[*][size=4][b]Fully Configurable[/b][b]:[/b] Beyond presets, features can be individually toggled and thresholds fine-tuned. Read the tooltips ingame for details if using Gears. Otherwise, edit the config.json file in the mod's folder.[/size][/*]
 <br />[*][size=4][b]Diagnostics[/b][b]:[/b] Optional logging and event counters for troubleshooting. The counters cover returned-damage events and totals, arm dismemberments, and facial dismemberment rolls and successes. Print them with the "hostilearchitecture stats" console command and clear them with "hostilearchitecture stats reset".[/size][/*]
 <br />[/list][line]

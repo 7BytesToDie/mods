@@ -1,1 +1,1 @@
-Definitive fix for random blurry textures. Compatible with v1, v2, v3, and probably beyond.
+Stops random blurry textures, and the stutter you get when your graphics card fills up. Both often come from mods that load every texture at full resolution, all the time. This makes them load only what they need, without touching their files. Built for 7DTD 3.5, but probably runs on earlier versions too.
