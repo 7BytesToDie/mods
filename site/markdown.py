@@ -18,9 +18,17 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def cells(line, tag):
-    row = re.split(r"(?<!\\)\|", line.strip().strip("|"))
-    return "<tr>" + "".join(f"<{tag}>{inline(cell.strip().replace(chr(92) + '|', '|'))}</{tag}>" for cell in row) + "</tr>"
+def split(line):
+    return [cell.strip().replace("\\|", "|") for cell in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+
+
+def row(line, names):
+    """A table row. Its middle cells carry their column's name, which phones show because there the cells are stacked."""
+    out = ""
+    for index, cell in enumerate(split(line)):
+        name = f' data-name="{escape(names[index])}"' if 0 < index < len(names) - 1 else ""
+        out += f"<td{name}>{inline(cell)}</td>"
+    return f"<tr>{out}</tr>"
 
 
 def html(source):
@@ -55,11 +63,12 @@ def html(source):
                 out.append(f'<h{level} id="{slug(text)}">{inline(text)}</h{level}>')
         elif line.startswith("|") and index < len(lines) and re.fullmatch(r"[|\s:-]+", lines[index]):
             flush()
-            pair = " pair" if cells(line, "th").count("<th>") == 2 else ""
-            out.append(f'<div class="wide{pair}"><table>{cells(line, "th")}')
+            names = split(line)
+            head = "".join(f"<th>{inline(name)}</th>" for name in names)
+            out.append(f'<div class="wide"><table><tr>{head}</tr>')
             index += 1
             while index < len(lines) and lines[index].startswith("|"):
-                out.append(cells(lines[index], "td"))
+                out.append(row(lines[index], names))
                 index += 1
             out.append("</table></div>")
         elif match := re.match(r"(?:[-*]|\d+\.) +(.+)", line):
