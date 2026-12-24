@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import bbcode
+import pages
 
 HERE = Path(__file__).resolve().parent
 KINDS = [(r"new feature:\s*", "new"), (r"improved:\s*", "improved"), (r"fixed:\s*", "fixed"),
@@ -98,19 +99,20 @@ def main(repo, target):
                 release["game"] = extra["game"]
             releases.append(release)
         # The newest release knows the mod's page, so mods.json only needs it for mods without one.
-        pages = [entry["nexus"] for entry in info.values() if entry.get("nexus")]
-        if pages:
-            mod["nexus"] = pages[-1]
+        known = [entry["nexus"] for entry in info.values() if entry.get("nexus")]
+        if known:
+            mod["nexus"] = known[-1]
     # The Nexus descriptions, with links between the mods staying on the site.
-    pages = {mod["nexus"]: "#" + mod["id"] for mod in mods if mod.get("nexus")}
-    pages["https://next.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads"] = "#mods"
+    links = {mod["nexus"]: f"../{mod['id']}/" for mod in mods if mod.get("nexus")}
+    links["https://next.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads"] = "../#mods"
     for mod in mods:
         text = repo / "nexus" / "descriptions" / (mod["id"] + ".txt")
         if text.is_file():
-            mod["about"] = bbcode.html(text.read_text(encoding="utf-8"), pages)
+            mod["about"] = bbcode.html(text.read_text(encoding="utf-8"), links)
     row = lambda item: json.dumps(item, ensure_ascii=False, separators=(",", ":"))
     body = '{"mods":[\n' + ",\n".join(map(row, mods)) + '\n],"releases":[\n' + ",\n".join(map(row, releases)) + "\n]}\n"
     (target / "data.json").write_text(body, encoding="utf-8", newline="\n")
+    pages.write(target, mods, releases)
     print(f"{len(mods)} mods, {len(releases)} releases, {sum(1 for r in releases if r['d'])} dated")
 
 

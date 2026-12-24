@@ -1,5 +1,9 @@
 (async () => {
 const $ = id => document.getElementById(id);
+// Every mod has its own page, such as /mods/xfx/, which site/build.py writes. The links between them load nothing: go() swaps the view.
+const ROOT = new URL('.', document.currentScript.src).href;
+const pathTo = (m, r) => ROOT + m.id + '/' + (r ? '#' + r.id : '');
+for (const a of document.querySelectorAll('a[href]')) a.href = a.href;
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 const KIND = {new: 'New', improved: 'Improved', fixed: 'Fixed', compat: 'Game update', removed: 'Removed', other: 'Changed'};
@@ -7,7 +11,7 @@ const still = matchMedia('(prefers-reduced-motion:reduce)');
 const TAU = Math.PI * 2;
 
 let data;
-try { data = await (await fetch('data.json')).json(); }
+try { data = await (await fetch(ROOT + 'data.json')).json(); }
 catch { $('read').textContent = 'The release history did not load. Reload the page to try again.'; return; }
 
 const mods = data.mods, all = data.releases, byId = {}, byRelease = {};
@@ -47,14 +51,14 @@ const ring = m => {
   return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="62" fill="url(#halo)"/><g fill="none" stroke="url(#seg)" stroke-width="22">${arcs.join('')}</g></svg>`;
 };
 const main = mods.filter(m => m.main);
-$('stars').innerHTML = main.slice(0, 3).map(m => `<a href="#${m.id}">${ring(m)}<h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${needs(m)}${m.rel.length ? `<div class="ver">${esc(m.rel[0].v)}<small>${day(m.rel[0].d)}, ${count(m.rel.length, 'release')}</small></div>` : ''}</a>`).join('');
-$('list').innerHTML = main.slice(3).map(m => `<a class="row" href="#${m.id}"><div><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${needs(m)}</div>
+$('stars').innerHTML = main.slice(0, 3).map(m => `<a href="${pathTo(m)}">${ring(m)}<h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${needs(m)}${m.rel.length ? `<div class="ver">${esc(m.rel[0].v)}<small>${day(m.rel[0].d)}, ${count(m.rel.length, 'release')}</small></div>` : ''}</a>`).join('');
+$('list').innerHTML = main.slice(3).map(m => `<a class="row" href="${pathTo(m)}"><div><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>${needs(m)}</div>
   <div class="bits" aria-hidden="true">${m.rel.map((r, i) => `<i style="--h:${r.w * 100 | 0}%;--c:${mix(1 - i / m.rel.length)}"></i>`).join('')}</div>
   <div class="ver">${version(m)}</div></a>`).join('');
-$('older').innerHTML = mods.filter(m => !m.main).map(m => `<a href="#${m.id}"><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p></a>`).join('');
+$('older').innerHTML = mods.filter(m => !m.main).map(m => `<a href="${pathTo(m)}"><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p></a>`).join('');
 const recent = all.filter(r => r.d).sort((a, b) => b.d.localeCompare(a.d));
 $('feed').innerHTML = recent.slice(0, 8).map(r =>
-  `<a href="#${r.id}"><time datetime="${r.d}"><b>${day(r.d, {day: 'numeric'})}</b>${day(r.d, {month: 'short', year: 'numeric'})}</time>
+  `<a href="${pathTo(r.mod, r)}"><time datetime="${r.d}"><b>${day(r.d, {day: 'numeric'})}</b>${day(r.d, {month: 'short', year: 'numeric'})}</time>
   <div><h3>${esc(r.mod.name)} ${esc(r.v)}</h3><p>${rich(first(r))}</p></div></a>`).join('');
 
 /* ---------- Mod page ---------- */
@@ -80,7 +84,7 @@ function log(open) {
   const jumps = have < 0 ? [] : list.filter((r, i) => major(r.v) > major((list[i + 1] || mod.rel[have]).v));
   $('note').innerHTML = have < 0 ? 'Pick yours and you only see what changed since.'
     : !list.length ? 'You have the latest version. Go play.'
-    : jumps.length ? 'Read the major versions first, they can change an existing setup: ' + jumps.map(r => `<a href="#${r.id}">${esc(r.v)}</a>`).join(', ') + '.'
+    : jumps.length ? 'Read the major versions first, they can change an existing setup: ' + jumps.map(r => `<a href="${pathTo(r.mod, r)}">${esc(r.v)}</a>`).join(', ') + '.'
     : 'No major version in between.';
   $('log').innerHTML = shown.map((r, i) => `<details id="r-${r.id}" ${open === r.id || (!open && i < 2) || kind !== 'all' ? 'open' : ''}>
     <summary><h3>${esc(r.v)}</h3><span>${day(r.d)}</span><span>${count(r.n, 'change')}</span>${r.game ? `<span>Game version ${esc(r.game)}</span>` : ''}</summary><div class="notes">${body(r)}</div></details>`).join('');
@@ -95,7 +99,7 @@ $('tabs').onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); 
 // The description comes from nexus/descriptions, turned into HTML by site/bbcode.py.
 function about(m, release) {
   $('tabs').hidden = !m.about || !m.rel.length;
-  $('prose').innerHTML = m.about || '';
+  $('prose').innerHTML = (m.about || '').replaceAll('href="../', `href="${ROOT}`);
   $('more').innerHTML = 'This mod is also on ' + stores(m).map(([name, url]) => `<a href="${url}">${name}</a>`).join(' and ') + '.';
   tab(release || !m.about ? 'changes' : 'about');
 }
@@ -124,26 +128,28 @@ $('have').onchange = () => { try { localStorage.setItem('have-' + mod.id, $('hav
 let pick = null;
 function read(r, link) {
   pick = r;
-  $('read').innerHTML = `<b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}, ${count(r.n, 'change')}. ${rich(first(r).length > 110 ? first(r).slice(0, 105).replace(/\s\S*$/, '') + '...' : first(r)).replace(/`/g, '')}<br>${link ? `<a href="#${r.id}">Read the notes</a>` : ''}<small>${mod ? 'The bright ring is this mod. Each segment is a release.' : 'Each ring is a mod, each segment a release. Brighter means more changed.'}</small>`;
+  $('read').innerHTML = `<b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}, ${count(r.n, 'change')}. ${rich(first(r).length > 110 ? first(r).slice(0, 105).replace(/\s\S*$/, '') + '...' : first(r)).replace(/`/g, '')}<br>${link ? `<a href="${pathTo(r.mod, r)}">Read the notes</a>` : ''}<small>${mod ? 'The bright ring is this mod. Each segment is a release.' : 'Each ring is a mod, each segment a release. Brighter means more changed.'}</small>`;
 }
 function buttons(m) {
-  if (!m) return '<a class="main" href="#mods">Browse the mods</a><a href="#latest">Latest releases</a>';
+  if (!m) return `<a class="main" href="${ROOT}#mods">Browse the mods</a><a href="${ROOT}#latest">Latest releases</a>`;
   return '<span>Get it on</span>' + stores(m).map(([name, url]) => `<a class="main" href="${url}">${name}</a>`).join('')
-    + (m.needs ? `<a href="#${m.needs}">Needs ${esc(byId[m.needs].name)}</a>` : '');
+    + (m.needs ? `<a href="${pathTo(byId[m.needs])}">Needs ${esc(byId[m.needs].name)}</a>` : '');
 }
 function route(initial) {
-  // Nexus links name the repo folder and version, such as #XFX-4.0.1, and may arrive before the site has that version.
+  // Nexus links name the repo folder and version, such as /mods/#XFX-4.0.1, and may arrive before the site has that version.
+  const page = byId[location.href.replace(/[?#].*/, '').slice(ROOT.length).split('/')[0]];
   const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase(), r = byRelease[hash];
-  const m = r ? r.mod : byId[hash] || byDir[hash.replace(/-[\d.]+[^-]*$/, '')];
+  const m = r ? r.mod : byId[hash] || byDir[hash.replace(/-[\d.]+[^-]*$/, '')] || page;
+  if (m && (m !== page || byId[hash])) try { history.replaceState(history.state, '', pathTo(m, r)); } catch {}
   document.body.classList.toggle('mod', !!m);
   $('home-view').hidden = !!m; $('mod-view').hidden = !m || !m.rel.length && !m.about;
   $('title').textContent = m ? m.name : 'BYTEBLAZAR';
   $('lead').textContent = m ? m.tag : LEAD;
   $('go').innerHTML = buttons(m);
-  document.title = m ? `${m.name} - BYTEBLAZAR mods` : 'BYTEBLAZAR mods';
+  document.title = m ? `${m.name} - 7 Days to Die mod by BYTEBLAZAR` : "BYTEBLAZAR's 7 Days to Die mods";
   mod = m || null;
   focus(m ? m.ring : -1);
-  if (m) about(m, r);
+  if (m) about(m, r || hash && !byId[hash]);
   if (m && !m.rel.length) { pick = null; $('read').textContent = 'No changelog here yet.'; scrollTo(0, 0); return; }
   read(r || (m ? m.rel[0] : recent[0]), true);
   if (m) {
@@ -155,7 +161,14 @@ function route(initial) {
     else if (!initial) scrollTo(0, 0);
   }
 }
-const LEAD = $('lead').textContent;
+const LEAD = $('lead').dataset.home || $('lead').textContent;
+function show() { route(); if (still.matches) { Object.assign(cam, goal()); draw(0); } }
+function go(url) {
+  try {
+    if (url !== location.href) { history.replaceState({y: scrollY}, ''); history.pushState(null, '', url); }
+  } catch { location.hash = url.split('#')[1] || url.slice(ROOT.length).replace(/\/$/, ''); return; }
+  show();
+}
 
 /* ---------- Search ---------- */
 const lines = all.flatMap(r => r.c.filter(b => b[0] !== 'h').map(b => ({r, text: b[1], low: b[1].toLowerCase()})));
@@ -176,9 +189,9 @@ function search() {
     for (const hit of cut.matchAll(re)) { out += esc(cut.slice(end, hit.index)) + `<mark>${esc(hit[0])}</mark>`; end = hit.index + hit[0].length; }
     return out + esc(cut.slice(end));
   };
-  box.innerHTML = named.map(m => `<a href="#${m.id}"><b>${esc(m.name)}</b>${esc(m.tag)}</a>`).join('')
-    + versions.map(r => `<a href="#${r.id}"><b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}</a>`).join('')
-    + found.slice(0, 30).map(l => `<a href="#${l.r.id}"><b>${esc(l.r.mod.name)} ${esc(l.r.v)}</b>${glow(l.text)}</a>`).join('')
+  box.innerHTML = named.map(m => `<a href="${pathTo(m)}"><b>${esc(m.name)}</b>${esc(m.tag)}</a>`).join('')
+    + versions.map(r => `<a href="${pathTo(r.mod, r)}"><b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}</a>`).join('')
+    + found.slice(0, 30).map(l => `<a href="${pathTo(l.r.mod, l.r)}"><b>${esc(l.r.mod.name)} ${esc(l.r.v)}</b>${glow(l.text)}</a>`).join('')
     + (found.length > 30 ? `<p>${found.length - 30} more. Add a word to narrow it down.</p>` : '')
     || '<p>Nothing in any changelog mentions that.</p>';
   box.hidden = false; box.scrollTop = 0;
@@ -198,9 +211,8 @@ $('q').onkeydown = e => {
 addEventListener('click', e => {
   if (e.target.closest('#hits a')) { $('hits').hidden = true; $('q').value = ''; $('q').blur(); }
   else if (!e.target.closest('.chin')) $('hits').hidden = true;
-  // Following a link to the page already shown changes no hash, so route by hand.
-  const a = e.target.closest('a[href^="#"]');
-  if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); }
+  const a = e.target.closest('a[href]');
+  if (a && a.href.startsWith(ROOT) && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); go(a.href); }
 });
 
 /* ---------- The disk: one ring per mod, one segment per release ---------- */
@@ -328,12 +340,12 @@ hero.addEventListener('click', e => {
   if (!hit) return;
   flare = 1;
   // A finger covers what it taps, so a tap selects and the link opens it.
-  if (e.pointerType === 'mouse') location.hash = hit.id; else { hover = null; mouse = null; }
+  if (e.pointerType === 'mouse') go(pathTo(hit.mod, hit)); else { hover = null; mouse = null; }
 });
 sprites();
 new ResizeObserver(size).observe(hero);
 new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !still.matches) requestAnimationFrame(frame); }).observe(hero);
-addEventListener('hashchange', () => { route(); if (still.matches) { Object.assign(cam, goal()); draw(0); } });
+addEventListener('popstate', e => { show(); if (e.state) scrollTo(0, e.state.y); });
 size(); route(true);
 if (still.matches) draw(0); else requestAnimationFrame(frame);
 })();
