@@ -1,10 +1,7 @@
 [color=#00ff00]&lt;ADHD_Section&gt;[/color]
 <br />[center][img]https://media.giphy.com/media/Z4alZl8V1cmHK/giphy.gif[/img][/center]
 <br />
-<br />[quote][size=5][b][font=Comic Sans MS]This mod is [color=#00ff00]client-side only.[/color] Dedicated servers don't need it (having it there doesn't hurt though).[/font][/b][/size][/quote]
-<br />[quote][size=5][b][font=Comic Sans MS]You get the full effect from your [color=#ffff00]second launch[/color] onwards. The first time you play, it prepares the textures of your other mods in the background, and a chat message tells you when to restart.[/font][/b][/size][/quote]
-<br />[quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote]
-<br />[color=#00ff00]&lt;/ADHD_Section&gt;[/color]
+<br />[quote][size=5][b][font=Comic Sans MS]This mod is [color=#00ff00]client-side only.[/color] Dedicated servers don't need it (having it there doesn't hurt though).[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]You get the full effect from your [color=#ffff00]second launch[/color] onwards. The first time you play, it prepares the textures of your other mods in the background, and a chat message tells you when to restart.[/font][/b][/size][/quote][quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote][color=#00ff00]&lt;/ADHD_Section&gt;[/color]
 <br />[line]
 <br />
 <br />[size=4]You're looting a town. The brick walls look great. The sidewalk looks great. The zombie about to eat your face looks great. And right in the middle of it all sits a car that looks like it was painted from memory by someone who lost their glasses.
