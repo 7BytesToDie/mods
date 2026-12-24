@@ -14,7 +14,7 @@
 
 It needs no changes to other mods and works with any number of them, including mods made to patch other mods and mods that turn load errors into warnings.
 
-This page is the short version. Everything here, and every setting and console command, is covered in more detail in [color=#00ff00]README.md[/color].[/size]
+This page is the short version. Everything here, and every setting and console command, is covered in more detail in [url=https://7bytestodie.github.io/mods/runtimeocd/readme/]README.md[/url].[/size]
 
 [font=Impact][size=6]Safe by design[/size][/font]
 [size=4]A troubleshooting tool is no good if it becomes the trouble, so RuntimeOCD stays out of the way:[/size]
@@ -64,7 +64,7 @@ This page is the short version. Everything here, and every setting and console c
 [*][size=4][b]ocd suspects MyMod[/b]: the mods whose patches or code acted on MyMod's work, one line each, most severe first.[/size][/*]
 [*][size=4][b]ocd report[/b]: a short digest of the last report, and where to find it.[/size][/*]
 [*][size=4][b]ocd status[/b]: the settings in use, and where the settings and reports are.[/size][/*]
-[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [color=#00ff00]README.md[/color].[/size]
+[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [url=https://7bytestodie.github.io/mods/runtimeocd/readme/]README.md[/url].[/size]
 [line]
 
 [font=Impact][size=6]F.A.Q.[/size][/font]
