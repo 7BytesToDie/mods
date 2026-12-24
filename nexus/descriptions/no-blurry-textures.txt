@@ -37,8 +37,6 @@ Both problems often start in the same place. Many mods have textures that the ga
 [*][size=4][b]You tried an older version and it cost you performance:[/b] this is the version to try again.[/size][/*]
 [*][size=4][b]Your mod list is longer than your grocery list:[/b] give it a try, since fixing the textures of your mods can free up a lot of memory. If everything around you still doesn't fit on your graphics card after that, you can still get stutter. Lower the texture quality in the video options, or part ways with some of the mods that add new assets.[/size][/*]
 [/list]
-
-[size=4][color=#ff0000][b]Disclaimer[/b][/color]: this mod will not do miracles. It can't add memory to your graphics card, and sharp textures take up more of it than blurry ones. As long as you don't go overboard with mods that add new assets, eat veggies, exercise regularly, and get good sleep, everything should be fine. Proud of you for reading the fine print, by the way![/size]
 [line]
 
 [font=Impact][size=6]F.A.Q.[/size][/font]
