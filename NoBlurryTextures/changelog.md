@@ -1,3 +1,10 @@
+# No Blurry Textures 1.3.1
+
+- Improved: Taking a mod out and putting it back no longer means that its textures have to be prepared again. The prepared copies are now kept for 30 days after a mod was last seen, or until the disk space is needed.
+- Improved: The stats file now covers blur and full video memory separately. Before, it could say that you did not need this mod while your graphics card was full.
+- Improved: When your video memory was full for a minute or more, the stats file now suggests what can help in your case, such as restarting the game or closing other programs.
+
+
 # No Blurry Textures 1.3.0
 
 - New feature: The mod now also helps with performance. Older versions kept textures sharp by letting the game use more memory, which could fill up your graphics card and cause stutter. This version makes the textures of your other mods use less memory instead. Many mods have textures that the game can only load at full resolution, all the time. The mod makes copies of their asset bundles in which the game can load each texture at the resolution it needs. The copies are made in the background the first time you play, and used from the next launch. The original files are never changed.
