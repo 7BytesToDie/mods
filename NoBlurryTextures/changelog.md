@@ -17,3 +17,38 @@
 - Fixed: The VRAM deficit in the stats file could be too high, because it was added up again after changing the game's options.
 
 
+# No Blurry Textures 1.2.0.1
+
+- Fixed: Harmless exception thrown by the constructor for dedicated servers
+
+
+# No Blurry Textures 1.2.0.0
+
+- Changed: Added a check to prevent the mod from running for dedicated servers (no reason to run this server-side)
+- Improved: Various optimizations and improvements for robustness.
+- Improved: LastSessionStats.log improvements:
+- Improved: Added a Session Duration entry for quick reference.
+- Improved: Added a separate entry for lowest-mode average FPS during the last hour of gameplay, to have a measure of how much performance degraded over time.
+- Improved: Other minor improvements.
+
+
+# No Blurry Textures 1.1.0.0
+
+- New feature: Efficient (inexpensive) profiling and logging to help users find out how much of a VRAM deficit they have (if any) as well as their average FPS per session. The log file (LastSessionStats.log) is created in the mod's folder upon closing the game and, as the name suggests, it's not incremental.
+- Improved: Minor optimizations.
+
+
+# No Blurry Textures 1.0.1.1
+
+- Improved: Budget updates automatically roughly every 2 seconds
+
+
+# No Blurry Textures 1.0.1.0
+
+- Improved: Switched to a transpiler for compatibility.
+- New feature: Non-nuclear option.
+
+
+# No Blurry Textures 1.0.0.0
+
+- New feature: Initial release

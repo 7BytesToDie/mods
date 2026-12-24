@@ -7,7 +7,7 @@
 # Singularity 7.0.1
 
 - Fixed: An sgop operation using modsetting() could fail to load when no game was running, such as when creating a world in the world editor. sgop now gets the setting from Gears the same way a cond does, so both always get the same value (see blocks.xml).
-- Improved: An sgop that uses modsetting() now requires Gears. Put such patches inside mod_loaded('Gears'), or loading stops with an error naming Gears (see blocks.xml).
+- Changed: An sgop that uses modsetting() now requires Gears. Put such patches inside mod_loaded('Gears'), or loading stops with an error naming Gears (see blocks.xml).
 
 
 # Singularity 7.0.0
@@ -17,8 +17,8 @@
 - New feature: SetCVarFromGearsSetting action, which stores a player's own Gears Global setting in a local cvar that XML can check (see blocks.xml).
 - New feature: DisableCustomDrowningEffectsCVar and DisableCustomBurningEffectsCVar properties, which switch the custom drowning and burning screen effects off for a single player (see blocks.xml).
 - New feature: FlashColor enum in Singularity.Core, for Gears selectors.
-- Improved: Renamed the SG_XFXIsNonlethalExplosive property to SG_NonlethalExplosive. The old name is no longer read.
-- Improved: Renamed the stock sounds bbxfx_ringingEars, bbxfx_loudBang and bbxfx_fastHeartbeat to SG_RingingEars, SG_LoudBang and SG_FastHeartbeat. The old names no longer exist.
+- Changed: Renamed the SG_XFXIsNonlethalExplosive property to SG_NonlethalExplosive. The old name is no longer read.
+- Changed: Renamed the stock sounds bbxfx_ringingEars, bbxfx_loudBang and bbxfx_fastHeartbeat to SG_RingingEars, SG_LoudBang and SG_FastHeartbeat. The old names no longer exist.
 - Improved: The non-lethal explosive examples in blocks.xml now use the Explosion properties the game actually reads (Buff, RadiusEntities), and the documentation now says that blocks between the blast and an entity shield it.
 - Improved: Release builds now include debug symbols, so Singularity errors in the log show line numbers.
 - Fixed: The color attribute of SG_VFXOverlay screen effects was ignored, so every overlay showed as white.
@@ -35,14 +35,14 @@
 - New feature: `<sgop>` standalone patch element, with the operations `scalePercent`, `floor`, `ceil`, `appendText` and `prependText`, and `segment` and `group` for regex-targeted changes.
 - New feature: Console commands `sgroll`, `sgstalk` and `sgmove` for inspecting roll state, stalking and movement.
 - New feature: Added a loading screen tip.
-- Improved: The `singularity_op` attribute on `<set>` and `<setattribute>` is removed. Use `<sgop>` instead. The element's placeholder value is now applied.
-- Improved: `SG_AIConfidenceScale` is renamed `SG_AIConfidenceFactor`. The old name is no longer read.
-- Improved: `fleeCorpses` is removed from `EAIRunawayFromEntitySG`. Include the `Corpse` token in `flags` instead.
-- Improved: Corpse eating in `EAISetTargetSG` is now opt-in. Previously a hungry entity with no corpse settings ate any corpse except its own class. Corpse scanning now requires `corpseClass`, `corpseFlags`, `corpseRadius` or `cannibalismChance`. With `cannibalismChance` alone, an entity eats only its own class, and only when the roll succeeds.
+- Removed: The `singularity_op` attribute on `<set>` and `<setattribute>`. Use `<sgop>` instead. The element's placeholder value is now applied.
+- Changed: `SG_AIConfidenceScale` is renamed `SG_AIConfidenceFactor`. The old name is no longer read.
+- Removed: `fleeCorpses` in `EAIRunawayFromEntitySG`. Include the `Corpse` token in `flags` instead.
+- Changed: Corpse eating in `EAISetTargetSG` is now opt-in. Previously a hungry entity with no corpse settings ate any corpse except its own class. Corpse scanning now requires `corpseClass`, `corpseFlags`, `corpseRadius` or `cannibalismChance`. With `cannibalismChance` alone, an entity eats only its own class, and only when the roll succeeds.
 - Improved: Malformed numeric config values now raise an error naming the property, instead of silently falling back to a default.
 - Improved: `EAIRunawayWhenHurtSG` fires on damage taken while no other combat task is running, such as a hit from an unseen source while wandering. The default `healthPer` stays at 1.0.
 - Improved: `EAIRunawayFromEntitySG` no longer startles on repeated noise from the same source. A louder source still does.
-- Improved: Rage from wounds while fleeing now triggers below 50% health (it was 20%). Rage also triggers when cornered mid-flee, and when startled while confident enough to fight the source.
+- Changed: Rage from wounds while fleeing now triggers below 50% health (it was 20%). Rage also triggers when cornered mid-flee, and when startled while confident enough to fight the source.
 - Fixed: `EAIRunawayWhenHurtSG` no longer retreats to a remembered spot while its attacker is still visible.
 - Fixed: Death bookkeeping for groups no longer runs twice when SGAI is enabled, and no longer runs when it is disabled. It now also runs on the first real transition to dead, so pack cleanup after an alpha dies works.
 - Fixed: Re-enraging an already enraged entity no longer replays the distressed alert sound.
@@ -61,39 +61,38 @@
 
 # Singularity 4.2.0
 
-- New MinEventActionRollEntitySpeed applies a deterministic per-entity multiplier to aggro, aggro-max, and panic speeds. Walk and night speeds can be varied via optional walkMin/walkMax attributes (default 1.0, no change) since walk-cycle animations foot-slide under variation.
-- MinEventActionRollEntityScale now multiplies EntityClass.SizeScale instead of replacing it. This composes cleanly with any mod that sets SizeScale, and the action is idempotent, so it can safely fire more than once.
-- New SG_FacingConeDegrees property for explosives. When set to a non-zero half-angle, buffs gated on the target's facing direction can suppress themselves when the target is looking away from the blast. Works on both nonlethal and lethal explosives. Example: stun grenades no longer flash a player who was turned away, while still ringing the ears and applying deafness.
-- Per-entity rolls for scale, speed, and material variants now use distinct hash salts. An entity's percentile on one axis is no longer correlated with its percentile on another, so a small animal is not also always a slow one or always a particular material variant.
-- blocks.xml completely restructured to be load-order agnostic. Each property class (AdvancedSkyManager, ServerPolicies, ScreenEffects, XMLExtensions) is now guarded by its own conditional and populated via prepend, rather than being created inside a single monolithic block. The SingularityConfig block itself is also only appended if it does not already exist. This means other mods can add their own properties to those classes without their patches and Singularity's colliding or overwriting each other, regardless of which loads first.
-- blocks.xml documentation rewritten. RollEntityScale's entry now describes the multiplication semantics and idempotency. RollEntitySpeed's entry is new. The Non-Lethal Explosives section gained a Directional Buff Gating subsection with angle guidance and an example, plus a Limitations note explaining that facing gating does not apply to buffs applied outside of an explosion (such as a hitscan weapon adding a buff on hit).
-- Material override debug logging is now behind a DEBUG conditional and uses the game's Log.Out rather than Unity's Debug.Log, so no log output appears in Release builds. Parse failures now use Log.Warning instead of Debug.LogWarning.
-- Minor code cleanup in EAIRunawayWhenHurtSG: IsEntityBusy simplified to an expression-bodied member, and a string interpolation format specifier fixed.
+- New feature: MinEventActionRollEntitySpeed applies a deterministic per-entity multiplier to aggro, aggro-max, and panic speeds. Walk and night speeds can be varied via optional walkMin/walkMax attributes (default 1.0, no change) since walk-cycle animations foot-slide under variation.
+- Changed: MinEventActionRollEntityScale now multiplies EntityClass.SizeScale instead of replacing it. This composes cleanly with any mod that sets SizeScale, and the action is idempotent, so it can safely fire more than once.
+- New feature: SG_FacingConeDegrees property for explosives. When set to a non-zero half-angle, buffs gated on the target's facing direction can suppress themselves when the target is looking away from the blast. Works on both nonlethal and lethal explosives. Example: stun grenades no longer flash a player who was turned away, while still ringing the ears and applying deafness.
+- Improved: Per-entity rolls for scale, speed, and material variants now use distinct hash salts. An entity's percentile on one axis is no longer correlated with its percentile on another, so a small animal is not also always a slow one or always a particular material variant.
+- Improved: blocks.xml completely restructured to be load-order agnostic. Each property class (AdvancedSkyManager, ServerPolicies, ScreenEffects, XMLExtensions) is now guarded by its own conditional and populated via prepend, rather than being created inside a single monolithic block. The SingularityConfig block itself is also only appended if it does not already exist. This means other mods can add their own properties to those classes without their patches and Singularity's colliding or overwriting each other, regardless of which loads first.
+- Improved: blocks.xml documentation rewritten. RollEntityScale's entry now describes the multiplication semantics and idempotency. RollEntitySpeed's entry is new. The Non-Lethal Explosives section gained a Directional Buff Gating subsection with angle guidance and an example, plus a Limitations note explaining that facing gating does not apply to buffs applied outside of an explosion (such as a hitscan weapon adding a buff on hit).
+- Improved: Material override debug logging is now behind a DEBUG conditional and uses the game's Log.Out rather than Unity's Debug.Log, so no log output appears in Release builds. Parse failures now use Log.Warning instead of Debug.LogWarning.
 - Compatibility note: because the roll algorithm gained a salt parameter, existing entities will be assigned new scale, speed, and material variant values on first load. This only affects saves created before 4.2.0 and only matters if you use SG_MaterialColor / SG_MaterialFloat or RollEntityScale on your classes.
 
 # Singularity 4.1.3
 
-- Improved hysteresis in EAIFollowAlphaSG
-- Removed unwanted home-return from EAIApproachAndAttackTargetSG while keeping chase timeout.
-- Fixed erratic behavior caused by EAIRunawayWhenHurtSG
-- Ensured retreat can interrupt eating (priority-driven)
-- Fixed edge-case NRE during entity initialisation.
+- Improved: Hysteresis in EAIFollowAlphaSG
+- Fixed: Removed unwanted home-return from EAIApproachAndAttackTargetSG while keeping chase timeout.
+- Fixed: Erratic behavior caused by EAIRunawayWhenHurtSG
+- Improved: Ensured retreat can interrupt eating (priority-driven)
+- Fixed: Edge-case NRE during entity initialisation.
 
 # Singularity 4.1.2
 
-- Fixed omitted confidence check that was causing predators to run away too easily.
+- Fixed: Omitted confidence check that was causing predators to run away too easily.
 
 # Singularity 4.1.1
 
-Added guard to prevent NRE related to Twitch Integration
+- Fixed: Added guard to prevent NRE related to Twitch Integration
 
 # Singularity 4.1.0
 
-- Material overrides now respect an optional variantName attribute. Omitting it keeps all overrides combined into one fixed look (same visual result as before). Using distinct names creates separate variants, with deterministic pseudo-random selection per entity. Existing mods retain the same visual outcome; this just makes variant creation more intentional. See blocks.xml for details (it is much clearer there than a short changelog entry will ever be). Technically, this is a breaking change, but I released 4.0.0 so recently, that I'm treating it as an improvement when it comes to versioning. Variants in the original implementation were as good as broken in terms of usefulness anyway.
+- Improved: Material overrides now respect an optional variantName attribute. Omitting it keeps all overrides combined into one fixed look (same visual result as before). Using distinct names creates separate variants, with deterministic pseudo-random selection per entity. Existing mods retain the same visual outcome; this just makes variant creation more intentional. See blocks.xml for details (it is much clearer there than a short changelog entry will ever be). Technically, this is a breaking change, but I released 4.0.0 so recently, that I'm treating it as an improvement when it comes to versioning. Variants in the original implementation were as good as broken in terms of usefulness anyway.
 
 # Singularity 4.0.1
 
-- Hotfix for XML encoding
+- Fixed: XML encoding
 
 # Singularity 4.0.0
 
@@ -248,11 +247,11 @@ MinEventActionRollEntityScale - attributes min and max (floats).
 DEPRECATED AND REMOVED FEATURES
 
 The following previous features are now fully replaced and should be removed from mod configuration:
-- The old Gregariousness system (Singularity_Gregariousness entity property and Singularity_GroupSize entity property) is replaced by the chance and groupSize parameters on EAIGroupUpSG.
-- The SetAsTargetIfHurt bypass transpiler is removed; revenge targeting is now handled by the unified target scoring.
-- The RunawayFromEntity no-implicit-player patch is superseded by the new flee task's flag and forced type system.
-- The SetNearestCorpseAsTarget class filter and cannibalism patches are replaced by the unified corpse targeting in EAISetTargetSG.
-- The assist-related SetAttackTarget patch is replaced by group shared target and defense priority (priority 3) in target scoring.
+- Removed: The old Gregariousness system (Singularity_Gregariousness entity property and Singularity_GroupSize entity property) is replaced by the chance and groupSize parameters on EAIGroupUpSG.
+- Removed: The SetAsTargetIfHurt bypass transpiler is removed; revenge targeting is now handled by the unified target scoring.
+- Removed: The RunawayFromEntity no-implicit-player patch is superseded by the new flee task's flag and forced type system.
+- Removed: The SetNearestCorpseAsTarget class filter and cannibalism patches are replaced by the unified corpse targeting in EAISetTargetSG.
+- Removed: The assist-related SetAttackTarget patch is replaced by group shared target and defense priority (priority 3) in target scoring.
 
 All old feature switches (e.g., EntityGregariousness, SetAsTargetIfHurt_BypassSameTypeCheck, RunawayFromEntity_NoImplicitPlayer, SetNearestCorpseAsTarget_Filters) are now obsolete and have no effect.
 
@@ -280,18 +279,18 @@ I am not going to write a full migration guide here. Read the updated blocks.xml
 
 # Singularity 3.0.2
 
-- Fixed assist radius sometimes applying incorrectly or using stale data
-- Improved performance and memory usage of group AI scans
-- Improved robustness of group tracking
+- Fixed: Assist radius sometimes applying incorrectly or using stale data
+- Improved: Performance and memory usage of group AI scans
+- Improved: Robustness of group tracking
 
 # Singularity 3.0.1
 
-- Improved compatibility with other mods
+- Improved: Compatibility with other mods
 
 # Singularity 3.0.0
 
-- 3.0 Compatibility
-- Added: Override Trader Schedule switch
+- 7DTD 3.0 compatibility: Updated for 7DTD 3.0.
+- New feature: Override Trader Schedule switch
 
 # Singularity 2.0.0
 
@@ -305,69 +304,67 @@ Advanced Sky Manager changes:
 # Singularity 1.6.0
 
 - New feature: some math functions in XML. See blocks.xml for details, and remember: with great power comes great responsibility.
-- 2.6 stable compatibility.
-- Fixed mismatching end of blood moons when using the Advanced Sky Manager.
+- 7DTD 2.6 compatibility: Updated for 2.6 stable.
+- Fixed: Mismatching end of blood moons when using the Advanced Sky Manager.
 
 # Singularity 1.5.0
 
-- Switched to SemVer
-- Added an AdvancedSkyManager section. Read blocks.xml for details.
+- New feature: An AdvancedSkyManager section. Read blocks.xml for details.
 
 # Singularity 1.4.0.2
 
-- Renamed folder to avoid locale issues with applications like Wabbajack
+- Changed: Renamed folder to avoid locale issues with applications like Wabbajack
 
 # Singularity 1.4.0.1
 
-- Hotfix: Set AllowSpawnNearBackpack to default before closing to avoid issues
+- Fixed: Set AllowSpawnNearBackpack to default before closing to avoid issues
 
 # Singularity 1.4.0.0
 
-- Added NoRespawnNearBackpack server policy
+- New feature: NoRespawnNearBackpack server policy
 
 # Singularity 1.3.0.1
 
-- Gregariousness: Fixed group counter-attacking behavior not triggering when playing offline.
-- Improved examples in blocks.xml
-- Very minor refactoring
+- Fixed: Gregariousness: Group counter-attacking behavior not triggering when playing offline.
+- Improved: Examples in blocks.xml
 
 # Singularity 1.3.0.0
 
-- Groups of gregarious entities can now be capped in size using a Singularity_GroupSize property (read blocks.xml for details).
-- Updated documentation about Singularity_Gregariousness.
+- New feature: Groups of gregarious entities can now be capped in size using a Singularity_GroupSize property (read blocks.xml for details).
+- Improved: Updated documentation about Singularity_Gregariousness.
 
 # Singularity 1.2.0.0
 
-- Added a ServerPolicies section in blocks.xml and implemented the first (and likely only one ever), which allows servers to dictate the Brightness (OptionsGfxBrightness) of clients when they join.
-- Reworked gregariousness. Gregarious entities now travel from further away to join other gregarious entities of their type.
-- Fixed inline documentation in blocks.xml regarding cannibalism.
-- Officially dropped backward compatibility (got enough on my plate, sorry).
-- Other minor improvements and optimizations.
-- Tidied things up in the source enough to be worth a mention, but unless you are a GitHub rat you won't care about this one.
+- New feature: A ServerPolicies section in blocks.xml, with the first policy (and likely only one ever), which allows servers to dictate the Brightness (OptionsGfxBrightness) of clients when they join.
+- Improved: Reworked gregariousness. Gregarious entities now travel from further away to join other gregarious entities of their type.
+- Fixed: Inline documentation in blocks.xml regarding cannibalism.
+- Changed: Officially dropped backward compatibility (got enough on my plate, sorry).
+- Improved: Other minor improvements and optimizations.
+- Improved: Tidied things up in the source enough to be worth a mention, but unless you are a GitHub rat you won't care about this one.
 
 # Singularity 1.1.0.1
 
-- Made NetPackageItemActionSound.GetLength() dynamic to prevent disconnections in multiplayer and for optimization
-- ItemActionRanged_Patches.UpdateSounds sends NetPackages only when needed
-- Fixed errors when dedicated servers load
+- Fixed: Made NetPackageItemActionSound.GetLength() dynamic to prevent disconnections in multiplayer and for optimization
+- Improved: ItemActionRanged_Patches.UpdateSounds sends NetPackages only when needed
+- Fixed: Errors when dedicated servers load
 
 # Singularity 1.1.0.0
 
-- Adds five new entity-AI-related features that give entities more advanced decision-making (see blocks.xml for more info). For reference: New entity class types, EntityGregariousness, SetAsTargetIfHurt_BypassSameTypeCheck, RunawayFromEntity_NoImplicitPlayer, SetNearestCorpseAsTarget_Filters.
+- New feature: Five new entity-AI-related features that give entities more advanced decision-making (see blocks.xml for more info). For reference: New entity class types, EntityGregariousness, SetAsTargetIfHurt_BypassSameTypeCheck, RunawayFromEntity_NoImplicitPlayer, SetNearestCorpseAsTarget_Filters.
 
 # Singularity 1.0.1.3
 
-Fixes regression (1.0.1.2): custom ammo sounds always applied, even with normal ammo.
-Performance improvements.
+- Fixed: Custom ammo sounds always applied, even with normal ammo (regression from 1.0.1.2).
+- Improved: Performance improvements.
 
 # Singularity 1.0.1.2
 
-- Fixed custom ammo sounds feature breaking silencers
+- Fixed: Custom ammo sounds feature breaking silencers
 
 # Singularity 1.0.1.1
 
-- Fixes click in ear ringing sound loop
+- Fixed: Click in ear ringing sound loop
 
 # Singularity 1.0.1.0
 
-Ringing ears sound loop
+- New feature: Ringing ears sound loop

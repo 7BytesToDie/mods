@@ -6,7 +6,7 @@ const pathTo = (m, r) => ROOT + m.id + '/' + (r ? '#' + r.id : '');
 for (const a of document.querySelectorAll('a[href]')) a.href = a.href;
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-const KIND = {new: 'New', improved: 'Improved', fixed: 'Fixed', compat: 'Game update', removed: 'Removed', other: 'Changed'};
+const KIND = {new: 'New', improved: 'Improved', fixed: 'Fixed', compat: 'Game update', changed: 'Changed', removed: 'Removed'};
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const TAU = Math.PI * 2;
 

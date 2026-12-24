@@ -54,11 +54,11 @@
 
 # RuntimeOCD 1.0.0
 
-- Improved: The mod folder is now RuntimeOCD instead of ___RuntimeOCD, since RuntimeOCD no longer needs to load early. Delete the old ___RuntimeOCD folder when updating: both folders have the same mod name, and the game loads the old one and ignores the new one.
+- Changed: The mod folder is now RuntimeOCD instead of ___RuntimeOCD, since RuntimeOCD no longer needs to load early. Delete the old ___RuntimeOCD folder when updating: both folders have the same mod name, and the game loads the old one and ignores the new one.
 - Improved: Reports are now Markdown files in a RuntimeOCD_reports folder next to the game's own logs, the folder the game's "open logs" button opens, instead of text files in the logs folder inside RuntimeOCD's data folder. The old logs folder, with meta.json in it, is no longer used and can be deleted.
 - Improved: Reports are a summary (summary.md), the changes since the last report (changes.md), everything in one file to share (full_report.md), a file for other tools (report.json), one file per kind of entry sorted by severity, and one file per mod.
-- Improved: The settings DetectConflicts and DetectConflictsOnlyWhenModsChanged are replaced by ConflictReports (Off, WhenModsChange, EveryGame), and PreventChallengeCategoryCollisions by RemoveIdenticalCopies. An existing settings.json is converted on first start.
-- Improved: The runtimeocd dump console command is replaced by ocd, with status, report, patches, lookups, exceptions, fx, mixer and debug subcommands.
+- Changed: The settings DetectConflicts and DetectConflictsOnlyWhenModsChanged are replaced by ConflictReports (Off, WhenModsChange, EveryGame), and PreventChallengeCategoryCollisions by RemoveIdenticalCopies. An existing settings.json is converted on first start.
+- Changed: The runtimeocd dump console command is replaced by ocd, with status, report, patches, lookups, exceptions, fx, mixer and debug subcommands.
 - Improved: A new report is made when the load order, a mod's version, any mod's config XML, Localization.csv or DLLs, the mods that did not load, the game version or the Gears settings change, not only the load order.
 - Improved: Every XML patch command is watched, including commands other mods add to the game.
 - Improved: Removal, Element Override, Attribute Override, Sibling Collision and Forced Parenthood entries say what the patch did and how each other mod is involved. Attribute changes are compared per attribute, and text changes only with other text changes.
@@ -91,80 +91,77 @@
 
 # RuntimeOCD 0.15.2
 
-- Removed leftover debug messages
+- Removed: Leftover debug messages
 
 # RuntimeOCD 0.15.1
 
-- Fixed long-standing AudioMixer Heap race condition that occasionally got states stuck in multiplayer
-- Refactoring
+- Fixed: Long-standing AudioMixer Heap race condition that occasionally got states stuck in multiplayer
 
 # RuntimeOCD 0.15.0.1
 
-- Fixed Audio Mixer states getting stuck sometimes, and made the Audio Mixer heap more robust overall.
+- Fixed: Audio Mixer states getting stuck sometimes. The Audio Mixer heap is also more robust overall.
 
 # RuntimeOCD 0.15.0.0
 
-- More consistent conflict logging
-- Replaced the ID builder for heap features so it's more reliable
+- Improved: More consistent conflict logging
+- Improved: Replaced the ID builder for heap features so it's more reliable
 
 # RuntimeOCD 0.14.0.0
 
-- Fix: The Audio Mixer heap feature now correctly handles the case of sources turning off AM states without first turning them on (that means unconditionally turning them off)
+- Fixed: The Audio Mixer heap feature now correctly handles the case of sources turning off AM states without first turning them on (that means unconditionally turning them off)
 - New feature: Explosion Buffs Merger. Similar to the BuffsOnWalkedOn merger, except for buffs applied by explosives. Configurable (On by default)
-- Refactoring
 
 # RuntimeOCD 0.13.0.0
 
-- Fixed occasional *IndexOutOfRangeException* caused by mishandled indexing of hardcoded ScreenEffects (oops).
-- Refactored the ConflictDetector for more robustness and added a try-catch that logs an exception but doesn't rethrow, to prevent non-essential code (the conflict logger) from interrupting the normal loading of XML files in the rare scenario of RuntimeOCD clashing with other mods.
+- Fixed: Occasional *IndexOutOfRangeException* caused by mishandled indexing of hardcoded ScreenEffects (oops).
+- Improved: Refactored the ConflictDetector for more robustness and added a try-catch that logs an exception but doesn't rethrow, to prevent non-essential code (the conflict logger) from interrupting the normal loading of XML files in the rare scenario of RuntimeOCD clashing with other mods.
 
 # RuntimeOCD 0.12.1.1
 
-- Fixed and improved reflection helpers to amend 0.12.1.0 and hopefully this time really really improve compatibility with other mods.
+- Fixed: Reworked the reflection helpers to amend 0.12.1.0 and hopefully this time really really improve compatibility with other mods.
 
 # RuntimeOCD 0.12.1.0
 
-- Added safeguards when building MinEventParams ID strings to hopefully improve compatibility with other mods and versions of the game.
+- Improved: Added safeguards when building MinEventParams ID strings to hopefully improve compatibility with other mods and versions of the game.
 
 # RuntimeOCD 0.12.0.0
 
 - New feature: AudioMixer states from different sources are now applied as a heap, similar to the Screen Effects heap introduced in 0.11.0.0. This will automagically improve compatibility between mods that trigger AudioMixer transitions (stunned, deafened).
-- Added configuration option in settings.json to control the new AudioMixer heap.
-- Fixed conflict detector logging the summary more than once per session (after loading multiple times).
-- Fixed some edge-case errors and race conditions.
-- Minor optimizations.
+- New feature: Configuration option in settings.json to control the new AudioMixer heap.
+- Fixed: Conflict detector logging the summary more than once per session (after loading multiple times).
+- Fixed: Some edge-case errors and race conditions.
+- Improved: Minor optimizations.
 
 # RuntimeOCD 0.11.0.0
 
-- Fixed BuffsWhenWalkedOn regression
+- Fixed: BuffsWhenWalkedOn regression
 - New feature: Screen Effects from different sources are now applied as a heap, where the ones with strongest intensity take priority over the weaker ones. This will automagically improve compatibility between mods that apply screen effects (such as blur, greyscale, you name it).
-- Added "ScreenEffectsCompatibility" configuration option for the Screen Effects heap feature (enabled by default)
+- New feature: "ScreenEffectsCompatibility" configuration option for the Screen Effects heap feature (enabled by default)
 
 # RuntimeOCD 0.10.1.0
 
-- Changed the color of the console message showing the path, for better visibility.
-- The summary log entries no longer show the difference with previous results between brackets when previous results were not found.
+- Improved: The console message showing the path has a new color, for better visibility.
+- Improved: The summary log entries no longer show the difference with previous results between brackets when previous results were not found.
 
 # RuntimeOCD 0.10.0.0
 
-- Overhauled logging: Conflicts are logged to files now, grouped into directories to ease searching. Once the host finishes loading into the game, a summary is printed to the console listing how many potential conflicts were detected in each category.
-- Implemented configuration options. Load a savefile once for the files to be generated. The path is Roaming\7DaysToDie\RuntimeOCD\settings.json
-- DetectConflicts (default true): Toggle conflict detection on/off. The Conflict Detector runs only once per game session, regardless of how many times a world is loaded.
-- DetectConflictsOnlyWhenModsChanged (default true): If true, this new feature will allow the Conflict Detector to run only when the load order of mods has changed, or when mods were added, removed, or updated to a different version.
-- MergeBuffsWhenWalkedOn (default true): Toggles merging BuffsWhenWalkedOn properties on/off.
-- PreventChallengeCategoryCollisions (default true): Toggles the tiny hack that prevents the game from throwing an error when adding a category that already exists.
-- Code refactoring and optimizations.
+- Improved: Overhauled logging: Conflicts are logged to files now, grouped into directories to ease searching. Once the host finishes loading into the game, a summary is printed to the console listing how many potential conflicts were detected in each category.
+- New feature: Configuration options. Load a savefile once for the files to be generated. The path is Roaming\7DaysToDie\RuntimeOCD\settings.json
+- New feature: DetectConflicts (default true): Toggle conflict detection on/off. The Conflict Detector runs only once per game session, regardless of how many times a world is loaded.
+- New feature: DetectConflictsOnlyWhenModsChanged (default true): If true, this new feature will allow the Conflict Detector to run only when the load order of mods has changed, or when mods were added, removed, or updated to a different version.
+- New feature: MergeBuffsWhenWalkedOn (default true): Toggles merging BuffsWhenWalkedOn properties on/off.
+- New feature: PreventChallengeCategoryCollisions (default true): Toggles the tiny hack that prevents the game from throwing an error when adding a category that already exists.
+- Improved: Optimizations.
 
 # RuntimeOCD 0.9.0.2
 
-- Removed leftover Log.Warn() call previously used for debugging.
-- Fixed regression from 0.9.0.1: BuffsWhenWalkedOn Merger logs a change when the attribute is first added to an element (which is not necessary)
-- Refactored MergeChildren() and MergeSiblings() into a single method.
+- Removed: Leftover Log.Warn() call previously used for debugging.
+- Fixed: Regression from 0.9.0.1: BuffsWhenWalkedOn Merger logs a change when the attribute is first added to an element (which is not necessary)
 
 # RuntimeOCD 0.9.0.1
 
-Fix multiple edge-case isues with the BuffsWhenWalkedOn merger
+- Fixed: Multiple edge-case issues with the BuffsWhenWalkedOn merger
 
 # RuntimeOCD 0.9.0.0
 
-Initial release
+- New feature: Initial release

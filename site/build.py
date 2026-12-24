@@ -11,11 +11,9 @@ import bbcode
 import pages
 
 HERE = Path(__file__).resolve().parent
+# Every changelog line starts with one of these labels. A line without one is a plain note.
 KINDS = [(r"new feature:\s*", "new"), (r"improved:\s*", "improved"), (r"fixed:\s*", "fixed"),
-         (r"(?:hotfix):\s*", "fixed"), (r"removed:\s*", "removed"), (r"7dtd [\d.]+ compatibility:\s*", "compat"),
-         (r"(?=fix(?:ed|es)?\b)", "fixed"), (r"(?=(?:new|added|add)\b)", "new"), (r"(?=removed\b)", "removed"),
-         (r"(?=(?:improved?|reworked|rebalanced|updated|increased|reduced)\b)", "improved"),
-         (r"(?=.*\bcompatibility$)", "compat")]
+         (r"changed:\s*", "changed"), (r"removed:\s*", "removed"), (r"7dtd [\d.]+ compatibility:\s*", "compat")]
 # Commits that added old entries in bulk: their date is not a release date.
 BULK = {"bb6c681", "1c57dd7"}
 
@@ -41,7 +39,7 @@ def bullet(text):
         if match := re.match(pattern, text, re.I):
             rest = text[match.end():]
             return [kind, rest[:1].upper() + rest[1:]]
-    return ["other", text]
+    return ["p", text]
 
 
 def blocks(lines):
@@ -96,7 +94,7 @@ def main(repo, target):
             head, *body = part.splitlines()
             name, version = head.strip().rsplit(" ", 1)
             extra = info.get(version, {})
-            release = {"m": mod["id"], "v": version, "d": extra.get("date") or when.get(key(name, version)),
+            release = {"m": mod["id"], "v": version, "d": extra["date"] if "date" in extra else when.get(key(name, version)),
                        "c": blocks(body)}
             if extra.get("game"):
                 release["game"] = extra["game"]
