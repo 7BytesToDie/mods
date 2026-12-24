@@ -4,6 +4,7 @@ import re
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import bbcode
@@ -73,6 +74,8 @@ def norm(folder):
 def main(repo, target):
     repo, target = Path(repo), Path(target)
     shutil.copytree(HERE / "web", target, dirs_exist_ok=True)
+    page = target / "index.html"
+    page.write_text(page.read_text(encoding="utf-8").replace("{year}", str(date.today().year)), encoding="utf-8", newline="\n")
     mods = json.loads((HERE / "mods.json").read_text(encoding="utf-8"))
     folders = {norm(path.parent.name): path.parent for path in sorted(repo.glob("*/changelog.md"))}
     # mods.json sets the order on the site; "main" mods come first and larger.
