@@ -14,7 +14,7 @@
 <br />
 <br />It needs no changes to other mods and works with any number of them, including mods made to patch other mods and mods that turn load errors into warnings.
 <br />
-<br />This page is the short version. Everything here, and every setting and console command, is covered in more detail in [color=#00ff00]README.md[/color].[/size]
+<br />This page is the short version. Everything here, and every setting and console command, is covered in more detail in [url=https://7bytestodie.github.io/mods/runtimeocd/readme/]README.md[/url].[/size]
 <br />
 <br />[font=Impact][size=6]Safe by design[/size][/font]
 <br />[size=4]A troubleshooting tool is no good if it becomes the trouble, so RuntimeOCD stays out of the way:[/size]
@@ -64,7 +64,7 @@
 <br />[*][size=4][b]ocd suspects MyMod[/b]: the mods whose patches or code acted on MyMod's work, one line each, most severe first.[/size][/*]
 <br />[*][size=4][b]ocd report[/b]: a short digest of the last report, and where to find it.[/size][/*]
 <br />[*][size=4][b]ocd status[/b]: the settings in use, and where the settings and reports are.[/size][/*]
-<br />[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [color=#00ff00]README.md[/color].[/size]
+<br />[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [url=https://7bytestodie.github.io/mods/runtimeocd/readme/]README.md[/url].[/size]
 <br />[line]
 <br />
 <br />[font=Impact][size=6]F.A.Q.[/size][/font]
@@ -110,4 +110,3 @@
 <br />[line]
 <br />[center]
 <br />[url=https://www.nexusmods.com/profile/Byteblazar/mods][img]https://7bytestodie.github.io/mods/footer/more-mods.png[/img][/url][url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img]https://7bytestodie.github.io/mods/footer/youtube.png[/img][/url][url=https://discord.gg/WpVPJWj7Xk][img]https://7bytestodie.github.io/mods/footer/discord.png[/img][/url][url=https://ko-fi.com/byteblazar][img]https://7bytestodie.github.io/mods/footer/throw-money.png[/img][/url][/center]
-<br />

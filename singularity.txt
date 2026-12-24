@@ -8,7 +8,7 @@
 <br />
 <br />If you are a player, download and install this mod whenever another mod requires it, otherwise things will not work as intended.
 <br />
-<br />If you are a mod author, download and see [i]blocks.xml[/i] for details. You can also take a look at mods requiring this mod for real examples of what can be done with it. More features are planned for future updates, so be sure to track it![/size]
+<br />If you are a mod author, see [url=https://7bytestodie.github.io/mods/singularity/readme/]README.md[/url] for details. You can also take a look at mods requiring this mod for real examples of what can be done with it. More features are planned for future updates, so be sure to track it![/size]
 <br />[line]
 <br />[size=4][font=Impact][size=6]Installation[/size][/font][/size]
 <br />[left][list]
