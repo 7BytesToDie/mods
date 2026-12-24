@@ -130,6 +130,19 @@ Later exceptions of the same kind are only counted. When a game ends, the log li
 
 Where an exception was thrown is not always where the problem is: a mod can leave the game's data in a state that makes the game's own code fail later, with no mod code on the stack. So the lines name the mods involved and do not blame any of them. RuntimeOCD only reads the log: it catches nothing, so every exception behaves as it would without RuntimeOCD. Exceptions logged while mods that load before it initialize are not grouped.
 
+### Which mods cause short freezes
+
+The game keeps making small objects that it soon stops needing, and pauses now and then to clean this garbage up. Mods that make a lot of it cause more pauses, which feel like a short freeze every few seconds. `ocd garbage` records which code makes the garbage and lists the mods with the most first:
+
+1. Load a world and go where the game stutters.
+2. Open the console (F1), enter `ocd garbage`, and close the console within 5 seconds.
+3. Play as usual for 30 seconds. `ocd garbage 60` records for 60 seconds, and the longest recording is 120 seconds.
+4. Open the console again for the result. `garbage_report.md`, in the reports folder, adds the methods, the kinds of objects and the code that called them.
+
+Garbage counts for the nearest mod that asked for it, even when the game's own code makes it. Garbage that a mod causes in other ways, such as by adding more zombies, counts for the game. The amounts are estimates.
+
+Nothing of this runs until you enter the command. While it records, the game runs slower. It is also the one part of RuntimeOCD that could crash the game, because it works at a level where an error cannot be caught, so use it in a world you can afford to lose progress in. It has only been tried on Windows; where the game does not allow it, the log says so and nothing else happens. On a server, only admins can use `ocd` unless its permission level is changed.
+
 ### Real problems stay loud
 
 When a mod makes the game stop loading a config file, the game shows its own error, and RuntimeOCD does not hide it: the file fails as it would without RuntimeOCD, so players notice and mod authors find their mistakes. What RuntimeOCD adds is the cause. Every critical finding is written to the game log as a warning on every load, next to the game's error, naming the element, the mods involved and what is lost, so the explanation travels with any log a player shares. It is in the report too.
@@ -155,6 +168,7 @@ RuntimeOCD keeps track of every source. The strongest one is shown, and an effec
 - **Timers at or below zero.** The timer window used for looting and lockpicking never counts down a time at or below zero, so the window stays open until it is cancelled. Mods that shorten those times can reach zero when their bonuses stack with the game's own. With `FixNegativeTimers` on, such a timer finishes at once.
 - **AddBuff with several buffs or targets.** When an `AddBuff` action without a duration adds a buff to the local player that it already added within the last minute, the game returns from the whole action, so every later buff name and target in it is skipped. The check only exists to avoid logging the same analytics event twice. With `FixAddBuffEarlyReturn` on, the action skips that logging and carries on.
 - **Collision that does not match a resized entity.** When an entity is resized, the game sets its model to the new size, but multiplies its collision (the capsule it moves with and the body players and other entities bump into) by the new size on top of the size it already has. Every entity whose class has a `SizeScale` is resized once when it is created, which is right on its own. Any later resize compounds: the twitch and sandbox size buffs, mods that give entities random sizes, and, on players who join a server, the size the server sends for an entity that was resized. So a resized zombie collides as if it were bigger or smaller than it looks. With `FixSetScaleColliders` on, every resize gives the collision the size the model gets, by the game's own rules for one resize: the capsule never gets narrower than the entity's unscaled one, and a height just above 1.89 blocks snaps down to 1.89. A crawler's lower height follows its size too. If another mod also patches how entities are resized, this steps aside and the game log names that mod.
+- **Stutter from many buffs.** Whenever the game or a mod looks up a stat of a player, zombie or NPC, the game copies a list of tags once for every buff on that entity, even when nothing in the list changes. The more buffs, tags and stat lookups the mods in a pack add, the more memory these copies fill, and the game pauses to clean it up. With `FixBuffTagCopies` on, the list is copied only when a tag is added to it. Buffs work the same.
 
 ## Settings
 
@@ -172,6 +186,7 @@ Settings are read from `settings.json` in the `RuntimeOCD` folder inside the gam
 | `FixNegativeTimers` | `true`, `false` | `true` |
 | `FixAddBuffEarlyReturn` | `true`, `false` | `true` |
 | `FixSetScaleColliders` | `true`, `false` | `true` |
+| `FixBuffTagCopies` | `true`, `false` | `true` |
 
 `WhenModsChange` makes a new report only when the load order, a mod's version, any mod's config XML, `Localization.csv` or DLLs, the mods that did not load, the game's version, the Gears settings, `HarmonyConflicts` or `acknowledged.txt` changed since the last report. `HarmonyConflicts` decides which Harmony overlaps the report lists: `Risky` lists Stacked Rewrite, Contested Result and Bypassed Rewrite entries, `All` adds Shared Method entries, and `Off` lists none. Explanations of failed code lookups need no setting. A setting with an invalid value keeps its default, and the game log names the setting.
 
@@ -185,11 +200,12 @@ Reports are Markdown files in a `RuntimeOCD_reports` folder next to the game's o
 - `changes.md`: the entries that are new since the last report and those that were resolved, by kind and config file. "The last report" is the last one for a different mod list, game version or settings, so a report written again for the same setup keeps showing the changes since the setup last changed.
 - `full_report.md`: the summary, the changes and every entry, in one file to share as a single attachment.
 - `full_report.html`: the same as a web page, for anyone without a Markdown viewer. It is self-contained and loads nothing, so any browser opens it from disk.
-- `report.json`: every entry for other tools, with its id, kind, severity, config file, mods, targets and text, how many of its conflicts are new, whether it is an expected interaction or acknowledged, and whether it is a copy RuntimeOCD removed as identical; also the game version, the mods in load order and the mods that did not load.
+- `report.json`: every entry for other tools, with its id, kind, severity, config file, mods, targets and text, how many of its conflicts are new, whether it is an expected interaction or acknowledged, and whether it is a copy RuntimeOCD removed as identical; also the game version, the mods in load order and the mods that did not load. Each loaded mod has its version, whether it was added or updated since the last report, its folder, whether it has code, and the mods whose code its own code was built against.
 - `by kind/`: one file per kind of entry that has any, named so that sorting by name puts the most severe first (`1 Critical - Load Stopper.md`, `2 High - Removal.md`, ...). Each lists its entries by config file and names the mod behind each one.
 - `by mod/`: one file per mod involved. It starts with the other mods that acted on that mod's work (see below), then lists every entry the mod is part of, by config file.
+- `garbage_report.md`: the result of the last `ocd garbage` recording, if there was one.
 
-The subfolders and the five files are replaced each time a new report is written.
+The subfolders and the files are replaced each time a new report is written, except `garbage_report.md`, which the next recording replaces.
 
 ### Which mods acted on a mod's work
 
@@ -215,6 +231,7 @@ Lists in the console show at most 15 lines, then how many more there are and whe
 - `ocd lookups`: code lookups that found nothing, and patches that failed or were skipped, since the game started, with the mod that asked
 - `ocd exceptions`: exceptions since the game started, one line per group with how often it happened and the mods involved; the log explains each group
 - `ocd suspects <mod>`: one line per mod whose patches or code acted on that mod's work, most severe first, and counts of its own problems and of the exception groups that involve it
+- `ocd garbage` / `ocd garbage <seconds>`: records which mods make the garbage that the game pauses to clean up, for 30 seconds / for up to 120 seconds; the game runs slower meanwhile and could crash
 - `ocd fx` / `ocd fx clear`: screen effects and the sources holding them / turn them all off
 - `ocd mixer` / `ocd mixer clear`: sound filters and the sources holding them / turn them both off
 - `ocd debug on` / `ocd debug off`: log merged patches and every screen effect and sound filter decision

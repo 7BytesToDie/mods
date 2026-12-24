@@ -33,7 +33,7 @@ Both problems often start in the same place. Many mods have textures that the ga
 [list]
 [*][size=4][b]You have video memory to spare:[/b] you probably don't get blurry textures or this kind of stutter, so you don't need this mod.[/size][/*]
 [*][size=4][b]You see blurry textures now and then:[/b] this mod was made for you.[/size][/*]
-[*][size=4][b]Your game stutters since you added a lot of mods:[/b] a full graphics card is one possible cause, and the one this mod can help with. After you quit the game, its report (see the F.A.Q.) shows how long your video memory was full.[/size][/*]
+[*][size=4][b]Your game stutters since you added a lot of mods:[/b] a full graphics card is one possible cause, and the one this mod can help with. After you quit the game, its report (see the F.A.Q.) shows how long your video memory was full, and suggests what can help if that was a minute or more.[/size][/*]
 [*][size=4][b]You tried an older version and it cost you performance:[/b] this is the version to try again.[/size][/*]
 [*][size=4][b]Your mod list is longer than your grocery list:[/b] give it a try, since fixing the textures of your mods can free up a lot of memory. If everything around you still doesn't fit on your graphics card after that, you can still get stutter. Lower the texture quality in the video options, or part ways with some of the mods that add new assets.[/size][/*]
 [/list]
@@ -44,7 +44,7 @@ Both problems often start in the same place. Many mods have textures that the ga
 Load into a world and type [b]nbt status[/b] in the console (F1). While it's still preparing your mods, the last line says what it's converting and how many are waiting. Once it only says "0 waiting", or the chat message says your mods' textures are optimized, restart the game. You only need to do this again when you add or update mods.
 
 [b]Does it change my other mods?[/b]
-No. It works on copies, and if a copy can't be made or doesn't load, the game uses the original. When a mod is updated, its copy is made again. When you remove a mod, its copy goes too.
+No. It works on copies, and if a copy can't be made or doesn't load, the game uses the original. When a mod is updated, its copy is made again. When you remove a mod, its copy is kept for 30 days in case you put the mod back, or until the disk space is needed.
 
 [b]How much disk space does it need?[/b]
 About as much as the asset bundles it copies, or more if those were strongly compressed. It stops making copies when your drive gets down to 2 GB of free space.
