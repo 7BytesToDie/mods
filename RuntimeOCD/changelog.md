@@ -1,3 +1,10 @@
+# RuntimeOCD 2.3.0
+
+- New feature: Less stutter with many mods. The game copies a list of tags for every active buff each time it looks up a stat of a player, zombie or NPC, even when nothing in the list changes. The more buffs and stat lookups your mods add, the more memory these copies fill, and the game pauses to clean it up. Now the list is only copied when a tag is added. On by default (FixBuffTagCopies in settings.json).
+- New feature: The console command ocd garbage finds the mods behind short freezes that come back every few seconds. It records for 30 seconds which mods fill up memory that the game then pauses to clean up, and lists the worst first. The full result is in garbage_report.md, in the reports folder. The game runs slower while it records, and could crash, so use it in a world you can afford to lose progress in.
+- Improved: report.json now shows each mod's folder, whether it was added or updated since the last report, whether it contains code, and which other mods its code needs.
+
+
 # RuntimeOCD 2.2.0
 
 - New feature: Dangling Reference entries cover many more missing names: Extends parents, entities, entity groups, spawners, recipe items, trader items and groups, challenge groups and their categories, factions, quest templates, and the biomes and blocks named in biomes.xml.
