@@ -17,9 +17,6 @@ catch { $('read').textContent = 'The release history did not load. Reload the pa
 const mods = data.mods, all = data.releases, byId = {}, byRelease = {};
 const byDir = {};
 for (const m of mods) { byId[m.id] = m; if (m.dir) byDir[m.dir.toLowerCase()] = m; m.ring = -1; m.rel = all.filter(r => r.m === m.id); }
-// The order in mods.json: the most important mod gets the outermost ring.
-const rings = mods.filter(m => m.rel.length).reverse();
-rings.forEach((m, i) => { m.ring = i; });
 for (const r of all) {
   r.id = r.m + '-' + r.v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   r.mod = byId[r.m];
@@ -28,6 +25,11 @@ for (const r of all) {
   r.w = Math.min(1, Math.max(0.12, Math.log(size / 25) / Math.log(200)));
   byRelease[r.id] = byRelease[r.mod.dir.toLowerCase() + '-' + r.v.toLowerCase()] = r;
 }
+// The main mods always get a ring on the disk, the others only if they ever had a big release.
+// The order in mods.json: the most important mod gets the outermost ring.
+const BIG = .55;
+const rings = mods.filter(m => m.rel.length && (m.main || m.rel.some(r => r.w > BIG))).reverse();
+rings.forEach((m, i) => { m.ring = i; });
 const day = (d, o = {day: 'numeric', month: 'short', year: 'numeric'}) =>
   d ? new Date(d + 'T12:00').toLocaleDateString('en-GB', o) : 'Before July 2026';
 // Where to download a mod. Every place gets the same treatment.
@@ -130,7 +132,7 @@ $('have').onchange = () => { try { localStorage.setItem('have-' + mod.id, $('hav
 let pick = null;
 function read(r, link) {
   pick = r;
-  $('read').innerHTML = `<b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}, ${count(r.n, 'change')}. ${rich(first(r).length > 110 ? first(r).slice(0, 105).replace(/\s\S*$/, '') + '...' : first(r)).replace(/`/g, '')}<br>${link ? `<a href="${pathTo(r.mod, r)}">Read the notes</a>` : ''}<small>${mod ? 'The bright ring is this mod. Each segment is a release.' : 'Each ring is a mod, each segment a release. Brighter means more changed.'}</small>`;
+  $('read').innerHTML = `<b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}, ${count(r.n, 'change')}. ${rich(first(r).length > 110 ? first(r).slice(0, 105).replace(/\s\S*$/, '') + '...' : first(r)).replace(/`/g, '')}<br>${link ? `<a href="${pathTo(r.mod, r)}">Read the notes</a>` : ''}<small>${mod && mod.ring >= 0 ? 'The bright ring is this mod. Each segment is a release.' : 'Each ring is a mod, each segment a release. Brighter means more changed.'}</small>`;
 }
 function buttons(m) {
   if (!m) return `<a class="main" href="${ROOT}#mods">Browse the mods</a><a href="${ROOT}#latest">Latest releases</a>`;
@@ -288,7 +290,7 @@ function draw(t) {
       const near = 1 - 0.28 * Math.cos((a + b) / 2);
       g.beginPath(); g.arc(cx, cy, r, a, b);
       g.lineWidth = WIDE * k; g.globalAlpha = hot ? 1 : Math.min(1, (0.10 + 0.82 * rel.w ** 1.6) * near) * dim; g.stroke();
-      if (hot || rel.w > .55) { g.lineWidth = WIDE * k * (hot ? 1.9 : 1.55); g.globalAlpha = (hot ? .42 : .13) * dim; g.stroke(); }
+      if (hot || rel.w > BIG) { g.lineWidth = WIDE * k * (hot ? 1.9 : 1.55); g.globalAlpha = (hot ? .42 : .13) * dim; g.stroke(); }
       if (hot) { g.strokeStyle = '#fff'; g.lineWidth = WIDE * k; g.globalAlpha = .75; g.stroke(); g.strokeStyle = disk; }
     });
   }
