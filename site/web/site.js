@@ -115,6 +115,7 @@ function buttons(m) {
   if (!m) return `<a href="${NEXUS}">Get them on Nexus</a><a href="#mods">Browse the mods</a>`;
   const top = m.rel[0];
   return `<a href="${link(m.nexus)}">Get ${top ? esc(top.v) : 'it'} on Nexus</a>`
+    + (m.sdtdmods ? `<a href="${link(m.sdtdmods)}">7daystodiemods.com</a>` : '')
     + (m.needs ? `<a href="#${m.needs}">Needs ${esc(byId[m.needs].name)}</a>` : '');
 }
 function route(initial) {
