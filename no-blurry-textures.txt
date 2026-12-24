@@ -1,21 +1,79 @@
-[size=5]Tired of seeing random blurry textures as you play?
+[color=#00ff00]&lt;ADHD_Section&gt;[/color]
+<br />[center][img]https://media.giphy.com/media/Z4alZl8V1cmHK/giphy.gif[/img][/center]
 <br />
-<br />So was I, until I figured out how to disable Unity's Texture Streaming altogether, which is the cause.
+<br />[quote][size=5][b][font=Comic Sans MS]This mod is [color=#00ff00]client-side only.[/color] Dedicated servers don't need it (having it there doesn't hurt though).[/font][/b][/size][/quote]
+<br />[quote][size=5][b][font=Comic Sans MS]You get the full effect from your [color=#ffff00]second launch[/color] onwards. The first time you play, it prepares the textures of your other mods in the background, and a chat message tells you when to restart.[/font][/b][/size][/quote]
+<br />[quote][size=5][b][font=Comic Sans MS]Easy Anti-Cheat must be [color=#ffff00]disabled [/color]to use this mod.[/font][/b][/size][/quote]
+<br />[color=#00ff00]&lt;/ADHD_Section&gt;[/color]
+<br />[line]
 <br />
-<br />Then I played around some more and found a more stable and performant approach by tweaking its memory budget.[/size]
+<br />[size=4]You're looting a town. The brick walls look great. The sidewalk looks great. The zombie about to eat your face looks great. And right in the middle of it all sits a car that looks like it was painted from memory by someone who lost their glasses.
 <br />
-<br />[size=1][size=2][color=#ff0000][b]Disclaimer[/b][/color]: this mod will not do miracles. In my tests, it performed great, even in mid-range hardware, but depending on *your* hardware and setup, you are bound to see a decrease in performance and/or stability while using it. As long as you don't add way too many mods with new assets, stay away from unoptimized mods, eat veggies, exercise regularly, and get good sleep, everything should be fine. Proud of you for reading the fine print, by the way![/size][/size]
+<br />Then you turn around, and the game stutters.
 <br />
-<br />[center][line]
+<br />Both problems often start in the same place. Many mods have textures that the game can only load at full resolution, all the time, even for things you're nowhere near. They use up the texture memory, so the game blurs its own textures to make up for it. They also fill up your graphics card, and a full graphics card means stutter.
+<br />
+<br />[b]No Blurry Textures[/b] now takes on both. Older versions only fixed the blur, by letting the game use more memory, and your performance could pay for it. This version goes after the cause: it makes the textures of your other mods load only at the resolution they need. That leaves room to keep everything around you sharp, and takes a load off your graphics card.[/size]
+<br />
+<br />[font=Impact][size=6]What it does[/size][/font]
+<br />[list]
+<br />[*][size=4][b]Teaches your other mods to share.[/b] It makes copies of their asset bundles in which the game can load each texture at the resolution it actually needs, instead of everything at full resolution all the time. That means less video memory in use, and less blur and stutter. Your mods' own files are never touched.[/size][/*]
+<br />[*][size=4][b]Gives the game the texture memory it needs.[/b] When the textures around you need more than the game allows itself, the limit goes up, and they stay sharp. When they need less, it comes back down.[/size][/*]
+<br />[*][size=4][b]Keeps your graphics card from filling up.[/b] A full card means stutter, and the game likes to hold on to textures it no longer needs. On Windows, the mod checks how much video memory is really left and keeps those leftovers from taking up the rest. If the card is still running out, a chat message only you can see suggests a lower texture quality.[/size][/*]
+<br />[*][size=4][b]Names names.[/b] Type [b]nbt mods[/b] in the console to see which of your mods had textures that needed fixing, and what their authors can do about it.[/size][/*]
+<br />[/list]
+<br />
+<br />[font=Impact][size=6]Want the long version?[/size][/font]
+<br />[list]
+<br />[*][size=4][url=https://www.nexusmods.com/7daystodie/articles/1746]Why textures turn blurry, and what this mod does about it[/url], for anyone curious about what goes on under the hood.[/size][/*]
+<br />[*][size=4][url=https://www.nexusmods.com/7daystodie/articles/1745]The checkbox that keeps your mod from blurring everyone's game[/url], for modders. If your mod adds textures, please read this one. It takes two minutes.[/size][/*]
+<br />[/list]
+<br />
+<br />[font=Impact][size=6]Is it for you?[/size][/font]
+<br />[list]
+<br />[*][size=4][b]You have video memory to spare:[/b] you probably don't get blurry textures or this kind of stutter, so you don't need this mod.[/size][/*]
+<br />[*][size=4][b]You see blurry textures now and then:[/b] this mod was made for you.[/size][/*]
+<br />[*][size=4][b]Your game stutters since you added a lot of mods:[/b] a full graphics card is one possible cause, and the one this mod can help with. After you quit the game, its report (see the F.A.Q.) shows how long your video memory was full.[/size][/*]
+<br />[*][size=4][b]You tried an older version and it cost you performance:[/b] this is the version to try again.[/size][/*]
+<br />[*][size=4][b]Your mod list is longer than your grocery list:[/b] give it a try, since fixing the textures of your mods can free up a lot of memory. If everything around you still doesn't fit on your graphics card after that, you can still get stutter. Lower the texture quality in the video options, or part ways with some of the mods that add new assets.[/size][/*]
+<br />[/list]
+<br />[line]
+<br />
+<br />[font=Impact][size=6]F.A.Q.[/size][/font]
+<br />[size=4][b]I installed it and still see blurry textures.[/b]
+<br />Load into a world and type [b]nbt status[/b] in the console (F1). While it's still preparing your mods, the last line says what it's converting and how many are waiting. Once it only says "0 waiting", or the chat message says your mods' textures are optimized, restart the game. You only need to do this again when you add or update mods.
+<br />
+<br />[b]Does it change my other mods?[/b]
+<br />No. It works on copies, and if a copy can't be made or doesn't load, the game uses the original. When a mod is updated, its copy is made again. When you remove a mod, its copy goes too.
+<br />
+<br />[b]How much disk space does it need?[/b]
+<br />About as much as the asset bundles it copies, or more if those were strongly compressed. It stops making copies when your drive gets down to 2 GB of free space.
+<br />
+<br />[b]Will I lose FPS?[/b]
+<br />You shouldn't, as long as everything around you fits on your graphics card. If you have mods with textures that needed fixing, more of it fits than before. If it still doesn't fit, the mod puts sharp textures first, so you can get stutter where the game alone would show you blur. Lowering the texture quality helps with that. Some stutter is also normal the first time you play, while the mod prepares your other mods' textures. To compare, type [b]nbt budget off[/b] to go back to the game's own memory limit, and [b]nbt budget on[/b] to undo that.
+<br />
+<br />[b]How do I uninstall it?[/b]
+<br />Delete the mod's folder, and then the copies, which are in [color=#00ff00]AppData&#92;Roaming&#92;7DaysToDie&#92;NoBlurryTextures[/color]. No save depends on it.
+<br />
+<br />[b]The console says it doesn't know the command.[/b]
+<br />On someone else's server, the [b]nbt[/b] commands only work if the server has the mod too. Everything else works without that.
+<br />
+<br />[b]I need help, or I want to help.[/b]
+<br />When you quit the game, the mod writes a small report to [color=#00ff00]AppData&#92;Roaming&#92;7DaysToDie&#92;logs&#92;NoBlurryTextures_LastSession.log[/color]. Please include it when you report a problem.[/size]
+<br />
+<br />[line]
 <br />[font=Impact][size=6]Installation[/size][/font]
 <br />[left][list]
+<br />[*][size=4]Updating from an older version? Delete the old mod folder first.[/size][/*]
 <br />[*][size=4]Download the zip file(s) manually.[/size][/*]
-<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url]﻿[/size][/*]
-<br />[*][size=4]Put the unzipped mod folder(s) into the “Mods” folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
+<br />[*][size=4]Extract from the zip. You may choose to use the native Windows OS extraction tool by right-clicking the zipped file, but many of us geeks prefer [url=https://www.7-zip.org/]7-zip.[/url][/size][/*]
+<br />[*][size=4]Put the unzipped mod folder(s) into the "Mods" folder of the game. Many tutorials out there will tell you to use the Mods folder located within the game's folder, but it's recommended to use the "Mods" folder located here instead:[/size][/*]
 <br />[/list]
+<br />
 <br />[size=5]C:&#92;Users&#92;[color=#00ff00]YourUserName[/color]&#92;AppData&#92;Roaming&#92;7DaysToDie&#92;Mods[/size]
 <br />
-<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size][/left]
+<br />[size=4]If you are a novice and want to learn more, [url=https://www.nexusmods.com/7daystodie/articles/787]here[/url]'s a great troubleshooting guide by FNS.[/size]
+<br />[/left]
 <br />[line]
 <br />[center]
-<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods][img]https://7bytestodie.github.io/mods/footer/more-mods.png[/img][/url][url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img]https://7bytestodie.github.io/mods/footer/youtube.png[/img][/url][url=https://discord.gg/WpVPJWj7Xk][img]https://7bytestodie.github.io/mods/footer/discord.png[/img][/url][url=https://ko-fi.com/byteblazar][img]https://7bytestodie.github.io/mods/footer/throw-money.png[/img][/url][/center][/center]
+<br />[url=https://www.nexusmods.com/profile/Byteblazar/mods][img]https://7bytestodie.github.io/mods/footer/more-mods.png[/img][/url][url=https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g][img]https://7bytestodie.github.io/mods/footer/youtube.png[/img][/url][url=https://discord.gg/WpVPJWj7Xk][img]https://7bytestodie.github.io/mods/footer/discord.png[/img][/url][url=https://ko-fi.com/byteblazar][img]https://7bytestodie.github.io/mods/footer/throw-money.png[/img][/url][/center]
