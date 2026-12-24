@@ -102,6 +102,7 @@ def main(repo, target):
         known = [entry["nexus"] for entry in info.values() if entry.get("nexus")]
         if known:
             mod["nexus"] = known[-1]
+    readmes = {}
     # The Nexus descriptions, with links between the mods staying on the site.
     links = {mod["nexus"]: f"../{mod['id']}/" for mod in mods if mod.get("nexus")}
     links["https://next.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads"] = "../#mods"
@@ -109,10 +110,17 @@ def main(repo, target):
         text = repo / "nexus" / "descriptions" / (mod["id"] + ".txt")
         if text.is_file():
             mod["about"] = bbcode.html(text.read_text(encoding="utf-8"), links)
+        # The README that comes with the mod, copied next to its changelog.
+        folder = folders.get(norm(mod.get("dir", "")))
+        if folder and (folder / "README.md").is_file():
+            mod["readme"] = True
+            readmes[mod["id"]] = (folder / "README.md").read_text(encoding="utf-8")
+            mod["about"] = mod.get("about", "").replace('<span style="color:var(--green)">README.md</span>',
+                                                        f'<a href="../{mod["id"]}/readme/">README.md</a>')
     row = lambda item: json.dumps(item, ensure_ascii=False, separators=(",", ":"))
     body = '{"mods":[\n' + ",\n".join(map(row, mods)) + '\n],"releases":[\n' + ",\n".join(map(row, releases)) + "\n]}\n"
     (target / "data.json").write_text(body, encoding="utf-8", newline="\n")
-    pages.write(target, mods, releases)
+    pages.write(target, mods, releases, readmes)
     print(f"{len(mods)} mods, {len(releases)} releases, {sum(1 for r in releases if r['d'])} dated")
 
 

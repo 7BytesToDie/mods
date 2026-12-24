@@ -6,6 +6,8 @@ the same content again once the release data has loaded.
 import re
 from html import escape
 
+import markdown
+
 SITE = "https://7bytestodie.github.io/mods/"
 
 
@@ -48,8 +50,10 @@ def mod_page(page, mod, releases):
     page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + title, page)
     page = re.sub(r"<title>[^<]*", f"<title>{title}", page)
     page = page.replace(f'"{SITE}"', f'"{address}"')
+    if mod.get("readme"):
+        page = swap(page, ('id="readme" href="#" hidden', 'id="readme" href="./readme/"'))
     # The files are one folder up.
-    page = re.sub(r'(href|src)="(?!https?:)([^"]*)"', lambda m: f'{m[1]}="../{m[2].removeprefix("./")}"', page)
+    page = re.sub(r'(href|src)="(?!https?:)([^"]*)"', lambda m: f'{m[1]}="../{m[2].removeprefix("./")}"', page).replace('"../readme/"', '"readme/"')
     page = swap(page, ("<body>", '<body class="mod">'), ('id="title">BYTEBLAZAR<', f'id="title">{name}<'),
                 (f'id="lead">{lead}<', f'id="lead" data-home="{lead}">{tag}<'),
                 ('id="home-view"', 'id="home-view" hidden'), ('id="mod-view" hidden', 'id="mod-view"'),
@@ -59,7 +63,30 @@ def mod_page(page, mod, releases):
     return fill(page, "log", changelog(releases))
 
 
-def write(target, mods, releases):
+def readme_page(template, mod, source):
+    """The mod's README between the site's top bar and footer. It needs no script."""
+    text, headings = markdown.html(source)
+    name = escape(mod["name"])
+    title = f"{name} documentation - 7 Days to Die mod by BYTEBLAZAR"
+    about = re.sub(r"<[^>]+>", "", re.search(r"<p>(.*?)</p>", text)[1]).replace('"', "&quot;")
+    if len(about) > 200:
+        about = about[:200].rsplit(". ", 1)[0].rstrip(".") + "."
+    nav, footer = (re.search(rf"(?s)<{tag}[ >].*?</{tag}>", template)[0] for tag in ("nav", "footer"))
+    page = template[:template.index("<body>")] + f'<body class="doc">\n<header>{nav}</header>\n<!--text-->\n{footer}\n</body>\n</html>\n'
+    page = re.sub(r'(<meta (?:name="|property="og:)description" content=")[^"]*', lambda m: m[1] + about, page)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + title, page)
+    page = re.sub(r"<title>[^<]*", f"<title>{title}", page).replace(f'"{SITE}"', f'"{SITE}{mod["id"]}/readme/"')
+    # The files are two folders up.
+    page = re.sub(r'(href|src)="(?!https?:)([^"]*)"', lambda m: f'{m[1]}="../../{m[2].removeprefix("./")}"', page)
+    contents = "".join(f'<a class="l{level}" href="#{anchor}">{markdown.inline(label)}</a>' for level, anchor, label in headings)
+    return page.replace("<!--text-->", f'''<main class="wrap">
+<div class="top"><h1>{name}</h1><p><a href="../">About this mod, and its changelog</a></p></div>
+<details class="contents" open><summary>On this page</summary>{contents}</details>
+<article class="prose">{text}</article>
+</main>''')
+
+
+def write(target, mods, releases, readmes):
     template = (target / "index.html").read_text(encoding="utf-8")
     main = [mod for mod in mods if mod.get("main")]
     home = fill(template, "stars", cards(main[:3]))
@@ -72,7 +99,12 @@ def write(target, mods, releases):
         folder = target / mod["id"]
         folder.mkdir(exist_ok=True)
         (folder / "index.html").write_text(mod_page(template, mod, own), encoding="utf-8", newline="\n")
-        rows.append((f"{SITE}{mod['id']}/", max((release["d"] or "" for release in own), default="")))
+        day = max((release["d"] or "" for release in own), default="")
+        rows.append((f"{SITE}{mod['id']}/", day))
+        if mod["id"] in readmes:
+            (folder / "readme").mkdir(exist_ok=True)
+            (folder / "readme" / "index.html").write_text(readme_page(template, mod, readmes[mod["id"]]), encoding="utf-8", newline="\n")
+            rows.append((f"{SITE}{mod['id']}/readme/", day))
     urls = "".join(f"<url><loc>{url}</loc>{f'<lastmod>{day}</lastmod>' if day else ''}</url>\n" for url, day in rows)
     (target / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                         + urls + "</urlset>\n", encoding="utf-8", newline="\n")

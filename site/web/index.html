@@ -141,10 +141,36 @@ section{padding-block:clamp(56px,8vw,104px)}
 .throw:hover{background:#ff7438}
 .throw:hover img{transform:translateY(-58%) rotate(8deg) scale(1.1)}
 
+/* README page */
+.doc header{background:var(--void);height:96px;position:relative}
+.doc main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0 64px;padding-block:56px 90px}
+.doc .top{grid-column:2;margin-bottom:34px}
+.doc h1{font-size:clamp(42px,5.4vw,72px);font-weight:750;font-stretch:80%}
+.doc .top p{margin-top:12px;color:var(--soft)}
+.contents{grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;border:0}
+.contents summary{padding-block:0 12px}
+.contents[open]>summary::after,.contents summary::after{content:none}
+.contents a{display:block;padding:6px 0;color:var(--soft);font-size:15px;line-height:1.35;text-decoration:none}
+.contents a:hover{color:var(--green)}
+.contents .l2{color:var(--ink);font-weight:600;margin-top:8px}
+.contents .l3{padding-left:14px}
+.doc .prose{max-width:none;grid-column:2}
+.doc .prose>p,.doc .prose>ul{max-width:74ch}
+.doc .prose h2{font-size:clamp(30px,3.4vw,42px);margin-top:44px}
+.doc .prose [id]{scroll-margin-top:24px}
+.wide{overflow-x:auto;overflow-wrap:normal}
+.wide code{overflow-wrap:break-word}
+.wide table{min-width:560px;font-size:15.5px;line-height:1.5}
+.wide td,.wide th{vertical-align:top;padding-right:22px!important}
+.wide td:first-child{min-width:130px}
+@media(max-width:860px){.doc main{grid-template-columns:minmax(0,1fr);padding-top:36px}.doc .top,.doc .prose,.contents{grid-column:1;grid-row:auto}.contents{position:static;max-height:none;margin-bottom:26px}}
+@media(max-width:600px){.pair table,.pair tbody,.pair tr,.pair td{display:block;min-width:0}.pair th{display:none}.pair td{padding-right:0!important}.pair td:first-child{font-weight:600}.pair td+td{border:0;padding-top:0}}
+
 /* Mod page */
-.tabs{display:flex;gap:30px;margin-bottom:40px;border-bottom:1px solid var(--line)}
-.tabs button{padding:0 0 12px;margin-bottom:-1px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:700 clamp(20px,2.4vw,26px)/1.1 var(--head);cursor:pointer}
-.tabs button:hover{color:var(--ink)}
+.tabs{display:flex;gap:clamp(18px,3vw,30px);margin-bottom:40px;border-bottom:1px solid var(--line)}
+.tabs button,.tabs a{white-space:nowrap;padding:0 0 12px;margin-bottom:-1px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:700 clamp(17px,2.4vw,26px)/1.1 var(--head);cursor:pointer}
+.tabs a{display:flex;align-items:center;text-decoration:none}
+.tabs button:hover,.tabs a:hover{color:var(--ink)}
 .tabs [aria-pressed=true]{color:var(--ink);border-color:var(--green)}
 .prose{max-width:74ch;display:grid;gap:18px;overflow-wrap:anywhere}
 .prose>*{margin:0}
@@ -269,7 +295,7 @@ footer a{padding-block:10px;color:var(--ink)}
 </main>
 
 <main id="mod-view" hidden><section><div class="wrap">
- <div class="tabs" id="tabs"><button type="button" data-tab="about">About this mod</button><button type="button" data-tab="changes">Changelog</button></div>
+ <div class="tabs" id="tabs"><button type="button" data-tab="about">About this mod</button><button type="button" data-tab="changes">Changelog</button><a id="readme" href="#" hidden>README</a></div>
  <div id="tab-about"><div class="prose" id="prose"></div><p class="more" id="more"></p></div>
  <div id="tab-changes">
  <div class="since">

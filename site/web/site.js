@@ -99,6 +99,8 @@ $('tabs').onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); 
 // The description comes from nexus/descriptions, turned into HTML by site/bbcode.py.
 function about(m, release) {
   $('tabs').hidden = !m.about || !m.rel.length;
+  $('readme').hidden = !m.readme;
+  $('readme').href = pathTo(m) + 'readme/';
   $('prose').innerHTML = (m.about || '').replaceAll('href="../', `href="${ROOT}`);
   $('more').innerHTML = 'This mod is also on ' + stores(m).map(([name, url]) => `<a href="${url}">${name}</a>`).join(' and ') + '.';
   tab(release || !m.about ? 'changes' : 'about');
@@ -212,7 +214,7 @@ addEventListener('click', e => {
   if (e.target.closest('#hits a')) { $('hits').hidden = true; $('q').value = ''; $('q').blur(); }
   else if (!e.target.closest('.chin')) $('hits').hidden = true;
   const a = e.target.closest('a[href]');
-  if (a && a.href.startsWith(ROOT) && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); go(a.href); }
+  if (a && a.href.startsWith(ROOT) && !a.href.endsWith('/readme/') && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); go(a.href); }
 });
 
 /* ---------- The disk: one ring per mod, one segment per release ---------- */
