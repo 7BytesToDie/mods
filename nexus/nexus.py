@@ -7,7 +7,8 @@ footer.txt             put wherever a description says {{footer}}
 The ids and page links are in site/mods.json. The nexus-live branch holds the texts
 each page had when this script last read or changed them, exactly as Nexus returned
 them. A text that no longer matches was edited on the website, and is never
-overwritten unless asked. Nexus returns only about the first 240 characters of a
+overwritten unless asked. Line breaks and spaces don't count as an edit, because the
+website's editor moves them, and neither does pasting any version from git. Nexus returns only about the first 240 characters of a
 summary, so the branch holds longer ones as they were sent, and website edits to
 their endings go unnoticed.
 
@@ -21,6 +22,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -122,6 +124,25 @@ def same(kind, live, text):
     return live == text or (kind == "summary" and len(start) >= MAYBE_CUT and text.startswith(start))
 
 
+def git(*args):
+    return subprocess.run(["git", *args], cwd=HERE, check=True, capture_output=True, encoding="utf-8").stdout
+
+
+def in_git(kind, live, source):
+    """Whether the live text is some version of this file, apart from its whitespace."""
+    build = KINDS[kind][3]
+    path = source.relative_to(HERE).as_posix()
+    squeezed = "".join(live.split())
+    for commit in git("log", "--format=%H", "--", path).split():
+        try:
+            version = build(git("show", f"{commit}:./{path}"), git("show", f"{commit}:./footer.txt"))
+        except (RuntimeError, subprocess.CalledProcessError):
+            continue  # deleted in that commit, or never valid, so never sent
+        if squeezed == "".join(version.split()) or same(kind, live, version):
+            return True
+    return False
+
+
 def diff(before, after, names):
     return "".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), *names, n=1))
 
@@ -133,9 +154,10 @@ def sync(mod, kind, mode, live_dir, footer, number, stored):
     text = read(source)
     known = plain(record.read_text(encoding="utf-8")) if record.exists() else None
     live = plain(stored)
-    edited = known is not None and not same(kind, live, known)
+    changed = known is not None and not same(kind, live, known)
+    edited = (changed or known is None) and not in_git(kind, live, source)
 
-    if text is None or (mode == "fetch" and edited):
+    if text is None or (mode == "fetch" and changed and edited):
         if not live.strip():
             return "empty on Nexus", True, ""
         write(source, live.replace(footer.strip(), FOOTER))
@@ -147,15 +169,15 @@ def sync(mod, kind, mode, live_dir, footer, number, stored):
         raise RuntimeError("the file is empty")
     wanted = build(text, footer)
     # When only the unseen end of a long summary changed in git, it still has to be sent.
-    if same(kind, live, wanted) and (edited or known in (None, wanted)):
+    if same(kind, live, wanted) and (changed or known in (None, wanted)):
         write(record, stored if live == wanted else wanted)
         return "up to date", False, ""
     if mode == "fetch":
         return "no edits on the website", False, ""
-    if mode != "overwrite" and (edited or known is None):
+    if mode != "overwrite" and edited:
         if wanted == known:
             return "edited on the website; run this workflow with 'fetch' to keep that", False, ""
-        return ("NOT sent: it was edited on the website", True,
+        return ("NOT sent: it was edited on the website; run this workflow with 'overwrite' to replace that", True,
                 diff(known or wanted, live, ("last sent", "now on the website")))
 
     call("PATCH", f"/mods/{number}", {kind: wanted.rstrip("\n")})
