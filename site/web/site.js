@@ -3,7 +3,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 const KIND = {new: 'New', improved: 'Improved', fixed: 'Fixed', compat: 'Game update', removed: 'Removed', other: 'Changed'};
-const NEXUS = 'https://www.nexusmods.com/profile/Byteblazar/mods';
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const TAU = Math.PI * 2;
 
@@ -27,7 +26,9 @@ for (const r of all) {
 }
 const day = (d, o = {day: 'numeric', month: 'short', year: 'numeric'}) =>
   d ? new Date(d + 'T12:00').toLocaleDateString('en-GB', o) : 'Before July 2026';
-const link = url => /^https:\/\//.test(url || '') ? esc(url) : NEXUS;
+// Where to download a mod. Every place gets the same treatment.
+const stores = m => [['Nexus Mods', m.nexus], ['7daystodiemods.com', m.sdtdmods]]
+  .filter(([, url]) => /^https:\/\//.test(url || '')).map(([name, url]) => [name, esc(url)]);
 const first = r => (r.c.find(b => b[0] !== 'h') || ['', ''])[1];
 const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const mix = t => `rgb(${47 - 2 * t | 0},${230 + 10 * t | 0},${245 - 107 * t | 0})`;
@@ -95,7 +96,7 @@ $('tabs').onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); 
 function about(m, release) {
   $('tabs').hidden = !m.about || !m.rel.length;
   $('prose').innerHTML = m.about || '';
-  $('more').innerHTML = `Images and comments are on the <a href="${link(m.nexus)}">Nexus page</a>.`;
+  $('more').innerHTML = 'This mod is also on ' + stores(m).map(([name, url]) => `<a href="${url}">${name}</a>`).join(' and ') + '.';
   tab(release || !m.about ? 'changes' : 'about');
 }
 function openMod(m, release) {
@@ -126,10 +127,8 @@ function read(r, link) {
   $('read').innerHTML = `<b>${esc(r.mod.name)} ${esc(r.v)}</b>${day(r.d)}, ${count(r.n, 'change')}. ${rich(first(r).length > 110 ? first(r).slice(0, 105).replace(/\s\S*$/, '') + '...' : first(r)).replace(/`/g, '')}<br>${link ? `<a href="#${r.id}">Read the notes</a>` : ''}<small>${mod ? 'The bright ring is this mod. Each segment is a release.' : 'Each ring is a mod, each segment a release. Brighter means more changed.'}</small>`;
 }
 function buttons(m) {
-  if (!m) return `<a href="${NEXUS}">Get them on Nexus</a><a href="#mods">Browse the mods</a>`;
-  const top = m.rel[0];
-  return `<a href="${link(m.nexus)}">Get ${top ? esc(top.v) : 'it'} on Nexus</a>`
-    + (m.sdtdmods ? `<a href="${link(m.sdtdmods)}">7daystodiemods.com</a>` : '')
+  if (!m) return '<a class="main" href="#mods">Browse the mods</a><a href="#latest">Latest releases</a>';
+  return '<span>Get it on</span>' + stores(m).map(([name, url]) => `<a class="main" href="${url}">${name}</a>`).join('')
     + (m.needs ? `<a href="#${m.needs}">Needs ${esc(byId[m.needs].name)}</a>` : '');
 }
 function route(initial) {

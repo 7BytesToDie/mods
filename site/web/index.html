@@ -57,7 +57,8 @@ body:not(.mod) .say h1{font:700 clamp(33px,3.85vw,64px)/1.1 var(--name);letter-s
 .lead{font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin-top:16px;text-shadow:0 0 14px #000,0 0 4px #000}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .go a{pointer-events:auto;font:650 17px var(--head);text-decoration:none;min-height:48px;padding:0 22px;display:inline-flex;align-items:center;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);background:#1a2d34;color:var(--ink)}
-.go a:first-child{background:var(--disk);color:#00140f}
+.go .main{background:var(--disk);color:#00140f}
+.go span{align-self:center;font:650 17px var(--head)}
 .go a:hover{filter:brightness(1.2)}
 #read{margin-top:30px;min-height:104px;font-size:15px;line-height:1.45;color:var(--soft);text-shadow:0 0 10px #000,0 0 3px #000}
 #read b{display:block;font:650 20px/1.2 var(--head);color:var(--ink);margin-bottom:4px}
@@ -210,7 +211,7 @@ footer a{padding-block:10px;color:var(--ink)}
  .feed,.since,#about .wrap{grid-template-columns:minmax(0,1fr)}
  .notes>div{grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media(max-width:520px){#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:13px;gap:8px}nav img{width:40px;height:40px}.say .go{gap:8px}.say .go a{padding:0 12px;font-size:clamp(15px,4.2vw,17px)}nav .tip{padding:0 14px}.throw{padding:14px 16px 16px 98px;font-size:27px;white-space:nowrap}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
+@media(max-width:520px){.go span{width:100%;margin-bottom:-4px}#older{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:14px}nav a:first-child{font-size:13px;gap:8px}nav img{width:40px;height:40px}.say .go{gap:8px}.say .go a{padding:0 12px;font-size:clamp(15px,4.2vw,17px)}nav .tip{padding:0 14px}.throw{padding:14px 16px 16px 98px;font-size:27px;white-space:nowrap}nav .x{display:none}.key label{padding:0 26px}.key input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -288,8 +289,8 @@ footer a{padding-block:10px;color:var(--ink)}
 
 <footer><div class="wrap">
  <img src="avatar.svg" alt="BYTEBLAZAR's helmet, with a blazar reflected in the visor">
- <p>Descriptions and changelogs come straight from the public repo. Downloads live on Nexus and 7daystodiemods.com.</p>
- <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus</a><a href="https://7daystodiemods.com/profiles/byteblazar">7daystodiemods.com</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a>
+ <p>Descriptions and changelogs come straight from the public repo. Downloads live on Nexus Mods and 7daystodiemods.com.</p>
+ <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus Mods</a><a href="https://7daystodiemods.com/profiles/byteblazar">7daystodiemods.com</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a>
 </div></footer>
 
 <script src="site.js"></script>

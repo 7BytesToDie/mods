@@ -103,6 +103,7 @@ def main(repo, target):
             mod["nexus"] = pages[-1]
     # The Nexus descriptions, with links between the mods staying on the site.
     pages = {mod["nexus"]: "#" + mod["id"] for mod in mods if mod.get("nexus")}
+    pages["https://next.nexusmods.com/profile/Byteblazar/mods?count=80&sortBy=uniqueDownloads"] = "#mods"
     for mod in mods:
         text = repo / "nexus" / "descriptions" / (mod["id"] + ".txt")
         if text.is_file():
