@@ -84,6 +84,20 @@ function log(open) {
   $('log').innerHTML = shown.map((r, i) => `<details id="r-${r.id}" ${open === r.id || (!open && i < 2) || kind !== 'all' ? 'open' : ''}>
     <summary><h3>${esc(r.v)}</h3><span>${day(r.d)}</span><span>${count(r.n, 'change')}</span>${r.game ? `<span>Game version ${esc(r.game)}</span>` : ''}</summary><div class="notes">${body(r)}</div></details>`).join('');
 }
+function tab(name) {
+  for (const t of ['about', 'changes']) {
+    $('tab-' + t).hidden = t !== name;
+    $('tabs').querySelector(`[data-tab=${t}]`).setAttribute('aria-pressed', t === name);
+  }
+}
+$('tabs').onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); };
+// The description comes from nexus/descriptions, turned into HTML by site/bbcode.py.
+function about(m, release) {
+  $('tabs').hidden = !m.about || !m.rel.length;
+  $('prose').innerHTML = m.about || '';
+  $('more').innerHTML = `Images and comments are on the <a href="${link(m.nexus)}">Nexus page</a>.`;
+  tab(release || !m.about ? 'changes' : 'about');
+}
 function openMod(m, release) {
   if (shownMod !== m || release) {
     shownMod = mod = m;
@@ -123,14 +137,15 @@ function route(initial) {
   const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase(), r = byRelease[hash];
   const m = r ? r.mod : byId[hash] || byDir[hash.replace(/-[\d.]+[^-]*$/, '')];
   document.body.classList.toggle('mod', !!m);
-  $('home-view').hidden = !!m; $('mod-view').hidden = !m || !m.rel.length;
+  $('home-view').hidden = !!m; $('mod-view').hidden = !m || !m.rel.length && !m.about;
   $('title').textContent = m ? m.name : 'BYTEBLAZAR';
   $('lead').textContent = m ? m.tag : LEAD;
   $('go').innerHTML = buttons(m);
   document.title = m ? `${m.name} - BYTEBLAZAR mods` : 'BYTEBLAZAR mods';
   mod = m || null;
   focus(m ? m.ring : -1);
-  if (m && !m.rel.length) { pick = null; $('read').textContent = 'No changelog here yet. The Nexus page has the details.'; scrollTo(0, 0); return; }
+  if (m) about(m, r);
+  if (m && !m.rel.length) { pick = null; $('read').textContent = 'No changelog here yet.'; scrollTo(0, 0); return; }
   read(r || (m ? m.rel[0] : recent[0]), true);
   if (m) {
     openMod(m, r && r.id);

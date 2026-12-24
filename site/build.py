@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import bbcode
+
 HERE = Path(__file__).resolve().parent
 KINDS = [(r"new feature:\s*", "new"), (r"improved:\s*", "improved"), (r"fixed:\s*", "fixed"),
          (r"(?:hotfix):\s*", "fixed"), (r"removed:\s*", "removed"), (r"7dtd [\d.]+ compatibility:\s*", "compat"),
@@ -99,6 +101,12 @@ def main(repo, target):
         pages = [entry["nexus"] for entry in info.values() if entry.get("nexus")]
         if pages:
             mod["nexus"] = pages[-1]
+    # The Nexus descriptions, with links between the mods staying on the site.
+    pages = {mod["nexus"]: "#" + mod["id"] for mod in mods if mod.get("nexus")}
+    for mod in mods:
+        text = repo / "nexus" / "descriptions" / (mod["id"] + ".txt")
+        if text.is_file():
+            mod["about"] = bbcode.html(text.read_text(encoding="utf-8"), pages)
     row = lambda item: json.dumps(item, ensure_ascii=False, separators=(",", ":"))
     body = '{"mods":[\n' + ",\n".join(map(row, mods)) + '\n],"releases":[\n' + ",\n".join(map(row, releases)) + "\n]}\n"
     (target / "data.json").write_text(body, encoding="utf-8", newline="\n")

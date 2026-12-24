@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BYTEBLAZAR mods</title>
-<meta name="description" content="Changelogs and downloads for BYTEBLAZAR's 7 Days to Die mods.">
+<meta name="description" content="What BYTEBLAZAR's 7 Days to Die mods do, what's new in them, and where to get them.">
 <meta property="og:title" content="BYTEBLAZAR mods">
-<meta property="og:description" content="Changelogs and downloads for BYTEBLAZAR's 7 Days to Die mods.">
+<meta property="og:description" content="What BYTEBLAZAR's 7 Days to Die mods do, what's new in them, and where to get them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://7bytestodie.github.io/mods/">
 <meta property="og:image" content="https://7bytestodie.github.io/mods/preview.jpg">
@@ -141,6 +141,34 @@ section{padding-block:clamp(56px,8vw,104px)}
 .throw:hover img{transform:translateY(-58%) rotate(8deg) scale(1.1)}
 
 /* Mod page */
+.tabs{display:flex;gap:30px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.tabs button{padding:0 0 12px;margin-bottom:-1px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:700 clamp(20px,2.4vw,26px)/1.1 var(--head);cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--green)}
+.prose{max-width:74ch;display:grid;gap:18px;overflow-wrap:anywhere}
+.prose>*{margin:0}
+.prose h3{font-size:clamp(25px,2.8vw,32px);font-weight:700;margin-top:20px}
+.prose h3 span{color:inherit!important}
+.prose ul,.prose ol{padding-left:22px;display:grid;gap:12px}
+.prose li::marker{color:var(--green)}
+.prose li>*+*{margin-top:10px}
+.prose b{font-weight:600;color:#fff}
+.prose [style] b{color:inherit}
+.prose b [style]{font-weight:600}
+.prose blockquote{padding:16px 22px;background:var(--plate2);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);display:grid;gap:12px}
+.prose img{display:inline-block;max-width:100%;height:auto;max-height:460px;vertical-align:middle}
+.prose hr{width:100%;border:0;border-top:1px solid var(--line);margin-block:14px}
+.prose pre{margin:0;padding:14px 18px;background:#050b0d;white-space:pre-wrap}
+.prose table{border-collapse:collapse;width:100%}
+.prose th{font:700 19px/1.3 var(--head);text-align:left}
+.prose th,.prose td{padding:7px 12px 7px 0}
+.prose td{border-top:1px solid var(--line)}
+.prose .adhd{font:500 14px/1 var(--mono);color:var(--green)}
+.video{position:relative;display:block;width:min(480px,100%);text-decoration:none}
+.video img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.video span{display:block;padding:12px 16px;background:var(--plate2);font:650 17px/1.2 var(--head)}
+.video:hover span{color:var(--green)}
+.more{margin-top:34px;color:var(--soft)}
 .since{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px;align-items:end;padding-bottom:34px}
 .since label{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 var(--head);font-stretch:88%}
 select{display:block;margin-top:14px;height:50px;width:min(330px,100%);padding:0 14px;background:#050b0d;color:var(--ink);border:1px solid #4d7884;font:500 17px "IBM Plex Sans",sans-serif}
@@ -240,6 +268,9 @@ footer a{padding-block:10px;color:var(--ink)}
 </main>
 
 <main id="mod-view" hidden><section><div class="wrap">
+ <div class="tabs" id="tabs"><button type="button" data-tab="about">About this mod</button><button type="button" data-tab="changes">Changelog</button></div>
+ <div id="tab-about"><div class="prose" id="prose"></div><p class="more" id="more"></p></div>
+ <div id="tab-changes">
  <div class="since">
   <div><label for="have">Which version do you have?</label><select id="have"></select></div>
   <div class="sum" id="sum"></div>
@@ -247,6 +278,7 @@ footer a{padding-block:10px;color:var(--ink)}
  </div>
  <div class="chips" id="chips" role="group" aria-label="Kind of change"></div>
  <div id="log"></div>
+ </div>
 </div></section></main>
 
 <section id="tip"><div class="wrap">
@@ -256,7 +288,7 @@ footer a{padding-block:10px;color:var(--ink)}
 
 <footer><div class="wrap">
  <img src="avatar.svg" alt="BYTEBLAZAR's helmet, with a blazar reflected in the visor">
- <p>Changelogs come straight from the public repo. Downloads live on Nexus and 7daystodiemods.com.</p>
+ <p>Descriptions and changelogs come straight from the public repo. Downloads live on Nexus and 7daystodiemods.com.</p>
  <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus</a><a href="https://7daystodiemods.com/profiles/byteblazar">7daystodiemods.com</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a>
 </div></footer>
 
