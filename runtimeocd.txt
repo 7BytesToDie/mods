@@ -54,7 +54,7 @@
 <br />[*][size=4][b]Identical copies.[/b] Two mods adding the exact same thing, or one mod installed twice, can stop the game loading a whole file. When the copies are identical, removing one changes nothing, so RuntimeOCD removes it and says so. Copies that differ in any way are left for the game to fail on.[/size][/*]
 <br />[*][size=4][b]Buff lists.[/b] Blocks that buff you when you walk on them, and explosion buffs, are lists several mods like to add to. The game keeps only the last one. RuntimeOCD merges them so every mod's entries apply.[/size][/*]
 <br />[*][size=4][b]Screen effects and sound filters.[/b] When several buffs or items use the same blur, greyscale or stunned effect, the game lets the last one decide for everyone, so one buff ending can turn off an effect another buff still wants. RuntimeOCD keeps track of every source, shows the strongest, and stops an effect only when nothing holds it anymore.[/size][/*]
-<br />[*][size=4][b]Bugs in the base game,[/b] which mods tend to set off: looting and lockpicking windows that never finish when mods shorten their time to zero, buff actions that silently skip the rest of their buffs after one the target already got, and zombies resized more than once, by size buffs or mods that give them random sizes, that bump into you and squeeze through gaps as if they were bigger or smaller than they look.[/size][/*]
+<br />[*][size=4][b]Bugs in the base game,[/b] which mods tend to set off: looting and lockpicking windows that never finish when mods shorten their time to zero, buff actions that silently skip the rest of their buffs after one the target already got, and zombies resized more than once, by size buffs or mods that give them random sizes, that bump into you and squeeze through gaps as if they were bigger or smaller than they look. It also fixes a cause of stutter: when many buffs are active, the game keeps copying lists that haven't changed, and then pauses to clean up after itself.[/size][/*]
 <br />[/list]
 <br />[size=4]Every fix, and the conflict report, can be switched off in [color=#00ff00]settings.json[/color], in the RuntimeOCD folder inside the game's data folder.[/size]
 <br />
@@ -63,6 +63,7 @@
 <br />[list]
 <br />[*][size=4][b]ocd suspects MyMod[/b]: the mods whose patches or code acted on MyMod's work, one line each, most severe first.[/size][/*]
 <br />[*][size=4][b]ocd report[/b]: a short digest of the last report, and where to find it.[/size][/*]
+<br />[*][size=4][b]ocd garbage[/b]: finds the mods behind short freezes that come back every few seconds. It records for 30 seconds and lists the worst first. The game runs slower while it records, and could crash, so use it in a world you can afford to lose progress in.[/size][/*]
 <br />[*][size=4][b]ocd status[/b]: the settings in use, and where the settings and reports are.[/size][/*]
 <br />[/list][size=4]There are more, for Harmony patches, exceptions, screen effects and sound filters. They're all in [url=https://7bytestodie.github.io/mods/runtimeocd/readme/]README.md[/url].[/size]
 <br />[line]
@@ -85,6 +86,9 @@
 <br />
 <br />[b]My log is full of exceptions. Which mod is it?[/b]
 <br />Look for the RuntimeOCD line right after the first one of each kind: it says where the error was thrown and which mods are involved. [b]ocd exceptions[/b] lists every kind with how often it happened.
+<br />
+<br />[b]My game freezes for a moment every few seconds. Which mod is it?[/b]
+<br />It may be more than one. The game pauses now and then to clean up memory it no longer needs, and mods that fill it up faster cause more of these pauses. To find them, load a world, go where the game stutters, type [b]ocd garbage[/b] in the console, and close the console within 5 seconds. Play as usual until a message says the recording is finished, then open the console again: the mods that fill up the most memory are at the top. The game could crash while it records, so do this in a world you can afford to lose progress in. [url=https://7bytestodie.github.io/mods/runtimeocd/readme/#which-mods-cause-short-freezes]README.md[/url] says more about reading the result.
 <br />
 <br />[b]A mod stopped working after a game update. Why?[/b]
 <br />Look for a Failed Patch or Missing Member entry for that mod, in its report or in the game log right after the error. It says which part of the game the mod looked for and no longer found, and which of the mod's patches didn't load because of it. That usually means the mod needs an update for this version of the game.
