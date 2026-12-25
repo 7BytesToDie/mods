@@ -1,0 +1,152 @@
+// Tests of LogOCD's log reader: node --test site/logocd.test.mjs
+// Every log here is made up. Never put a player's log in this repo, not even a piece of one.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import './web/logocd/reader.js';
+
+const {LogReader, compare, summary} = globalThis.LogOCD;
+const kinds = {
+  'Load Stopper': {severity: 'critical', means: 'A name is there twice.'},
+  'Missing Member': {severity: 'medium', means: 'Something is missing.'},
+};
+
+// Writes log lines the way the game does. A level of '' gives a line without a date.
+let second = 0;
+const at = (level, text, body = []) => {
+  const time = new Date(Date.UTC(2030, 0, 1, 10, 0, second)).toISOString().slice(0, 19);
+  return [level ? `${time} ${second}.123 ${level} ${text}` : text, ...body, ...(body.length ? [''] : [])];
+};
+const start = (mods = [['RuntimeOCD', '9.0.0'], ['AlphaMod', '1.0.0'], ['BetaMod', '1.0.0']]) => [
+  ...at('INF', 'Version: V 9.9 (b1) Compatibility Version: V 9.9, Build: WindowsPlayer 64 Bit'),
+  ...mods.flatMap(([name, version]) => [
+    ...at('INF', `[MODS]   Trying to load from folder: '${name}'`),
+    ...at('INF', `[MODS]     Loaded assembly ${name}Code (in ${name}Code.dll)`),
+    ...at('INF', `[MODS]     Loaded Mod: ${name} (${version})`),
+  ]),
+  ...at('INF', 'StartGame'),
+];
+const read = (lines, piece = 1 << 20) => {
+  const reader = new LogReader(kinds), text = lines.join('\r\n') + '\r\n';
+  for (let i = 0; i < text.length; i += piece) reader.feed(text.slice(i, i + piece));
+  return reader.finish();
+};
+const fail = (file, message) => at('EXC', `XML loader: Loading and parsing '${file}.xml' failed`, [message, '  at SomeLoader.Load (System.String name) [0x00000] in <0>:0 ']);
+
+test.beforeEach(() => { second = 0; });
+
+test('reads the game, the mods and how the log ends', () => {
+  const r = read([...start(), ...at('INF', 'Preparing quit')]);
+  assert.equal(r.game, true);
+  assert.equal(r.ending, 'quit');
+  assert.equal(r.setup.version, 'V 9.9 (b1)');
+  assert.deepEqual(r.mods.map(m => `${m.name} ${m.version} ${m.dll}`), ['RuntimeOCD 9.0.0 true', 'AlphaMod 1.0.0 true', 'BetaMod 1.0.0 true']);
+  assert.equal(r.ocd.version, '9.0.0');
+  assert.deepEqual(r.findings, []);
+});
+
+test('gives the same result however the file is cut', () => {
+  const lines = [...start(), ...fail('entityclasses', 'Something is there twice'), ...at('INF', 'Preparing quit')];
+  assert.deepEqual(read(lines, 7), read(lines));
+});
+
+test('a file that is not a log is not one', () => {
+  assert.equal(read(['Shopping list', 'Milk']).game, false);
+});
+
+test('puts files that failed later under the one they need', () => {
+  const r = read([...start(), ...fail('entityclasses', 'Twice'), ...fail('entitygroups', 'Not found'), ...fail('spawning', 'Not found'), ...fail('buffs', 'Unrelated')]);
+  assert.deepEqual(r.findings.map(f => f.file), ['entityclasses', 'buffs']);
+  assert.deepEqual(r.findings[0].then.map(t => t.title), ['entitygroups.xml stopped loading', 'spawning.xml stopped loading']);
+});
+
+test('shows RuntimeOCD\'s entries for a file with it, and those between the same mods as one', () => {
+  const entry = name => at('ERR', `[RuntimeOCD] Load Stopper by [BetaMod]: /entity_classes/entity_class[@name='${name}'] repeats name="${name}" of an earlier <entity_class> from [AlphaMod]. The game stops loading entityclasses.xml there.`);
+  const [file] = read([...start(), ...entry('one'), ...entry('two'), ...entry('three'), ...fail('entityclasses', 'Twice')]).findings;
+  assert.deepEqual(file.mods, ['BetaMod', 'AlphaMod']);
+  assert.equal(file.parts.length, 1);
+  assert.equal(file.parts[0].more.length, 2);
+  assert.equal(file.parts[0].means, 'A name is there twice.');
+});
+
+test('one error thousands of times is one finding, with the error right before it', () => {
+  const lines = start();
+  second = 60;
+  lines.push(...at('EXC', 'Something else went wrong', ['NullReferenceException: Not set', '  at FirstWindow.Open () [0x00000] in <0>:0 ']));
+  for (let i = 0; i < 5000; i++) {
+    second = 61 + Math.floor(i / 50);
+    lines.push(...at('EXC', 'Error while updating', ['NullReferenceException: Not set', '  at OtherWindow.Update () [0x00000] in <0>:0 ']));
+  }
+  const r = read(lines);
+  assert.equal(r.findings.length, 1);
+  assert.equal(r.findings[0].count, 5000);
+  assert.equal(r.findings[0].severity, 'high');
+  assert.match(r.findings[0].title, /OtherWindow\.Update/);
+  assert.match(r.findings[0].before[0].title, /FirstWindow\.Open/);
+  assert.match(r.small, /logged 4,999 more times/);
+  assert.equal(r.small.split('OtherWindow.Update').length, 2);
+  assert.ok(r.small.length < 5000);
+});
+
+test('ties RuntimeOCD\'s line to the exception that Unity writes after it', () => {
+  const r = read([...start(),
+    ...at('WRN', '[RuntimeOCD] Exception group 1: NullReferenceException was logged without a stack trace. Message: Not set Repeats are counted, not logged; ocd exceptions lists every group.'),
+    ...at('', 'NullReferenceException: Not set', ['  at AlphaModCode.Thing.Update () [0x00000] in <0>:0 '])]);
+  assert.equal(r.findings.length, 1);
+  assert.equal(r.findings[0].title, 'NullReferenceException in AlphaModCode.Thing.Update');
+  assert.deepEqual(r.findings[0].mods, ['AlphaMod']);
+  assert.doesNotMatch(r.findings[0].text, /without a stack trace/);
+});
+
+test('names no mod when none shows in the trace', () => {
+  const [error] = read([...start(), ...at('EXC', 'Oops', ['Exception: No', '  at GameThing.Run () [0x00000] in <0>:0 '])]).findings;
+  assert.deepEqual(error.mods, []);
+  assert.equal(error.todo, '');
+});
+
+test('a crash names the files that are not the game or Windows', () => {
+  const r = read([...start(), 'Crash!!!', 'SymInit: something', '========== OUTPUTTING STACK TRACE ==================', '',
+    '0x00007FFA00000001 (MadeUpOverlay) Draw', '0x00007FFA00000002 (UnityPlayer) UnityMain', '0x00007FFA00000003 (ntdll) RtlUserThreadStart', '', '========== END OF STACKTRACE ===========']);
+  assert.equal(r.ending, 'crash');
+  assert.equal(r.findings[0].kind, 'crash');
+  assert.match(r.findings[0].text, /MadeUpOverlay\./);
+  assert.doesNotMatch(r.findings[0].text, /UnityPlayer|ntdll/);
+});
+
+test('hides names, addresses and ids, and keeps versions', () => {
+  const r = read([...start([['AlphaMod', '1.2.3.4']]),
+    ...at('INF', 'Reading C:\\Users\\Quillon\\AppData\\Roaming\\thing.txt'),
+    ...at('', 'GamePref.PlayerName = Zorblax'), ...at('', 'GamePref.ServerPassword = hunter2'),
+    ...at('INF', 'Zorblax joined from 203.0.113.77:26900 as Steam_76561190000000000 and EOS_0002aaaaaaaaaaaaaaaaaaaaaaaaaaaa'),
+    ...at('WRN', 'Quillon has no such file'), ...at('ERR', 'Zorblax could not connect to 203.0.113.77')]);
+  const all = JSON.stringify(r) + summary(r);
+  for (const secret of ['Quillon', 'Zorblax', 'hunter2', '203.0.113', '7656119', '0002aaaa']) assert.ok(!all.includes(secret), `${secret} is still there`);
+  assert.equal(r.mods[0].version, '1.2.3.4');
+  assert.match(r.small, /AlphaMod \(1\.2\.3\.4\)/);
+});
+
+test('compares with an older log', () => {
+  const older = read([...start([['AlphaMod', '1.0.0'], ['GammaMod', '1.0.0']]), ...fail('buffs', 'Old problem')]);
+  const newer = read([...start([['AlphaMod', '1.1.0'], ['BetaMod', '1.0.0']]), ...fail('buffs', 'Old problem'), ...fail('items', 'New problem')]);
+  const change = compare(older, newer);
+  assert.deepEqual(change.added.map(m => m.name), ['BetaMod']);
+  assert.deepEqual(change.removed.map(m => m.name), ['GammaMod']);
+  assert.deepEqual(change.updated, [{name: 'AlphaMod', from: '1.0.0', to: '1.1.0'}]);
+  assert.equal(change.game, null);
+  assert.deepEqual(newer.findings.filter(f => change.fresh.includes(f.key)).map(f => f.file), ['items']);
+});
+
+test('the summary fits a Discord message', () => {
+  const lines = start();
+  for (let i = 0; i < 80; i++) lines.push(...at('EXC', 'Oops', ['Exception: No', `  at AlphaModCode.Window${'abcdefghij'[i % 10]}${'abcdefgh'[i / 10 | 0]}.Update () [0x00000] in <0>:0 `]));
+  const r = read(lines);
+  assert.equal(r.findings.length, 80);
+  assert.ok(summary(r).length <= 1900);
+});
+
+// The page explains entries with the README's table, and the build prints a warning when it finds none.
+test('RuntimeOCD\'s README has the table of entries', () => {
+  const readme = readFileSync(new URL('../RuntimeOCD/README.md', import.meta.url), 'utf8');
+  const names = [...readme.matchAll(/^\| ([A-Z][A-Za-z ]+) \| (critical|high|medium|low|info) \| (.+) \|$/gm)].map(m => m[1]);
+  for (const name of ['Derailment', 'Load Stopper', 'Failed Patch', 'Missing Member']) assert.ok(names.includes(name), `${name} is missing`);
+});

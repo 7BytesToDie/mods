@@ -3,8 +3,10 @@
 Each page is web/index.html with that mod's text already in it. site.js draws
 the same content again once the release data has loaded.
 """
+import json
 import re
 from html import escape
+from pathlib import Path
 
 import markdown
 
@@ -63,6 +65,34 @@ def mod_page(page, mod, releases):
     return fill(page, "log", changelog(releases))
 
 
+def entry_kinds(source):
+    """What RuntimeOCD's README says about each kind of entry: {name: {severity, means}}."""
+    rows = re.findall(r"^\| ([A-Z][A-Za-z ]+) \| (critical|high|medium|low|info) \| (.+) \|$", source, re.M)
+    if not rows:
+        print("WARNING: no table of entries in RuntimeOCD's README, so LogOCD shows them without an explanation")
+    # LogOCD shows plain text, and "see below" points to the rest of the README.
+    clean = lambda text: re.sub(r"[`*]", "", re.sub(r" \(see below\)|; see below", "", text))
+    return {name: {"severity": severity, "means": clean(text)} for name, severity, text in rows}
+
+
+def tool_page(template):
+    """LogOCD, the log reader: logocd.html between the site's top bar and footer. Its scripts are in web/logocd."""
+    title, about = "LogOCD - 7 Days to Die log reader by BYTEBLAZAR", ("Reads your 7 Days to Die log in your browser and shows what broke first, "
+                    "which mods were involved and what to do about it. Understands RuntimeOCD. Uploads nothing.")
+    nav, footer = (re.search(rf"(?s)<{tag}[ >].*?</{tag}>", template)[0] for tag in ("nav", "footer"))
+    body = (Path(__file__).resolve().parent / "logocd.html").read_text(encoding="utf-8")
+    # The browser itself refuses to send anything from this page.
+    policy = ("default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; "
+              "img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com")
+    head = template[:template.index("<body>")].replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy}">')
+    page = head + f'<body class="tool">\n<header>{nav}</header>\n{body}{footer}\n<!--scripts-->\n</body>\n</html>\n'
+    page = re.sub(r'(<meta (?:name="|property="og:)description" content=")[^"]*', lambda m: m[1] + about, page)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + title, page)
+    page = re.sub(r"<title>[^<]*", f"<title>{title}", page).replace(f'"{SITE}"', f'"{SITE}logocd/"')
+    page = re.sub(r'(href|src)="(?!https?:)([^"]*)"', lambda m: f'{m[1]}="../{m[2].removeprefix("./")}"', page)
+    return page
+
+
 def readme_page(template, mod, source):
     """The mod's README between the site's top bar and footer. It needs no script."""
     text, headings = markdown.html(source)
@@ -105,6 +135,10 @@ def write(target, mods, releases, readmes):
             (folder / "readme").mkdir(exist_ok=True)
             (folder / "readme" / "index.html").write_text(readme_page(template, mod, readmes[mod["id"]]), encoding="utf-8", newline="\n")
             rows.append((f"{SITE}{mod['id']}/readme/", day))
+    kinds = json.dumps(entry_kinds(readmes.get("runtimeocd", "")), ensure_ascii=False).replace("<", "\\u003c")
+    scripts = f'<script type="application/json" id="kinds">{kinds}</script>\n<script src="reader.js"></script>\n<script src="page.js"></script>'
+    (target / "logocd" / "index.html").write_text(tool_page(template).replace("<!--scripts-->", scripts), encoding="utf-8", newline="\n")
+    rows.append((f"{SITE}logocd/", ""))
     urls = "".join(f"<url><loc>{url}</loc>{f'<lastmod>{day}</lastmod>' if day else ''}</url>\n" for url, day in rows)
     (target / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                         + urls + "</urlset>\n", encoding="utf-8", newline="\n")

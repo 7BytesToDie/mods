@@ -216,7 +216,7 @@ addEventListener('click', e => {
   if (e.target.closest('#hits a')) { $('hits').hidden = true; $('q').value = ''; $('q').blur(); }
   else if (!e.target.closest('.chin')) $('hits').hidden = true;
   const a = e.target.closest('a[href]');
-  if (a && a.href.startsWith(ROOT) && !a.href.endsWith('/readme/') && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); go(a.href); }
+  if (a && a.href.startsWith(ROOT) && !/\/(readme|logocd)\/$/.test(a.href) && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) { e.preventDefault(); go(a.href); }
 });
 
 /* ---------- The disk: one ring per mod, one segment per release ---------- */

@@ -115,6 +115,13 @@ section{padding-block:clamp(56px,8vw,104px)}
 .ver{text-align:right;font:700 25px/1.1 var(--head)}
 .ver small{font:400 14px/1.4 "IBM Plex Sans",sans-serif}
 
+/* LogOCD */
+#logs{padding-top:0}
+#logs .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+#logs a{font:650 19px var(--head);text-decoration:none;min-height:54px;padding:0 28px;display:inline-flex;align-items:center;background:var(--disk);color:#00140f;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#logs a:hover{filter:brightness(1.2)}
+#logs a:focus-visible{outline-color:#fff;outline-offset:-5px}
+
 /* Latest */
 #latest{background:var(--void)}
 .feed{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
@@ -247,7 +254,7 @@ footer a{padding-block:10px;color:var(--ink)}
  <canvas id="disk" role="img" aria-label="A glowing disk with one ring per mod and one segment per release. The same releases are listed below."></canvas>
  <nav aria-label="Main"><div class="wrap">
   <a href="./"><img src="avatar.svg" alt="">BYTEBLAZAR</a>
-  <a href="#mods" class="x">Mods</a><a href="#latest" class="x">Latest</a><a href="#about" class="x">About</a>
+  <a href="#mods" class="x">Mods</a><a href="#latest" class="x">Latest</a><a href="#about" class="x">About</a><a href="logocd/" class="x">Log reader</a>
   <a href="https://discord.gg/WpVPJWj7Xk">Discord</a>
   <a href="https://ko-fi.com/byteblazar" class="tip">Ko-fi</a>
  </div></nav>
@@ -281,6 +288,10 @@ footer a{padding-block:10px;color:var(--ink)}
   <h2 class="next small">Smaller and older mods</h2>
   <p class="intro">Mostly outdated, or on their way to being replaced by the bigger mods.</p>
   <div id="older"></div>
+ </div></section>
+ <section id="logs"><div class="wrap">
+  <div><h2>Game acting up?</h2><p class="intro">Drop your log into LogOCD. It shows what broke first and which mods were involved, and it understands RuntimeOCD. Nothing is uploaded.</p></div>
+  <a href="logocd/">Read my log</a>
  </div></section>
  <section id="latest"><div class="wrap"><h2>Latest releases</h2><div class="feed" id="feed"></div></div></section>
  <section id="about"><div class="wrap">
@@ -317,7 +328,7 @@ footer a{padding-block:10px;color:var(--ink)}
 <footer><div class="wrap">
  <img src="avatar.svg" alt="BYTEBLAZAR's helmet, with a blazar reflected in the visor">
  <p>Descriptions and changelogs come straight from the public repo. Downloads live on Nexus Mods and 7daystodiemods.com.</p>
- <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus Mods</a><a href="https://7daystodiemods.com/profiles/byteblazar">7daystodiemods.com</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a>
+ <a href="https://www.nexusmods.com/profile/Byteblazar/mods">Nexus Mods</a><a href="https://7daystodiemods.com/profiles/byteblazar">7daystodiemods.com</a><a href="https://www.youtube.com/channel/UCZ_Lhh6fMF8IteqJDC9X35g">YouTube</a><a href="https://discord.gg/WpVPJWj7Xk">Discord</a><a href="https://ko-fi.com/byteblazar">Ko-fi</a><a href="https://github.com/7BytesToDie/mods">GitHub</a><a href="logocd/">LogOCD, the log reader</a>
  <p class="legal">Copyright (C) {year} BYTEBLAZAR</p>
 </div></footer>
 

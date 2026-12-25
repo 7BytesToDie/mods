@@ -23,6 +23,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0   # release dates come from the history
+      - run: node --test site/logocd.test.mjs
       - run: python3 site/build.py . _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
 

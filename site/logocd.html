@@ -1,0 +1,90 @@
+<main class="wrap">
+<div class="intro">
+ <h1>LogOCD</h1>
+ <p class="sub">7 Days to Die log reader</p>
+ <p class="lead">Drop in a log to see what broke first, which mods were involved and what to do about it. It understands what RuntimeOCD writes, and works without it too.</p>
+</div>
+<div id="start">
+ <label class="drop" id="drop"><input type="file" id="file" accept=".txt,.log,text/plain"><b>Drop your log here</b><span>or click to choose the file</span></label>
+ <p class="private">The log stays on your computer. This page reads it in your browser and uploads nothing.</p>
+ <details class="where"><summary>Where is my log?</summary><div>
+  <p>On Windows, paste <code>%APPDATA%\7DaysToDie\logs</code> into the address bar of a folder window. The newest file whose name starts with <code>output_log</code> is from your last game.</p>
+  <p>In the game, open the console with F1 and use the "open" button in its top right corner. It opens the same folder.</p>
+ </div></details>
+ <noscript><p>LogOCD needs JavaScript, because your browser does all the reading.</p></noscript>
+</div>
+<div id="busy" role="status" hidden><p id="busy-text">Reading the log</p><div class="bar"><i id="bar"></i></div></div>
+<p id="problem" role="alert" hidden></p>
+<div id="result" hidden></div>
+</main>
+<style>
+.tool header{background:var(--void);height:96px;position:relative}
+.tool main{padding-block:clamp(36px,5vw,64px) 90px;max-width:1040px}
+.tool .intro{max-width:none;margin:0;color:inherit}
+.tool h1{font:700 clamp(44px,7vw,84px)/1 var(--name);letter-spacing:.04em}
+.tool .sub{margin-top:12px;font:650 clamp(20px,2.4vw,27px)/1.2 var(--head);color:var(--cyan)}
+.tool .lead{max-width:62ch;color:var(--soft);text-shadow:none}
+.tool h2{font-size:clamp(27px,3vw,36px);margin:56px 0 18px}
+.drop{position:relative;display:grid;place-items:center;align-content:center;gap:6px;min-height:210px;margin-top:36px;padding:24px;text-align:center;background:#050b0d;border:2px dashed #4d7884;cursor:pointer}
+.drop:hover,.drop:focus-within,.over .drop{border-color:var(--green);background:#0a1a1c}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop b{font:700 clamp(25px,3.4vw,36px)/1.1 var(--head)}
+.drop span,.private,.where div{color:var(--soft)}
+.private{margin-top:14px}
+.where{margin-top:22px;max-width:74ch}
+.where summary,.fold>summary{color:var(--ink);font:650 19px/1.3 var(--head);padding-block:14px}
+.where div{display:grid;gap:12px;padding-bottom:18px}
+#busy{margin-top:40px}
+.bar{height:8px;margin-top:14px;background:#050b0d}
+.bar i{display:block;width:0;height:100%;background:var(--disk)}
+#problem{margin-top:22px;padding:14px 18px;background:#2a1512;color:#ffd9cf}
+.verdict{font:700 clamp(29px,4.2vw,48px)/1.1 var(--head);font-stretch:88%;margin-top:36px;text-wrap:balance}
+#verdict:focus{outline:none}
+.ending{margin-top:14px;color:var(--soft);max-width:74ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.acts button,.acts a{font:650 17px var(--head);min-height:48px;padding:0 22px;border:0;background:#1a2d34;color:var(--ink);cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.acts .main{background:var(--disk);color:#00140f}
+.acts button:hover{filter:brightness(1.2)}
+.acts button:focus-visible{outline-offset:-5px;outline-color:#fff}
+.find{padding:22px 0 24px;border-top:1px solid var(--line);display:grid;gap:12px;overflow-wrap:anywhere}
+.find h3{font-size:clamp(22px,2.5vw,29px);font-weight:700;line-height:1.15}
+.find p{max-width:78ch}
+.find .meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--steel)}
+.sev{font-weight:600}.critical .sev{color:#ff8a70}.high .sev{color:#ffc34d}.medium .sev{color:var(--cyan)}
+.find .big{font:650 19px/1.4 var(--head)}
+.find .todo{padding-left:16px;border-left:3px solid var(--green)}
+.find .todo b,.sub-find>b{font-weight:600}
+.sub-find{padding:14px 18px;background:var(--plate2);display:grid;gap:8px}
+.names{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.names span{padding:2px 10px;background:#1a2d34;font:.92em var(--mono)}
+.soft{color:var(--soft)}
+.fold{border:0}
+.find .fold>summary{font-size:16px;padding-block:8px;color:var(--soft)}
+.fold ul{margin:0;padding:0 0 0 20px;display:grid;gap:8px;color:var(--soft)}
+.find pre,.rows pre{margin:0;padding:14px 16px;background:#050b0d;font:13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin:0}
+.sheet div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding-block:10px;border-top:1px solid var(--line)}
+.sheet dt{color:var(--steel)}.sheet dd{margin:0;overflow-wrap:anywhere}
+.section{border-top:1px solid var(--line)}
+.section>summary{align-items:center;padding-block:18px;color:var(--steel)}
+.section>summary h2{font-size:clamp(22px,2.4vw,28px);margin:0;color:var(--ink)}
+.section>div{padding-bottom:26px;display:grid;gap:16px}
+.rows{display:grid;margin:0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 16px;padding-block:9px;border-top:1px solid #1a2b31;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.rows li>b{color:var(--steel);font-weight:500}
+.rows li>details,.rows li>small{grid-column:2;border:0;font-size:14.5px;color:var(--soft)}
+.rows summary{padding-block:4px;font-size:14.5px}
+.modlist{columns:3 260px;column-gap:36px;margin:0;padding:0;list-style:none;font-size:15px}
+.modlist li{padding-block:3px;break-inside:avoid;overflow-wrap:anywhere}
+.modlist small{color:var(--steel);font-size:14px}
+.tool .key-search{height:46px;width:min(420px,100%);padding:0 14px;background:#050b0d;color:var(--ink);border:1px solid #4d7884;font:16px "IBM Plex Sans",sans-serif}
+.older{padding:22px 24px;margin-top:56px;background:var(--plate2);display:grid;gap:14px}
+.older h2{margin:0}
+.older label{justify-self:start;position:relative;font:650 17px var(--head);min-height:48px;padding:0 22px;display:inline-flex;align-items:center;background:var(--ink);color:#041013;cursor:pointer}
+.older label:hover{background:#fff}
+.older label:focus-within{outline:2px solid var(--green);outline-offset:3px}
+.older input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.older ul{margin:0;padding-left:20px}
+.fresh{color:var(--green)}
+@media(max-width:600px){.rows li{grid-template-columns:minmax(0,1fr)}.rows li>details,.rows li>small{grid-column:1}.sheet div{grid-template-columns:90px minmax(0,1fr)}.acts button{flex:1 1 100%}.older{padding:20px 16px}}
+</style>
