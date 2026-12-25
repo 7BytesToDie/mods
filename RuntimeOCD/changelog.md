@@ -1,3 +1,13 @@
+# RuntimeOCD 2.4.0
+
+- New feature: One repeating error can no longer fill the game log, so logs stay small enough to share. The first 10 identical copies of an exception, error or warning are written. After that they are only counted, and about once a minute a line says how often the error came back. Exceptions of the same kind whose text changes each time are written 50 times before they are counted. The F1 console still shows every error. On by default (LimitRepeatedErrors in settings.json).
+- New feature: When a game with exceptions ends, the log gives the address of LogOCD, a web page that opens the log in your browser and shows what broke first and which mods were involved. It uploads nothing.
+- New feature: RuntimeOCD now warns when a second, usually older version of Harmony gets mixed up with the game's own. This can come from leftover BepInEx files or from a mod that ships its own Harmony. It makes mods fail in many places and can leave zombies standing still. The warning says where the other version came from and what to do. It is in the log, at the top of the conflict report and in "ocd status".
+- Improved: The log, the reports and the console now show a mod's display name after its real name, such as [MyMod] (My Great Mod), so you can tell which mod is meant. LogOCD shows both too.
+- Improved: The line about a new exception now names its type in more cases, such as NullReferenceException, instead of only saying "An exception".
+- Fixed: Exceptions caught by Unity were reported as logged without a stack trace, so no mod was named and different errors of the same type were counted as one.
+
+
 # RuntimeOCD 2.3.0
 
 - New feature: Less stutter with many mods. The game copies a list of tags for every active buff each time it looks up a stat of a player, zombie or NPC, even when nothing in the list changes. The more buffs and stat lookups your mods add, the more memory these copies fill, and the game pauses to clean it up. Now the list is only copied when a tag is added. On by default (FixBuffTagCopies in settings.json).
