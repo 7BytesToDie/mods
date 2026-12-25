@@ -21,7 +21,7 @@
 <br />[list]
 <br />[*][size=4][b]It never edits another mod's files.[/b] Its changes to the game's XML happen in memory while the game loads; the only files it writes are its own reports and settings.[/size][/*]
 <br />[*][size=4][b]It changes the game's XML in only two cases,[/b] both where the result is what every mod involved asked for: it removes a copy that is identical to an earlier one, and it merges buff lists that several mods add to (see below).[/size][/*]
-<br />[*][size=4][b]To find code conflicts and explain errors, it only reads.[/b] It looks at the list of Harmony patches and at the game log, and catches no errors, so every error happens and is logged exactly as it would be without it.[/size][/*]
+<br />[*][size=4][b]To find code conflicts and explain errors, it only reads.[/b] It looks at the list of Harmony patches and at the game log, and catches no errors, so every error happens exactly as it would without it. When the same error keeps coming back, only the first copies are written to the log and the rest are counted. The F1 console still shows them all.[/size][/*]
 <br />[*][size=4][b]It doesn't hide real problems.[/b] When a mod breaks a config file badly enough that the game stops loading it, the game still shows its error, so players notice and mod authors find out. RuntimeOCD adds the cause to the game log, so the explanation travels with any log you share.[/size][/*]
 <br />[*][size=4][b]Every feature can step aside.[/b] If a game update or another mod breaks one of its features, that feature logs a warning and switches itself off, and the game carries on as if RuntimeOCD weren't there. Each fix can also be turned off in the settings.[/size][/*]
 <br />[*][size=4][b]Nothing depends on it.[/b] Remove it at any time; no mod and no save needs it.[/size][/*]
@@ -44,7 +44,7 @@
 <br />[list]
 <br />[*][size=4][b]Code mods can undo each other without a word.[/b] Mods that ship a DLL change the game's code with Harmony. Two mods rewriting the same method, a mod skipping a method another mod rewrote, or several mods changing the same return value leave nothing in the log. The report lists every such overlap and names the mods.[/size][/*]
 <br />[*][size=4][b]Errors rarely name a mod.[/b] A stack trace names methods, and when a mod's patch is involved, the method may still look like the game's own. RuntimeOCD works out which mods' code is on the stack and which mods patch the method that failed.[/size][/*]
-<br />[*][size=4][b]Repeats drown everything else.[/b] One broken mod can write the same error every frame, pushing the line that matters out of sight. The errors stay in the log, but RuntimeOCD writes its explanation once, right after the first error of each kind, and keeps count of the rest.[/size][/*]
+<br />[*][size=4][b]Repeats drown everything else.[/b] One broken mod can write the same error every frame, pushing the line that matters out of sight and making the log too big to share. RuntimeOCD explains each kind of error once, right after the first one. When identical copies keep coming, it writes the first 10 to the log, then only a count about once a minute. If you want every copy, you can turn that off in the settings.[/size][/*]
 <br />[*][size=4][b]A broken code patch can quietly take half a mod with it.[/b] When a mod patches a part of the game that this version no longer has, Harmony skips that patch and usually the mod's later ones too, and the mod's setup stops there. The log shows one error that names neither the mod nor what was lost. RuntimeOCD names the mod and the patch, says what didn't load, and lists it in that mod's report.[/size][/*]
 <br />[*][size=4][b]Some warnings are anonymous or alarming for no reason.[/b] Harmony's "Could not find" and "Skipping optional patch" warnings don't say which mod asked, and the game's own Harmony mod warns that a type "will fail on consoles", which is harmless on PC and servers. RuntimeOCD explains both, right below the warning.[/size][/*]
 <br />[*][size=4][b]Where an error happens isn't always where it starts.[/b] A mod can leave the game's data in a state that makes the game's own code fail later. So RuntimeOCD names the mods involved instead of blaming one, and tells you when no mod code was on the stack at all.[/size][/*]
@@ -70,7 +70,7 @@
 <br />
 <br />[font=Impact][size=6]F.A.Q.[/size][/font]
 <br />[size=4][b]Will it break my mods?[/b]
-<br />It's built not to. It never edits their files, only changes the game's XML where every mod involved gets what it asked for, and reads the game log and the list of Harmony patches without changing either. If one of its features runs into trouble, that feature switches itself off. See "Safe by design" above.
+<br />It's built not to. It never edits their files, only changes the game's XML where every mod involved gets what it asked for, and reads the list of Harmony patches without changing it. The only thing it keeps out of the game log is repeats of the same error, and it counts those. If one of its features runs into trouble, that feature switches itself off. See "Safe by design" above.
 <br />
 <br />[b]Which mod broke my mod?[/b]
 <br />Type [b]ocd suspects[/b] and the mod's name in the console. It lists the mods that removed, overrode or rewrote that mod's work, most severe first, and where its report is. It names the mods involved, not who is at fault: a mod made to patch another is often meant to do exactly this.
@@ -94,7 +94,7 @@
 <br />Look for a Failed Patch or Missing Member entry for that mod, in its report or in the game log right after the error. It says which part of the game the mod looked for and no longer found, and which of the mod's patches didn't load because of it. That usually means the mod needs an update for this version of the game.
 <br />
 <br />[b]On a server, does every player need it?[/b]
-<br />No. The reports and the config fixes only need it on the server. The vanilla bug fixes, the screen effect and sound filter fixes, and the explanations in the log work on each machine that has it, so they only apply for players who install it too.
+<br />No. The reports and the config fixes only need it on the server. The vanilla bug fixes, the screen effect and sound filter fixes, the explanations in the log and the limit on repeated errors work on each machine that has it, so they only apply for players who install it too.
 <br />
 <br />[b]Does it work with Better Mod Compatibility?[/b]
 <br />Yes. That mod turns some errors that would stop a file loading into warnings, so RuntimeOCD still reports those conflicts as they would play out without it, and says at the top of the report that Better Mod Compatibility is installed, since some severities may be overstated.[/size]
