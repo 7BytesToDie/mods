@@ -18,6 +18,12 @@ const REPEAT = /^(?:Exception group (\d+)|The (exception|error|warning) "(.*)") 
 const LABEL = /\[([\w-]+)\] \(/g, OLD_METHOD = /(the code of \[[^\[\]]+\](?:(?:,| or) \[[^\[\]]+\])*) \(([^()]*)\)\./;
 const QUOTED = / (?:Message|Logged with the note): /;
 const FRAME = /^ {2}at (?:\(wrapper [\w-]+\) )?(.+?) ?(?:\(|$)/;
+// The jump from a patched method into its patch, as the place where an error happened. Normally the patched method's own
+// frame (DMD) is above it. When it is at the top, the jump itself failed: Windows gave MonoMod memory too far away.
+const JUMP = /MonoMod\.Utils\.DynamicMethodDefinition[.:](?:Trampoline|SyncProxy|NativeDetourAltEntry|NativeDetourProxy)</;
+// The same in a method that shows no patch: it failed at its very first instruction.
+const FIRST = /^ *at .+ <0x[0-9a-f]+ \+ 0x0+> in </;
+const BEPINEX = /^\[\w+ *: *(?:BepInEx|MultiFolderLoader)\] (.*)$/;
 // An error with more repeats than this gets a finding of its own, with what happened just before it.
 const FLOOD = 100;
 const KEPT_LINES = 400, KEPT_PLAIN = 20, KEPT_INFO = 200, MAX_KINDS = 5000, SHOWN_TRACE = 60;
@@ -77,7 +83,7 @@ function masker(names) {
 }
 // Four numbers with dots are an address or a version. Only lines that speak of a version keep them.
 function address(line) {
-  const version = /version|driver|loaded mod|assembly|SymType|\bv ?\d|_v?\d+\.\d/i.test(line);
+  const version = /version|driver|bepinex|loaded mod|assembly|SymType|\bv ?\d|_v?\d+\.\d/i.test(line);
   return line.replace(/(?<![\w.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(:\d+)?(?![\w.])/g, (all, a, b, c, d, port) =>
     [a, b, c, d].some(n => n > 255) || a === '0' || a === '127' || (version && !port) ? all : '<ip>' + (port || ''));
 }
@@ -106,6 +112,7 @@ class LogReader {
     this.uptime = 0;
     this.crash = null;
     this.quit = false;
+    this.bepinex = null;
   }
 
   // Any piece of the log, cut anywhere.
@@ -229,7 +236,7 @@ class LogReader {
       if ((m = /^GamePref\.(\w+) = (.*)$/.exec(text))) {
         this.setup.prefs[m[1]] = m[2];
         if (m[1] === 'PlayerName') this.name(m[2], '<player>');
-      }
+      } else if ((m = BEPINEX.exec(text))) this.loader(record, m[1]);
       return;
     }
     if ((m = /^Version: (.+?) Compatibility Version: .*?, Build: (.+)$/.exec(text))) [, this.setup.version, this.setup.build] = m;
@@ -242,6 +249,15 @@ class LogReader {
       if ((m = /PlayerName='([^']+)'/.exec(text))) this.name(m[1], '<player>');
     } else if (text === 'Preparing quit' || text === 'OnApplicationQuit') this.quit = true;
     if ((m = /[\\/](?:Users|home)[\\/]([^\\/\r\n'"<>|:*?]+)[\\/]/i.exec(text))) this.name(m[1], '<user>');
+  }
+
+  // BepInEx, another mod loader, writes these before the game's own lines.
+  loader(record, text) {
+    this.bepinex ||= {line: record.line, version: '', plugins: null, uses: []};
+    let m;
+    if ((m = /^BepInEx (\d[\d.]*)/.exec(text))) this.bepinex.version = m[1];
+    else if ((m = /^(\d+) plugins? to load$/.exec(text))) this.bepinex.plugins = +m[1];
+    else if ((m = /^Loading \[(.+)\]$/.exec(text)) || (m = /^Loaded \d+ patcher methods? from \[((?!BepInEx\.).+)\]$/.exec(text))) this.bepinex.uses.push(m[1]);
   }
 
   name(name, label) {
@@ -347,7 +363,7 @@ class LogReader {
     this.close();
     const groups = [...this.groups.values()];
     this.repeats(groups);
-    const findings = [...this.crashed(), ...this.files(groups), ...this.patches(groups), ...this.loadProblems(), ...this.entryFindings(), ...this.exceptions(groups)];
+    const findings = [...this.windows(groups), ...this.crashed(), ...this.bepInEx(), ...this.files(groups), ...this.patches(groups), ...this.loadProblems(), ...this.entryFindings(), ...this.exceptions(groups)];
     findings.sort((a, b) => RANK[a.severity] - RANK[b.severity] || a.line - b.line);
     const row = g => ({text: g.what && g.message ? `${g.what} ${g.message}` : g.text, count: g.total, line: g.line, time: g.time, trace: this.trace(g.body)});
     const left = groups.filter(g => !g.told && !g.used);
@@ -401,6 +417,49 @@ class LogReader {
     return body.length > SHOWN_TRACE ? [...body.slice(0, SHOWN_TRACE), `and ${body.length - SHOWN_TRACE} more lines`] : body;
   }
 
+  // Errors that point to a Windows setting instead of a mod.
+  windows(groups) {
+    if (this.setup.system.OS && !/windows/i.test(this.setup.system.OS)) return [];
+    const failed = groups.filter(g => {
+      if (g.level !== 'EXC' && g.level !== 'RAW') return false;
+      const top = g.body.find(l => FRAME.test(l)) || '';
+      return (JUMP.test(top) || FIRST.test(top)) && [g.text, ...g.body.slice(0, 3)].some(l => /NullReferenceException|Object reference not set/.test(l));
+    }).sort((a, b) => a.line - b.line);
+    const crash = this.crash && JUMP.test(this.crash.frames[0] || '') ? this.crash : null;
+    if (!failed.length && !crash) return [];
+    if (crash) crash.windows = true;
+    for (const g of failed) if (!g.file && !g.patched && !g.patchFile) g.used = true;
+    const first = failed[0] || crash;
+    // The method that was called: the proxies name it, a trampoline only names its types.
+    const method = body => {
+      const frames = body.filter(l => FRAME.test(l)).slice(0, 2);
+      const proxied = frames.map(l => /<(?:[^<>()]+ )?([\w.+`]+):(\.?\w+)\(?/.exec(l)).find(Boolean);
+      return proxied ? `${proxied[1]}.${proxied[2].replace(/^\./, '')}` : FRAME.exec(frames[0])[1];
+    };
+    return [{
+      kind: 'windows', severity: 'critical', title: 'A Windows setting is probably breaking your mods\' code', line: first.line, time: first.time, count: 1, mods: [], key: failed[0]?.key,
+      text: `${crash && !failed.length ? 'The game crashed' : 'Errors happened'} right at the jump from a game method into a mod's patch, before any code of the game or the mod could run. This is known to happen when Bottom-up ASLR, a protection of Windows, is turned off. It is on in a normal Windows, and often off in modified versions of it. If that is the cause, no mod is at fault.`,
+      todo: 'Open Windows Security, App & browser control, Exploit protection settings. Under System settings, set "Randomize memory allocations (Bottom-up ASLR)" to "Use default (On)", then restart the computer. If it was on already, set everything on that page back to its default. If your Windows has no Windows Security, run this in PowerShell as administrator and restart: Set-ProcessMitigation -System -Enable BottomUp',
+      errors: failed.map(g => `${method(g.body)}, ${times(g.total)}`), parts: [], trace: failed[0] ? this.trace(failed[0].body) : [],
+    }];
+  }
+
+  bepInEx() {
+    const b = this.bepinex;
+    if (!b) return [];
+    const used = b.plugins > 0 || b.uses.length > 0, name = `BepInEx${b.version ? ` ${b.version}` : ''}`;
+    const finding = {kind: 'bepinex', line: b.line, time: '', count: 1, mods: [], parts: [], trace: []};
+    if (used || b.plugins === null) return [{
+      ...finding, severity: 'info', title: 'BepInEx is installed',
+      text: `${name}, another mod loader, started with the game${b.uses.length ? ` and loaded ${joined(b.uses.slice(0, 8))}${b.uses.length > 8 ? ' and more' : ''}` : ''}. Some overhauls need it. If you no longer play one of those, it is a leftover, and leftovers of an overhaul can break other mods.`, todo: '',
+    }];
+    return [{
+      ...finding, severity: 'high', title: 'BepInEx is installed, but nothing uses it',
+      text: `${name}, another mod loader, started with the game and found no plugins to load. It is often left over from an overhaul such as Undead Legacy. Leftovers like this can break other mods: zombies that stand still but can still hit you are one known result.`,
+      todo: 'Close the game, then delete the BepInEx folder and winhttp.dll from the folder the game is installed in. If the problem stays, the overhaul may have left more behind: uninstall the game in Steam, move any mods you want to keep out of the game\'s folder, delete what is left in it and install the game again.',
+    }];
+  }
+
   crashed() {
     const {crash} = this;
     if (!crash) return [];
@@ -411,7 +470,7 @@ class LogReader {
       kind: 'crash', severity: 'critical', title: 'The game crashed', line: crash.line, time: crash.time, count: 1, mods: [],
       text: others.length ? `This was a crash of the program itself, not an error in the game's scripts. Besides the game and Windows, these files were part of what was running: ${joined(others.slice(0, 6))}.`
         : 'This was a crash of the program itself, not an error in the game\'s scripts.',
-      todo: others.length ? 'Find out what those files belong to: a mod, a graphics tool, an overlay or a driver. Then try the game without it.' : 'Look at the last lines of the log before the crash.',
+      todo: crash.windows ? 'Change the Windows setting first.' : others.length ? 'Find out what those files belong to: a mod, a graphics tool, an overlay or a driver. Then try the game without it.' : 'Look at the last lines of the log before the crash.',
       before: [], parts: [], then: [], trace: crash.frames.slice(0, SHOWN_TRACE),
     }];
   }

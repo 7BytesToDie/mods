@@ -145,6 +145,51 @@ test('takes the number of repeats from RuntimeOCD when it leaves copies out', ()
   assert.match(r.small, /1951 in total/);
 });
 
+const JUMP = '  at (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.';
+const broken = {
+  'a trampoline': `${JUMP}Trampoline<System.Void (AThing)>(AThing)\n${JUMP}SyncProxy<System.Void AThing:Update()>(AThing)`,
+  'a proxy': `${JUMP}SyncProxy<System.Void AThing:Update()>(AThing)`,
+  'a proxy of the engine\'s own code': `${JUMP}NativeDetourAltEntry<AnEngine.Thing:set_mode>(AnEngine.Mode)`,
+  'the first instruction': '  at AThing.Update () <0x1234abcd + 0x00000> in <0>:0 ',
+};
+for (const [name, top] of Object.entries(broken))
+  test(`names the Windows setting when an error happens at ${name}`, () => {
+    const r = read([...start(), ...at('', 'NullReferenceException: Object reference not set to an instance of an object', [...top.split('\n'), '  at AManager.Update () [0x00000] in <0>:0 '])]);
+    assert.deepEqual(r.findings.map(f => f.kind), ['windows']);
+    assert.match(r.findings[0].todo, /Bottom-up ASLR/);
+    assert.match(r.findings[0].errors.join(), /^(AThing\.Update|AnEngine\.Thing\.set_mode), once$/);
+  });
+
+test('does not name the Windows setting for ordinary errors in patched methods', () => {
+  const proxy = `${JUMP}SyncProxy<System.Void AThing:Update()>(AThing)`;
+  for (const [text, ...body] of [
+    ['NullReferenceException: Not set', '  at (wrapper dynamic-method) AThing.DMD<System.Void AThing:Update()>(AThing)', proxy],
+    ['NullReferenceException: Not set', '  at AThing.Update () [0x00000] in <0>:0 ', proxy],
+    ['InvalidProgramException: Bad', '  at AThing.Update () <0x1234abcd + 0x00000> in <0>:0 '],
+    ['NullReferenceException: Not set', '  at AThing.Update () <0x1234abcd + 0x0001c> in <0>:0 '],
+  ]) assert.deepEqual(read([...start(), ...at('', text, body)]).findings.map(f => f.kind), ['error'], text + body[0]);
+});
+
+test('names the Windows setting when the game crashes at the jump into a patch', () => {
+  const r = read([...start(), 'Crash!!!', '========== OUTPUTTING STACK TRACE ==================', '',
+    '0x0000000100000001 (Mono JIT Code) (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition:SyncProxy<AType AThing:Find(AType)> (AThing,AType)',
+    '0x00007FFA00000002 (UnityPlayer) UnityMain', '', '========== END OF STACKTRACE ===========']);
+  assert.deepEqual(r.findings.map(f => f.kind), ['windows', 'crash']);
+});
+
+const bepinex = (...lines) => ['[Message:   BepInEx] BepInEx 5.0.0.0 - 7DaysToDie (1/1/2030 1:00:00 AM)', '[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.0.0.0]', ...lines, '[Message:   BepInEx] Chainloader startup complete'];
+test('finds a BepInEx that nothing uses', () => {
+  const r = read([...bepinex('[Info   :   BepInEx] 0 plugins to load'), ...start()]);
+  assert.deepEqual(r.findings.map(f => [f.kind, f.severity]), [['bepinex', 'high']]);
+  assert.match(r.findings[0].text, /^BepInEx 5\.0\.0\.0,/);
+});
+
+test('only mentions a BepInEx that loads plugins', () => {
+  const r = read([...bepinex('[Info   :   BepInEx] 1 plugin to load', '[Info   :   BepInEx] Loading [AnOverhaul 1.0.0]'), ...start()]);
+  assert.deepEqual(r.findings.map(f => [f.kind, f.severity]), [['bepinex', 'info']]);
+  assert.match(r.findings[0].text, /AnOverhaul 1\.0\.0/);
+});
+
 test('names no mod when none shows in the trace', () => {
   const [error] = read([...start(), ...at('EXC', 'Oops', ['Exception: No', '  at GameThing.Run () [0x00000] in <0>:0 '])]).findings;
   assert.deepEqual(error.mods, []);

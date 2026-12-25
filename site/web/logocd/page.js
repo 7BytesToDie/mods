@@ -87,6 +87,7 @@ function finding(f, fresh) {
   ${(f.parts || []).map(part).join('')}
   ${f.then?.length ? `<div class="sub-find"><b>These failed after it, and need what it holds</b><ul>${f.then.map(t => `<li>${esc(t.title)}${t.text ? `: ${esc(t.text)}` : ''}</li>`).join('')}</ul><p class="soft">Fix ${esc(f.file)}.xml first, and these will probably load again.</p></div>` : ''}
   ${more(f.more)}
+  ${f.errors?.length ? `<details class="fold"><summary>${count(f.errors.length, 'method')} where it happened</summary><ul>${f.errors.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
   ${todo(f.todo)}
   ${trace(f.trace, f.kind === 'crash' ? 'What was running' : undefined)}
   ${f.before?.length ? '' : patched(f.patched)}
