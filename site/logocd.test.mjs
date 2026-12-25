@@ -190,6 +190,39 @@ test('only mentions a BepInEx that loads plugins', () => {
   assert.match(r.findings[0].text, /AnOverhaul 1\.0\.0/);
 });
 
+const missing = "Could not resolve type with token 01 from typeref (expected class 'MonoMod.Utils.AThing' in assembly 'MonoMod.Utils, Version=9.0.0.0, Culture=neutral, PublicKeyToken=null')";
+const stuck = why => ["ReflectionTypeLoadException: Exception of type 'System.Reflection.ReflectionTypeLoadException' was thrown.", why, '  at System.Reflection.Assembly.GetTypes () [0x00000] in <0>:0 ', '  at Pathfinding.AstarData.FindGraphTypes () [0x00015] in <0>:0 ', '',
+  'NullReferenceException: Object reference not set to an instance of an object', '  at Pathfinding.AstarData.AddGraph (System.Type type) [0x00030] in <0>:0 ', ''];
+const mixed = [...at('ERR', "[MODS]     Failed initializing ModAPI instance on mod 'AlphaMod' in assembly AlphaModCode (in AlphaModCode.dll)"),
+  ...at('EXC', 'IL Compile Error (unknown location)', ['  at HarmonyLib.AThing.Patch () [0x00000] in <0>:0 ']), ...stuck(missing)];
+test('blames BepInEx when its Harmony gets in the way, with or without plugins', () => {
+  for (const [plugins, needed] of [['0 plugins to load', false], ['1 plugin to load', true]]) {
+    second = 0;
+    const r = read([...bepinex(`[Info   :   BepInEx] ${plugins}`), ...start(), ...mixed]);
+    assert.deepEqual(r.findings.map(f => [f.kind, f.severity]), [['harmony', 'critical']]);
+    assert.match(r.findings[0].text, /^BepInEx 5\.0\.0\.0,.*zombies stand still/);
+    assert.deepEqual(r.findings[0].errors, ['[AlphaMod]']);
+    assert.equal(/If you do not play an overhaul/.test(r.findings[0].todo), needed);
+  }
+});
+
+test('finds two versions of Harmony without BepInEx', () => {
+  const r = read([...at('INF', "[MODS]   Trying to load from folder: 'GammaMod'"), ...at('INF', '[MODS]     Loaded assembly 0Harmony (in GammaMod/0Harmony.dll)'), ...at('INF', '[MODS]     Loaded Mod: GammaMod (1.0.0)'), ...start(), ...mixed]);
+  assert.deepEqual(r.findings.map(f => f.kind), ['harmony']);
+  assert.match(r.findings[0].text, /\[GammaMod\]/);
+});
+
+test('explains zombies that stand still because of a broken DLL', () => {
+  const r = read([...start(), ...stuck("Could not load file or assembly 'ALibrary, Version=1.0.0.0' or one of its dependencies.")]);
+  assert.deepEqual(r.findings.map(f => f.kind), ['pathfinding']);
+  assert.match(r.findings[0].text, /ALibrary\.dll/);
+});
+
+test('leaves an ordinary failed Harmony patch alone', () => {
+  const r = read([...start(), ...at('EXC', 'IL Compile Error (unknown location)', ['  at HarmonyLib.AThing.Patch () [0x00000] in <0>:0 '])]);
+  assert.deepEqual(r.findings.map(f => f.kind), ['error']);
+});
+
 test('names no mod when none shows in the trace', () => {
   const [error] = read([...start(), ...at('EXC', 'Oops', ['Exception: No', '  at GameThing.Run () [0x00000] in <0>:0 '])]).findings;
   assert.deepEqual(error.mods, []);
