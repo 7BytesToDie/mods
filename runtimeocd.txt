@@ -85,7 +85,7 @@
 <br />No. Plenty are intended: a mod made to patch another mod will show up a lot, and that's its job. Start with the Critical and High entries. Low and Info ones are usually fine.
 <br />
 <br />[b]My log is full of exceptions. Which mod is it?[/b]
-<br />Look for the RuntimeOCD line right after the first one of each kind: it says where the error was thrown and which mods are involved. [b]ocd exceptions[/b] lists every kind with how often it happened.
+<br />Look for the RuntimeOCD line right after the first one of each kind: it says where the error was thrown and which mods are involved. [b]ocd exceptions[/b] lists every kind with how often it happened. If you'd rather not dig through the log at all, drop it into [url=https://7bytestodie.github.io/mods/logocd/]LogOCD[/url], my log reader. It shows what broke first and which mods were involved, and the log never leaves your computer.
 <br />
 <br />[b]My game freezes for a moment every few seconds. Which mod is it?[/b]
 <br />It may be more than one. The game pauses now and then to clean up memory it no longer needs, and mods that fill it up faster cause more of these pauses. To find them, load a world, go where the game stutters, type [b]ocd garbage[/b] in the console, and close the console within 5 seconds. Play as usual until a message says the recording is finished, then open the console again: the mods that fill up the most memory are at the top. The game could crash while it records, so do this in a world you can afford to lose progress in. [url=https://7bytestodie.github.io/mods/runtimeocd/readme/#which-mods-cause-short-freezes]README.md[/url] says more about reading the result.
