@@ -98,6 +98,26 @@ test('ties RuntimeOCD\'s line to the exception that Unity writes after it', () =
   assert.doesNotMatch(r.findings[0].text, /without a stack trace/);
 });
 
+test('takes the number of repeats from RuntimeOCD when it leaves copies out', () => {
+  const lines = [...start(), ...at('WRN', '[RuntimeOCD] Exception group 1: NullReferenceException thrown in AWindow.Update; no mod code is on the stack. Message: Not set Repeats are counted, not logged; ocd exceptions lists every group.')];
+  for (let i = 0; i < 10; i++) lines.push(...at('', 'NullReferenceException: Not set', ['  at AWindow.Update () [0x00000] in <0>:0 ']));
+  for (let i = 0; i < 10; i++) lines.push(...at('ERR', 'Cannot find thing 7'));
+  for (const name of ['Exception group 1', 'The error "Cannot find thing 7"']) {
+    second = 5;
+    lines.push(...at('WRN', `[RuntimeOCD] ${name} keeps repeating. From here on its repeats are counted, not written to this log, with a line about every minute while it goes on.`));
+    second = 65;
+    lines.push(...at('WRN', `[RuntimeOCD] ${name} repeated 1940 times in the last 60 seconds (1950 in total).`));
+    second = 66;
+    lines.push(...at('WRN', `[RuntimeOCD] ${name} repeated once in the last second (1951 in total).`));
+  }
+  lines.push(...at('WRN', '[RuntimeOCD] To see what broke first, open this log in LogOCD: https://7bytestodie.github.io/mods/logocd/'));
+  const r = read(lines);
+  assert.deepEqual(r.findings.map(f => [f.severity, f.count, f.lastTime.slice(11)]), [['high', 1951, '10:01:06']]);
+  assert.deepEqual(r.errors.map(e => e.count), [1951]);
+  assert.deepEqual(r.ocd.other, []);
+  assert.match(r.small, /1951 in total/);
+});
+
 test('names no mod when none shows in the trace', () => {
   const [error] = read([...start(), ...at('EXC', 'Oops', ['Exception: No', '  at GameThing.Run () [0x00000] in <0>:0 '])]).findings;
   assert.deepEqual(error.mods, []);

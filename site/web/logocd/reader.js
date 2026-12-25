@@ -11,6 +11,8 @@ const GROUP = /^Exception group (\d+): (.*)$/;
 const COUNT = /^Exception group (\d+), (.*): (?:once|(\d+) times)\.$/;
 const ENTRY = /^([A-Z][a-z]+(?: [A-Z][a-z]+)?) by (\[.+?\]|an unidentified mod): (.*)$/;
 const TAIL = / Repeats are counted, not logged; ocd exceptions lists every group\.$/;
+// RuntimeOCD counts an error that keeps coming back instead of letting the game write every copy.
+const REPEAT = /^(?:Exception group (\d+)|The (exception|error|warning) "(.*)") (?:keeps repeating\. .*|repeated .+ in the last (?:second|\d+ seconds) \((\d+) in total\)\.)$/;
 const FRAME = /^ {2}at (?:\(wrapper [\w-]+\) )?(.+?) ?(?:\(|$)/;
 // An error with more repeats than this gets a finding of its own, with what happened just before it.
 const FLOOD = 100;
@@ -90,7 +92,7 @@ class LogReader {
     this.notLoaded = [];
     this.folder = '';
     this.entries = [];
-    this.ocd = {version: '', groups: new Map(), report: null, unchanged: false, other: []};
+    this.ocd = {version: '', groups: new Map(), report: null, unchanged: false, other: [], repeats: new Map()};
     this.waiting = null;       // a RuntimeOCD group whose exception comes in the next lines
     this.loads = 0;
     this.time = this.first = this.last = '';
@@ -270,7 +272,12 @@ class LogReader {
     } else if ((m = COUNT.exec(text))) {
       const group = this.ocd.groups.get(+m[1]);
       if (group) [group.summary, group.count] = [m[2], +(m[3] || 1)];
-    } else if (/^(Exceptions since the game started, by group:|Other exceptions, after the first )/.test(text)) return;
+    } else if ((m = REPEAT.exec(text))) {
+      const name = m[1] || `${m[2]} ${m[3]}`;
+      if (!this.ocd.repeats.has(name)) this.ocd.repeats.set(name, {number: +m[1], kind: m[2], quote: m[3], total: 0});
+      if (m[4]) Object.assign(this.ocd.repeats.get(name), {total: +m[4], time: record.time});
+    } else if (text.includes('/mods/logocd/')) return;
+    else if (/^(Exceptions since the game started, by group:|Other exceptions, after the first )/.test(text)) return;
     else if ((m = ENTRY.exec(text))) {
       // The warning right above a failed lookup is the one the entry explains.
       if (this.previous?.level === 'WRN' && /AccessTools|Skipping optional patch/.test(this.previous.text)) this.previous.group.told = true;
@@ -313,16 +320,17 @@ class LogReader {
     this.rest = '';
     this.close();
     const groups = [...this.groups.values()];
+    this.repeats(groups);
     const findings = [...this.crashed(), ...this.files(groups), ...this.patches(groups), ...this.loadProblems(), ...this.entryFindings(), ...this.exceptions(groups)];
     findings.sort((a, b) => RANK[a.severity] - RANK[b.severity] || a.line - b.line);
-    const row = g => ({text: g.what && g.message ? `${g.what} ${g.message}` : g.text, count: g.count, line: g.line, time: g.time, trace: this.trace(g.body)});
+    const row = g => ({text: g.what && g.message ? `${g.what} ${g.message}` : g.text, count: g.total, line: g.line, time: g.time, trace: this.trace(g.body)});
     const left = groups.filter(g => !g.told && !g.used);
     const result = {
       lines: this.lines, size: this.size, first: this.first, last: this.last, uptime: this.uptime,
       ending: this.crash ? 'crash' : this.quit ? 'quit' : 'open', game: !!this.first,
       setup: this.setup, mods: [...this.mods.values()], notLoaded: this.notLoaded, findings,
       errors: left.filter(g => g.level === 'ERR' && !g.harmless).map(row),
-      warnings: left.filter(g => g.level === 'WRN' && !g.harmless).sort((a, b) => b.count - a.count).map(row),
+      warnings: left.filter(g => g.level === 'WRN' && !g.harmless).sort((a, b) => b.total - a.total).map(row),
       harmless: left.filter(g => g.harmless).map(g => ({...row(g), why: g.harmless})),
       ocd: {version: this.ocd.version, report: this.ocd.report, unchanged: this.ocd.unchanged, other: this.ocd.other},
       hidden: this.names.size,
@@ -335,6 +343,18 @@ class LogReader {
     // Versions look like addresses, and nothing in these lists can be one.
     const {mods, setup, ...others} = result;
     return {...walk(others), mods, setup: {version: setup.version, build: setup.build, client: setup.client, spawned: setup.spawned, world: setup.world && mask(setup.world), system: setup.system, eac: setup.prefs.EACEnabled}, small: mask(small)};
+  }
+
+  // How often each kind of entry happened: as often as the log has it, or as often as RuntimeOCD counted it.
+  repeats(groups) {
+    for (const g of groups) g.total = g.count;
+    for (const {number, kind, quote, total, time} of this.ocd.repeats.values()) {
+      const levels = {error: ['ERR'], warning: ['WRN']}[kind] || ['EXC', 'RAW'], start = quote?.replace(/\.{3}$/, '');
+      const g = groups.find(x => number ? x.ocd?.number === number : levels.includes(x.level) && [x.text, x.body[0] || ''].some(line => line.includes(start)));
+      if (!g || total <= g.total) continue;
+      g.total = total;
+      g.last = time;
+    }
   }
 
   // The log without its repeats.
@@ -378,7 +398,7 @@ class LogReader {
       g.used = true;
       const entries = this.entries.filter(e => !e.used && e.text.includes(`${g.file}.xml`) && this.severity(e.label) === 'critical');
       const finding = {
-        kind: 'file', severity: 'critical', file: g.file, title: `${g.file}.xml stopped loading`, line: g.line, time: g.time, count: g.count, load: g.load,
+        kind: 'file', severity: 'critical', file: g.file, title: `${g.file}.xml stopped loading`, line: g.line, time: g.time, count: g.total, load: g.load,
         text: `The game gave up on this file, so everything after the problem is missing.${g.message ? ` Its reason: ${g.message}` : ''}`,
         mods: unique([...this.named(g.body), ...entries.flatMap(e => [e.mod, ...bracketed(e.text)])].filter(Boolean)),
         parts: this.entryGroups(entries), trace: this.trace(g.body), then: [], key: g.key,
@@ -398,7 +418,7 @@ class LogReader {
       const file = g.patched || g.patchFile;
       const entries = g.patched ? this.entries.filter(e => !e.used && e.label === 'Derailment' && e.mod === g.mod && Math.abs(e.line - g.line) < 100) : [];
       return {
-        kind: 'patch', severity: 'critical', title: g.dll ? 'A mod\'s DLL could not be loaded' : `Part of [${g.mod}] was not applied`, line: g.line, time: g.time, count: g.count, mods: g.mod ? [g.mod] : [], key: g.key,
+        kind: 'patch', severity: 'critical', title: g.dll ? 'A mod\'s DLL could not be loaded' : `Part of [${g.mod}] was not applied`, line: g.line, time: g.time, count: g.total, mods: g.mod ? [g.mod] : [], key: g.key,
         text: g.dll ? `The game could not load ${g.dll.split(/[\\/]/).pop()}, so the mod it belongs to did not load. ${g.message}`
           : g.patched ? `One of its changes to ${file} failed, and the game skipped the rest of them. The reason: ${g.message}`
           : `The game could not read its changes to ${file}, so it skipped all of them. The reason: ${g.message}`,
@@ -462,15 +482,15 @@ class LogReader {
       g.used = true;
       const d = describe(g);
       return {
-        kind: 'error', severity: g.count >= FLOOD ? 'high' : 'medium', count: g.count, line: g.line, time: g.time, lastTime: g.last, mods: d.mods, key: g.key,
+        kind: 'error', severity: g.total >= FLOOD ? 'high' : 'medium', count: g.total, line: g.line, time: g.time, lastTime: g.last, mods: d.mods, key: g.key,
         title: `${d.type || 'Error'}${d.frame ? ` in ${d.frame}` : ''}`, text: d.says.join(' '), patched: d.patched, trace: this.trace(g.body), parts: [],
         todo: d.mods.length ? 'This says where the error happened, not whose fault it is. Start with the mods named here.' : '',
       };
     };
     const made = [];
-    for (const g of list.filter(x => x.count >= FLOOD)) {
+    for (const g of list.filter(x => x.total >= FLOOD)) {
       if (g.used) continue;
-      const before = list.filter(x => !x.used && x !== g && x.line < g.line && g.uptime - x.uptime <= 2 && x.count < FLOOD);
+      const before = list.filter(x => !x.used && x !== g && x.line < g.line && g.uptime - x.uptime <= 2 && x.total < FLOOD);
       made.push({...finding(g), before: before.map(finding)});
     }
     return [...made, ...list.filter(g => !g.used).map(finding)];
