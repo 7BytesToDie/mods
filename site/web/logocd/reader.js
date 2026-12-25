@@ -13,6 +13,10 @@ const ENTRY = /^([A-Z][a-z]+(?: [A-Z][a-z]+)?) by (\[.+?\]|an unidentified mod):
 const TAIL = / Repeats are counted, not logged; ocd exceptions lists every group\.$/;
 // RuntimeOCD counts an error that keeps coming back instead of letting the game write every copy.
 const REPEAT = /^(?:Exception group (\d+)|The (exception|error|warning) "(.*)") (?:keeps repeating\. .*|repeated .+ in the last (?:second|\d+ seconds) \((\d+) in total\)\.)$/;
+// RuntimeOCD writes a mod's display name in parentheses after the first [RealName] of an entry. Older versions wrote the
+// method there when they named the code an exception was thrown in.
+const LABEL = /\[([\w-]+)\] \(/g, OLD_METHOD = /(the code of \[[^\[\]]+\](?:(?:,| or) \[[^\[\]]+\])*) \(([^()]*)\)\./;
+const QUOTED = / (?:Message|Logged with the note): /;
 const FRAME = /^ {2}at (?:\(wrapper [\w-]+\) )?(.+?) ?(?:\(|$)/;
 // An error with more repeats than this gets a finding of its own, with what happened just before it.
 const FLOOD = 100;
@@ -46,6 +50,8 @@ const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${plain(n)} times`;
 const normal = text => text.replace(/0x[0-9a-f]+/gi, '#').replace(/\d+/g, '#');
 const unique = list => [...new Set(list)];
 const joined = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`;
+// Names that differ only in spaces, punctuation or capitals read as the same.
+const letters = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 const bracketed = text => unique([...text.matchAll(/\[([^\[\]]+)\]/g)].map(m => m[1]).filter(name => !/[@='"]|^\d*$/.test(name)));
 
 // Hides what identifies the player. Names the log itself gives (the Windows user, the player) are hidden everywhere.
@@ -89,6 +95,7 @@ class LogReader {
     this.names = new Map();
     this.mods = new Map();
     this.dlls = new Map();
+    this.display = new Map();  // display names by real name, as RuntimeOCD gave them
     this.notLoaded = [];
     this.folder = '';
     this.entries = [];
@@ -260,7 +267,26 @@ class LogReader {
     if (record.level !== 'INF') record.group.told = true;
   }
 
-  runtimeOcd(record, text) {
+  // Takes the display names out of a RuntimeOCD line and remembers them. What an exception's own message says is left alone.
+  unlabel(text) {
+    text = text.replace(OLD_METHOD, '$1, in $2.');
+    const end = QUOTED.exec(text)?.index ?? text.length;
+    let out = '', at = 0;
+    for (const m of text.slice(0, end).matchAll(LABEL)) {
+      if (m.index < at) continue;
+      const start = m.index + m[0].length;
+      let close = start;
+      for (let open = 1; close < end; close++) if (text[close] === '(') open++; else if (text[close] === ')' && !--open) break;
+      if (close >= end) continue;
+      this.display.set(m[1], text.slice(start, close));
+      out += text.slice(at, start - 2);
+      at = close + 1;
+    }
+    return out + text.slice(at);
+  }
+
+  runtimeOcd(record, line) {
+    const text = this.unlabel(line);
     let m;
     record.group.told = true;
     if ((m = GROUP.exec(text))) {
@@ -287,7 +313,7 @@ class LogReader {
       this.ocd.report = {folder: m[1], counts};
     } else if (text.startsWith('Mods and their config files are unchanged since the last conflict report')) this.ocd.unchanged = true;
     else if (/^The warning above about .* is harmless on PC/.test(text)) return;
-    else if (!text.startsWith('[debug]') && this.ocd.other.length < 200) this.ocd.other.push({text, line: record.line, time: record.time});
+    else if (!text.startsWith('[debug]') && this.ocd.other.length < 200) this.ocd.other.push({text: line, line: record.line, time: record.time});
   }
 
   // An exception the game caught, with what it was doing in the first line.
@@ -328,7 +354,7 @@ class LogReader {
     const result = {
       lines: this.lines, size: this.size, first: this.first, last: this.last, uptime: this.uptime,
       ending: this.crash ? 'crash' : this.quit ? 'quit' : 'open', game: !!this.first,
-      setup: this.setup, mods: [...this.mods.values()], notLoaded: this.notLoaded, findings,
+      setup: this.setup, mods: [...this.mods.values()].map(m => ({...m, display: this.display.get(m.name) || ''})), display: Object.fromEntries(this.display), notLoaded: this.notLoaded, findings,
       errors: left.filter(g => g.level === 'ERR' && !g.harmless).map(row),
       warnings: left.filter(g => g.level === 'WRN' && !g.harmless).sort((a, b) => b.total - a.total).map(row),
       harmless: left.filter(g => g.harmless).map(g => ({...row(g), why: g.harmless})),
@@ -504,10 +530,17 @@ function compare(older, newer) {
   return {
     game: older.setup.version !== newer.setup.version ? [older.setup.version || 'unknown', newer.setup.version || 'unknown'] : null,
     added: newer.mods.filter(m => !then.has(m.name)), removed: older.mods.filter(m => !now.has(m.name)),
-    updated: newer.mods.filter(m => then.has(m.name) && then.get(m.name).version !== m.version).map(m => ({name: m.name, from: then.get(m.name).version, to: m.version})),
+    updated: newer.mods.filter(m => then.has(m.name) && then.get(m.name).version !== m.version).map(m => ({name: m.name, display: m.display, from: then.get(m.name).version, to: m.version})),
     fresh: newer.findings.filter(f => f.key && !known.has(f.key)).map(f => f.key),
   };
 }
+
+// What else a mod is known by: its display name, and its folder when that is not the real name again.
+function about(r, name) {
+  const mod = r.mods.find(m => m.name === name), folder = mod?.folder || '';
+  return {display: mod?.display || (Object.hasOwn(r.display, name) ? r.display[name] : ''), folder: letters(folder) === letters(name) ? '' : folder};
+}
+const label = (r, name) => { const {display} = about(r, name); return `[${name}]${display ? ` (${display})` : ''}`; };
 
 // A short text for a chat message, at most 1,900 characters since Discord takes 2,000.
 function summary(r) {
@@ -517,7 +550,7 @@ function summary(r) {
   for (const f of r.findings) {
     const count = f.kind === 'error' && f.count > 1 ? `, ${times(f.count)}` : '';
     const lines = [`- **${f.title}**${count}${clock(f)}`];
-    const names = f.mods.map(m => `[${m}]`);
+    const names = f.mods.map(m => label(r, m));
     if (names.length) lines.push(`  Mods involved: ${names.slice(0, 6).join(', ')}`);
     for (const b of f.before || []) lines.push(`  Just before it: ${b.title}`);
     if (f.then?.length) lines.push(`  Then: ${f.then.map(t => t.title).join(', ')}`);
@@ -528,7 +561,7 @@ function summary(r) {
   return out.join('\n');
 }
 
-scope.LogOCD = {LogReader, compare, summary, times, plain};
+scope.LogOCD = {LogReader, about, compare, summary, times, plain};
 
 // In the worker: {file, kinds} comes in, progress and one result go out.
 if (typeof WorkerGlobalScope !== 'undefined' && scope instanceof WorkerGlobalScope) {

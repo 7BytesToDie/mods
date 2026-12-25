@@ -1,7 +1,7 @@
 // LogOCD's page: takes a file, lets reader.js read it in a worker, and shows the result.
 (() => {
 const $ = id => document.getElementById(id);
-const {compare, summary, times, plain} = LogOCD;
+const {about, compare, summary, times, plain} = LogOCD;
 const kinds = JSON.parse($('kinds').textContent);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const count = (n, one, many = one + 's') => `${plain(n)} ${n === 1 ? one : many}`;
@@ -66,7 +66,9 @@ function span(from, to) {
   const s = (Date.parse(to) - Date.parse(from)) / 1000;
   return s >= 120 ? ` over ${count(Math.round(s / 60), 'minute')}` : s >= 1 ? ` in ${count(s, 'second')}` : '';
 }
-const names = mods => mods.length ? `<div class="names"><b>Mods involved</b>${mods.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : '';
+const called = ({display, folder}) => (display ? ` (${esc(display)})` : '') + (folder ? ` <small>folder ${esc(folder)}</small>` : '');
+const names = mods => mods.length ? `<div class="names"><b>Mods involved</b>${mods.map(m => `<span>[${esc(m)}]${called(about(result, m))}</span>`).join('')}</div>` : '';
+const modName = m => `[${esc(m.name)}]${m.display ? ` (${esc(m.display)})` : ''}`;
 const trace = (lines, title = 'Stack trace') => lines?.length ? `<details class="fold"><summary>${title}</summary><pre tabindex="0">${esc(lines.join('\n'))}</pre></details>` : '';
 const more = list => list?.length ? `<details class="fold"><summary>${count(list.length, 'more entry', 'more entries')} like this</summary><ul>${list.map(t => `<li>${esc(sentence(t))}</li>`).join('')}</ul></details>` : '';
 const todo = text => text ? `<p class="todo"><b>What to do:</b> ${esc(text)}</p>` : '';
@@ -112,7 +114,7 @@ function modList(r) {
   const groups = new Map();
   for (const {folder: name, reason} of r.notLoaded) groups.set(reason, [...(groups.get(reason) || []), name]);
   return [...groups].map(([reason, list]) => `<p><b>${list.map(esc).join(', ')}</b><br><span class="soft">Did not load. ${list.length > 1 ? 'Each' : 'It'} ${esc(reason)}.</span></p>`).join('')
-    + `<input type="search" class="key-search" id="find-mod" placeholder="Find a mod" aria-label="Find a mod"><ol class="modlist" id="modlist">${r.mods.map(m => `<li>${esc(m.name)} <small>${esc(m.version)}</small></li>`).join('')}</ol>`;
+    + `<input type="search" class="key-search" id="find-mod" placeholder="Find a mod" aria-label="Find a mod"><ol class="modlist" id="modlist">${r.mods.map(m => `<li>${modName(m)} <small>${esc(m.version)}${about(r, m.name).folder ? `, folder ${esc(m.folder)}` : ''}</small></li>`).join('')}</ol>`;
 }
 
 let change = null;
@@ -120,8 +122,8 @@ function changes() {
   if (!change) return '';
   const list = (title, items) => items.length ? `<h3>${title}</h3><ul>${items.map(t => `<li>${t}</li>`).join('')}</ul>` : '';
   const text = (change.game ? `<p>The game went from ${esc(change.game[0])} to ${esc(change.game[1])}.</p>` : '')
-    + list('Added', change.added.map(m => `${esc(m.name)} <small class="soft">${esc(m.version)}</small>`)) + list('Removed', change.removed.map(m => esc(m.name)))
-    + list('Updated', change.updated.map(m => `${esc(m.name)} <small class="soft">${esc(m.from)} to ${esc(m.to)}</small>`));
+    + list('Added', change.added.map(m => `${modName(m)} <small class="soft">${esc(m.version)}</small>`)) + list('Removed', change.removed.map(modName))
+    + list('Updated', change.updated.map(m => `${modName(m)} <small class="soft">${esc(m.from)} to ${esc(m.to)}</small>`));
   return (text || '<p>Both logs have the same mods in the same versions, and the same game version. A setting, a config file or the save itself may have changed.</p>')
     + (change.fresh.length ? `<p class="fresh">${count(change.fresh.length, 'problem')} above ${change.fresh.length === 1 ? 'is' : 'are'} not in the older log.</p>` : '');
 }

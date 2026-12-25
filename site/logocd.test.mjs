@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import './web/logocd/reader.js';
 
-const {LogReader, compare, summary} = globalThis.LogOCD;
+const {LogReader, about, compare, summary} = globalThis.LogOCD;
 const kinds = {
   'Load Stopper': {severity: 'critical', means: 'A name is there twice.'},
   'Missing Member': {severity: 'medium', means: 'Something is missing.'},
@@ -98,6 +98,33 @@ test('ties RuntimeOCD\'s line to the exception that Unity writes after it', () =
   assert.doesNotMatch(r.findings[0].text, /without a stack trace/);
 });
 
+test('reads display names, and tells them from the method an older RuntimeOCD wrote there', () => {
+  const group = (where, message = 'Not set') => [...at('WRN', `[RuntimeOCD] Exception group 1: NullReferenceException thrown in the code of ${where} Message: ${message} Repeats are counted, not logged; ocd exceptions lists every group.`),
+    ...at('', `NullReferenceException: ${message}`, ['  at AlphaModCode.Thing.Update () [0x00000] in <0>:0 '])];
+  const entry = at('WRN', '[RuntimeOCD] Load Stopper by [BetaMod] (Better Things (Hard)): `x` repeats a name of an earlier one from [AlphaMod] (Alpha: Reborn). The game stops loading there, and [BetaMod] loses it.');
+  const r = read([...start(), ...entry, ...group('[AlphaMod] (Alpha: Reborn) or [BetaMod] (Better Things (Hard)), in Some.Thing.Update.', '[GammaMod] (not a name) failed')]);
+  assert.deepEqual(r.display, {BetaMod: 'Better Things (Hard)', AlphaMod: 'Alpha: Reborn'});
+  assert.equal(r.mods[2].display, 'Better Things (Hard)');
+  assert.equal(r.findings[0].title, 'Load Stopper by [BetaMod]');
+  assert.deepEqual(r.findings[0].mods, ['BetaMod', 'AlphaMod']);
+  assert.match(r.findings[1].text, /in the code of \[AlphaMod\] or \[BetaMod\], in Some\.Thing\.Update\./);
+  assert.match(r.findings[1].text, /\[GammaMod\] \(not a name\) failed/);
+  assert.match(summary(r), /Mods involved: \[BetaMod\] \(Better Things \(Hard\)\), \[AlphaMod\] \(Alpha: Reborn\)/);
+
+  const old = read([...start(), ...group('[AlphaMod] (Alpha.Thing.Update).')]);
+  assert.deepEqual(old.display, {});
+  assert.deepEqual(old.findings[0].mods, ['AlphaMod']);
+  assert.match(old.findings[0].text, /the code of \[AlphaMod\], in Alpha\.Thing\.Update\./);
+});
+
+test('gives a mod\'s folder when it is not the mod\'s name again', () => {
+  const load = (folder, name) => [...at('INF', `[MODS]   Trying to load from folder: '${folder}'`), ...at('INF', `[MODS]     Loaded Mod: ${name} (1.0.0)`)];
+  const r = read([...load('0_Someone_Things_Pack', 'Someone_7'), ...load('Alpha Mod', 'Alpha_Mod')]);
+  assert.deepEqual(about(r, 'Someone_7'), {display: '', folder: '0_Someone_Things_Pack'});
+  assert.deepEqual(about(r, 'Alpha_Mod'), {display: '', folder: ''});
+  assert.deepEqual(about(r, 'constructor'), {display: '', folder: ''});
+});
+
 test('takes the number of repeats from RuntimeOCD when it leaves copies out', () => {
   const lines = [...start(), ...at('WRN', '[RuntimeOCD] Exception group 1: NullReferenceException thrown in AWindow.Update; no mod code is on the stack. Message: Not set Repeats are counted, not logged; ocd exceptions lists every group.')];
   for (let i = 0; i < 10; i++) lines.push(...at('', 'NullReferenceException: Not set', ['  at AWindow.Update () [0x00000] in <0>:0 ']));
@@ -151,7 +178,7 @@ test('compares with an older log', () => {
   const change = compare(older, newer);
   assert.deepEqual(change.added.map(m => m.name), ['BetaMod']);
   assert.deepEqual(change.removed.map(m => m.name), ['GammaMod']);
-  assert.deepEqual(change.updated, [{name: 'AlphaMod', from: '1.0.0', to: '1.1.0'}]);
+  assert.deepEqual(change.updated, [{name: 'AlphaMod', display: '', from: '1.0.0', to: '1.1.0'}]);
   assert.equal(change.game, null);
   assert.deepEqual(newer.findings.filter(f => change.fresh.includes(f.key)).map(f => f.file), ['items']);
 });
