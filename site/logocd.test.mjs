@@ -212,6 +212,37 @@ test('finds two versions of Harmony without BepInEx', () => {
   assert.match(r.findings[0].text, /\[GammaMod\]/);
 });
 
+const warned = (from, loaded, rest) => at('WRN', `[RuntimeOCD] Two versions of Harmony are mixed up. Mods use Harmony to change the game's code. The game comes with version 9.0.0.0, but another version was loaded too${from}: ${loaded}. ${rest}`);
+const stands = "Mods can fail in many places, and the game's pathfinding cannot start, so zombies stand still. BepInEx is another mod loader.";
+test('shows RuntimeOCD\'s warning about BepInEx as the one Harmony finding', () => {
+  for (const errors of [[], mixed]) {
+    second = 0;
+    const r = read([...bepinex('[Info   :   BepInEx] 0 plugins to load'), ...start(), ...warned(', from BepInEx', '0Harmony 2.0.0.0, MonoMod.Utils 3.0.0.1', stands), ...errors]);
+    assert.deepEqual(r.findings.map(f => [f.kind, f.severity, f.title]), [['harmony', 'critical', 'BepInEx is breaking your mods']]);
+    assert.match(r.findings[0].text, /version 9\.0\.0\.0\. RuntimeOCD also found 0Harmony 2\.0\.0\.0, MonoMod\.Utils 3\.0\.0\.1\..*zombies stand still/);
+    assert.deepEqual([r.ocd.other, r.warnings], [[], []]);
+  }
+});
+
+test('shows RuntimeOCD\'s warning about a mod, a file or an unknown source', () => {
+  const rest = "Mods get version 2.0.0.0 instead, so those that need the game's version can fail. Update or remove [GammaMod].";
+  for (const [from, mods, todo] of [[', from [GammaMod] (My: Great, Mod)', ['GammaMod'], /^Update or remove \[GammaMod\]\./], [', from [GammaMod] (Great), [DeltaMod]', ['GammaMod', 'DeltaMod'], /^Update or remove \[GammaMod\] and \[DeltaMod\]\./],
+    [', from C:\\Games\\Old\\0Harmony.dll', [], /^Remove the files/], ['', [], /^Look for a 0Harmony\.dll/]]) {
+    second = 0;
+    const r = read([...start(), ...warned(from, '0Harmony 2.0.0.0', rest)]);
+    assert.deepEqual(r.findings.map(f => [f.kind, f.severity]), [['harmony', 'high']], from);
+    assert.deepEqual(r.findings[0].mods, mods);
+    assert.match(r.findings[0].todo, todo);
+    assert.match(r.findings[0].text, /0Harmony 2\.0\.0\.0\./);
+    if (from.includes('Old')) assert.match(r.findings[0].text, /came from C:\\Games\\Old\\0Harmony\.dll\./);
+  }
+});
+
+test('keeps an unused BepInEx apart from a mod that brings the other Harmony', () => {
+  const r = read([...bepinex('[Info   :   BepInEx] 0 plugins to load'), ...start(), ...warned(', from [GammaMod]', '0Harmony 2.0.0.0', 'Update or remove [GammaMod].')]);
+  assert.deepEqual(r.findings.map(f => f.kind).sort(), ['bepinex', 'harmony']);
+});
+
 test('explains zombies that stand still because of a broken DLL', () => {
   const r = read([...start(), ...stuck("Could not load file or assembly 'ALibrary, Version=1.0.0.0' or one of its dependencies.")]);
   assert.deepEqual(r.findings.map(f => f.kind), ['pathfinding']);

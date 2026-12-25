@@ -25,6 +25,8 @@ const JUMP = /MonoMod\.Utils\.DynamicMethodDefinition[.:](?:Trampoline|SyncProxy
 const FIRST = /^ *at .+ <0x[0-9a-f]+ \+ 0x0+> in </;
 // A part of the game's Harmony that the copy in memory does not have, so that copy is of another version.
 const CLASH = /expected class '(?:HarmonyLib|MonoMod)\.[^']*' in assembly '(?:0Harmony|MonoMod\.\w+),/;
+// RuntimeOCD's own warning about it: the game's version, where the other one came from, what was loaded and what it does.
+const MIXED = /^Two versions of Harmony are mixed up\.(?: .*?The game comes with version ([\d.]+), but another version was loaded too(?:, from (.+?))?: ((?:[\w.]+ [\d.]+\d(?:, )?)+)\.(.*))?/;
 const PATHS = /^\s*at Pathfinding\.AstarData\.(?:FindGraphTypes|AddGraph) /;
 const REMOVE_BEPINEX = 'Close the game, then delete the BepInEx folder and winhttp.dll from the folder the game is installed in. If the problem stays, the overhaul may have left more behind: uninstall the game in Steam, move any mods you want to keep out of the game\'s folder, delete what is left in it and install the game again.';
 const BEPINEX = /^\[\w+ *: *(?:BepInEx|MultiFolderLoader)\] (.*)$/;
@@ -117,6 +119,7 @@ class LogReader {
     this.crash = null;
     this.quit = false;
     this.bepinex = null;
+    this.mixed = null;         // RuntimeOCD's warning about two versions of Harmony
     this.harmonies = [];       // mods that bring a Harmony of their own
   }
 
@@ -324,6 +327,8 @@ class LogReader {
       const name = m[1] || `${m[2]} ${m[3]}`;
       if (!this.ocd.repeats.has(name)) this.ocd.repeats.set(name, {number: +m[1], kind: m[2], quote: m[3], total: 0});
       if (m[4]) Object.assign(this.ocd.repeats.get(name), {total: +m[4], time: record.time});
+    } else if ((m = MIXED.exec(text))) {
+      this.mixed ||= {line: record.line, time: record.time, key: record.group.key, own: m[1], from: m[2]?.split(', ') || [], loaded: m[3], stuck: /pathfinding cannot start/.test(m[4])};
     } else if (text.includes('/mods/logocd/')) return;
     else if (/^(Exceptions since the game started, by group:|Other exceptions, after the first )/.test(text)) return;
     else if ((m = ENTRY.exec(text))) {
@@ -457,22 +462,35 @@ class LogReader {
     const clash = groups.filter(g => has(g, CLASH)).sort((a, b) => a.line - b.line);
     const paths = thrown.filter(g => !g.used && has(g, PATHS));
     const lost = 'The game\'s pathfinding did not start either, so zombies stand still instead of coming for you.';
-    if (!clash.length) return [...this.pathfinding(paths), ...this.bepInEx()];
+    const {mixed} = this;
+    if (!clash.length && !mixed) return [...this.pathfinding(paths), ...this.bepInEx()];
 
     const failed = thrown.filter(g => !g.used && !g.file && (has(g, CLASH) || /^\s*at HarmonyLib\./.test(g.body.find(l => FRAME.test(l)) || '')));
     const mods = unique([...groups.filter(g => g.level === 'ERR').map(g => /^\[MODS\]\s+Failed initializing ModAPI instance on mod '([^']+)'/.exec(g.text)?.[1]).filter(Boolean),
       ...failed.flatMap(g => [...(g.mod ? [g.mod] : []), ...this.named(g.body)])]);
     for (const g of [...failed, ...paths, ...clash]) if (!g.file && !g.patched && !g.patchFile) g.used = true;
     for (const g of groups) if (g.level === 'ERR' && /(?:loading types|creating ModAPI instance) from assembly (?:0Harmony|MonoMod\.)/.test(g.text)) g.used = true;
-    const [bep] = this.bepInEx(), first = paths[0] || clash[0], name = bep && `BepInEx${this.bepinex.version ? ` ${this.bepinex.version}` : ''}`;
-    const others = this.harmonies.slice(0, 8).map(m => `[${m}]`);
+    // RuntimeOCD knows where the other version came from. Without it, BepInEx or a mod with a Harmony of its own is the likely source.
+    const [bep] = this.bepInEx(), known = !!mixed?.from.length, blamed = known ? mixed.from.includes('BepInEx') : !!bep;
+    const others = known ? mixed.from.filter(x => x !== 'BepInEx') : blamed ? [] : this.harmonies.slice(0, 8).map(m => `[${m}]`);
+    const from = bracketed(others.join(' ')), unused = blamed && bep?.severity === 'high', stuck = paths.length > 0 || !!mixed?.stuck;
+    const first = [mixed, ...clash].filter(Boolean).sort((a, b) => a.line - b.line)[0], source = paths[0] || clash[0];
+    const text = [], todo = [];
+    if (blamed) text.push(`BepInEx${this.bepinex?.version ? ` ${this.bepinex.version}` : ''}, another mod loader, starts before the game and brings its own version of Harmony, the tool that mods use to change the game's code. The version that comes with the game no longer works properly next to it, so mods fail in many places.`);
+    else text.push(`Mods use Harmony to change the game's code. ${clash.length ? 'Parts of the version that comes with the game are missing, because another version was loaded before it. Mods then fail in many places.' : 'Another version was loaded than the one that comes with the game, so mods that need the game\'s version can fail.'}`);
+    if (mixed?.loaded) text.push(`The game comes with version ${mixed.own}. RuntimeOCD also found ${mixed.loaded}.`);
+    if (others.length) text.push(known ? `${blamed ? 'Another version also' : 'The other version'} came from ${joined(others)}.` : `These mods bring a Harmony of their own: ${joined(others)}.`);
+    if (stuck) text.push(lost);
+    if (unused) text.push('BepInEx found no plugins to load, so nothing here seems to need it. It is often left over from an overhaul such as Undead Legacy.');
+    if (from.length) todo.push(`Update or remove ${joined(from.map(m => `[${m}]`))}.`);
+    else if (others.length) todo.push('Remove the files named here.');
+    else if (!blamed) todo.push('Look for a 0Harmony.dll outside the 0_TFP_Harmony folder.');
+    if (blamed) todo.push(`${unused ? '' : 'If you do not play an overhaul that needs BepInEx, remove it. '}${REMOVE_BEPINEX}`);
+    else todo.push('If that does not help, let Steam verify the game\'s files.');
     return [{
-      kind: 'harmony', severity: 'critical', title: bep ? 'BepInEx is breaking your mods' : 'Two versions of Harmony are mixed up', line: clash[0].line, time: clash[0].time, count: 1, mods: [], key: clash[0].key,
-      text: `${bep ? `${name}, another mod loader, starts before the game and brings its own version of Harmony, the tool that mods use to change the game's code. The version that comes with the game no longer works properly next to it, so mods fail in many places.`
-        : `Mods use Harmony to change the game's code. Parts of the version that comes with the game are missing, because another version was loaded before it. Mods then fail in many places.${others.length ? ` These mods bring a Harmony of their own: ${joined(others)}.` : ''}`}${paths.length ? ` ${lost}` : ''}${bep?.severity === 'high' ? ' BepInEx found no plugins to load, so nothing here seems to need it. It is often left over from an overhaul such as Undead Legacy.' : ''}`,
-      todo: bep ? `${bep.severity === 'high' ? '' : 'If you do not play an overhaul that needs BepInEx, remove it. '}${REMOVE_BEPINEX}` : `${others.length ? 'Remove or update the mods named here' : 'Look for a 0Harmony.dll outside the 0_TFP_Harmony folder'}. If that does not help, let Steam verify the game's files.`,
-      errors: mods.map(m => `[${m}]`), errorsTitle: `${mods.length === 1 ? '1 mod' : `${mods.length} mods`} with errors that probably come from this`, parts: [], trace: this.trace(first.body),
-    }];
+      kind: 'harmony', severity: clash.length || stuck ? 'critical' : 'high', title: blamed ? 'BepInEx is breaking your mods' : 'Two versions of Harmony are mixed up', line: first.line, time: first.time, count: 1, mods: known ? from : [], key: first.key,
+      text: text.join(' '), todo: todo.join(' '), errors: mods.map(m => `[${m}]`), errorsTitle: `${mods.length === 1 ? '1 mod' : `${mods.length} mods`} with errors that probably come from this`, parts: [], trace: source ? this.trace(source.body) : [],
+    }, ...(blamed || !bep ? [] : [bep])];
   }
 
   pathfinding(paths) {
