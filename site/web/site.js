@@ -140,11 +140,12 @@ function buttons(m) {
     + (m.needs ? `<a href="${pathTo(byId[m.needs])}">Needs ${esc(byId[m.needs].name)}</a>` : '');
 }
 function route(initial) {
-  // Nexus links name the repo folder and version, such as /mods/#XFX-4.0.1, and may arrive before the site has that version.
+  // Nexus links name the repo folder, such as /mods/#XFX-changelog. Older ones name a version too, such as /mods/#XFX-4.0.1.
   const page = byId[location.href.replace(/[?#].*/, '').slice(ROOT.length).split('/')[0]];
   const hash = decodeURIComponent(location.hash.slice(1)).toLowerCase(), r = byRelease[hash];
-  const m = r ? r.mod : byId[hash] || byDir[hash.replace(/-[\d.]+[^-]*$/, '')] || page;
-  if (m && (m !== page || byId[hash])) try { history.replaceState(history.state, '', pathTo(m, r)); } catch {}
+  const full = /(^|-)changelog$/.test(hash);
+  const m = r ? r.mod : byId[hash] || byDir[hash.replace(/-(changelog|[\d.]+[^-]*)$/, '')] || page;
+  if (m && (m !== page || byId[hash])) try { history.replaceState(history.state, '', pathTo(m, r) + (full ? '#changelog' : '')); } catch {}
   document.body.classList.toggle('mod', !!m);
   $('home-view').hidden = !!m; $('mod-view').hidden = !m || !m.rel.length && !m.about;
   $('title').textContent = m ? m.name : 'BYTEBLAZAR';
@@ -159,6 +160,7 @@ function route(initial) {
   if (m) {
     openMod(m, r && r.id);
     if (r) requestAnimationFrame(() => $('r-' + r.id).scrollIntoView());
+    else if (full) requestAnimationFrame(() => $('mod-view').scrollIntoView());
     else scrollTo(0, 0);
   } else {
     if (['mods', 'latest', 'about'].includes(hash)) $(hash).scrollIntoView();
