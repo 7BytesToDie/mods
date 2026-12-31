@@ -46,7 +46,7 @@ Each entry names the config file, the mod that made the change, the element conc
 
 Entries are written to be scanned:
 
-- Mod names are in brackets, such as `[MyMod]`, so searching for `[MyMod]` finds that mod and no other whose name contains it. In a Markdown preview each name links to the mod's own report. Every link in a report is written this way, with its target defined at the end of the file, so the text stays readable in a plain text editor: a kind reads `[Removal][kind-removal]` instead of a path.
+- Mod names are in brackets, such as `[MyMod]`, so searching for `[MyMod]` finds that mod and no other whose name contains it. This is the mod's real name (`Name` in its `ModInfo.xml`). The first time an entry names a mod, its display name follows in parentheses, such as `[MyMod] (My Great Mod)`, unless the two differ only in spaces, punctuation or capitals. The game log and the console show it the same way. In a Markdown preview each name links to the mod's own report. Every link in a report is written this way, with its target defined at the end of the file, so the text stays readable in a plain text editor: a kind reads `[Removal][kind-removal]` instead of a path.
 - Entries that read the same except for the element they concern are one entry, which names the first five elements and counts the rest. One broad patch that changes 200 items is one entry, not 200.
 - Every entry ends with a short id such as `(ocd-3f2a1c)`, so it can be named in a message. The id stays the same while the conflict does, even when the patch moves to another line of its file.
 - An entry the last report did not have starts with **New**. An entry that only partly changed says how many of its elements are new, such as **3 new**.
@@ -104,6 +104,12 @@ The report lists all three under a `Harmony patches` heading: a Stacked Rewrite 
 
 The report is written as soon as the game has loaded its config files, before it creates the world, so a game that then fails to finish starting, for example when the player spawns, still leaves one. It lists the Harmony patches as they are at that point, and is written again once the game has started if mods added patches in between that change it. Some mods add patches later still, for example when the player spawns. `ocd patches` lists the overlaps as they are at that moment, on any machine, including a player who joined a server; `ocd patches all` adds the shared methods. Changes to the game's code made without Harmony, such as MonoMod hooks, are not seen.
 
+### Two versions of Harmony
+
+Mods with code use Harmony to change the game, and the game brings one version of it for all of them. When another version is loaded too, the two can get mixed up: a part of one version ends up with a part of the other, which can break mods and parts of the game in all sorts of ways, with errors that do not point to the real cause. The other version usually comes from BepInEx, another mod loader that some overhauls install and leave behind, or from a mod that ships its own `0Harmony.dll`.
+
+RuntimeOCD checks for this when the game starts. If the mix-up does harm, a line in the log starting with `Two versions of Harmony are mixed up` names where the other version came from and what to do about it. The conflict report opens with the same text, and `ocd status` shows it. A second copy that harms nothing is not mentioned.
+
 ### Code lookups that find nothing
 
 Mods often look up parts of the game's or other mods' code by name, through Harmony's `AccessTools`. When the name is not found, Harmony logs a warning such as `AccessTools.Field: Could not find field for type World and name EntityId`, without saying which mod asked. RuntimeOCD finds the mod whose code made the lookup and writes a line right after each new warning in the game log naming it, the method that asked and what the warning most likely means:
@@ -126,9 +132,24 @@ A broken mod can throw the same exception many times a second, which buries the 
 - inside a game method that mods patch with Harmony, naming those mods and which of them rewrite the method's code, since a rewrite runs inside the method's own frame while prefixes and postfixes show up as frames of their own;
 - with no mod code on the stack.
 
-Later exceptions of the same kind are only counted. When a game ends, the log lists every group with how often it happened, and `ocd exceptions` shows the same at any time. After 100 groups, further kinds are only counted together.
+When the first exception of a kind came from a part of an entity, such as its model, the line also names the entity's class, for example `npcTraderJen`. That often points to the mod that changed the entity, even when none of that mod's code is on the stack. Exceptions thrown while the game updates all entities in one go do not say which entity it was.
 
-Where an exception was thrown is not always where the problem is: a mod can leave the game's data in a state that makes the game's own code fail later, with no mod code on the stack. So the lines name the mods involved and do not blame any of them. RuntimeOCD only reads the log: it catches nothing, so every exception behaves as it would without RuntimeOCD. Exceptions logged while mods that load before it initialize are not grouped.
+Later exceptions of the same kind are only counted. When a game ends, the log lists every group with how often it happened, followed by the address of [LogOCD](https://7bytestodie.github.io/mods/logocd/), a web page that opens the log in your browser and shows what broke first and which mods were involved. It uploads nothing. `ocd exceptions` shows the same list of groups at any time. After 100 groups, further kinds are only counted together.
+
+Where an exception was thrown is not always where the problem is: a mod can leave the game's data in a state that makes the game's own code fail later, with no mod code on the stack. So the lines name the mods involved and do not blame any of them. RuntimeOCD catches nothing, so every exception behaves as it would without RuntimeOCD. Exceptions logged while mods that load before it initialize are not grouped.
+
+### Repeated errors in the game log
+
+RuntimeOCD keeps one repeating error from filling the game log, so the log stays small enough to share and read. The game writes every error in full each time it happens, and a broken window or zombie can cause one on every frame: in one player's log, a single error took up 20 of its 21 MB.
+
+With `LimitRepeatedErrors` on, the first 10 identical copies of an exception, error or warning are written as usual. After that they are only counted, and about once a minute a line says how often it came back:
+
+    Exception group 2 keeps repeating. From here on its repeats are counted, not written to this log, with a line about every minute while it goes on.
+    Exception group 2 repeated 1940 times in the last 60 seconds (1950 in total).
+
+Exceptions of one group whose text changes each time, for example because it names a different entity, are written 50 times before they are counted. The F1 console still shows every error, and the counts in `ocd exceptions` stay complete. If the game crashes, only the count since the last such line is lost.
+
+Ordinary log lines are never left out. Errors logged before the game has loaded its mods, and lines that a mod or the engine writes without the game's or Unity's log functions, are not limited. Turn the setting off when you need every copy with its exact time, for example while you work on a mod.
 
 ### Which mods cause short freezes
 
@@ -187,6 +208,7 @@ Settings are read from `settings.json` in the `RuntimeOCD` folder inside the gam
 | `FixAddBuffEarlyReturn` | `true`, `false` | `true` |
 | `FixSetScaleColliders` | `true`, `false` | `true` |
 | `FixBuffTagCopies` | `true`, `false` | `true` |
+| `LimitRepeatedErrors` | `true`, `false` | `true` |
 
 `WhenModsChange` makes a new report only when the load order, a mod's version, any mod's config XML, `Localization.csv` or DLLs, the mods that did not load, the game's version, the Gears settings, `HarmonyConflicts` or `acknowledged.txt` changed since the last report. `HarmonyConflicts` decides which Harmony overlaps the report lists: `Risky` lists Stacked Rewrite, Contested Result and Bypassed Rewrite entries, `All` adds Shared Method entries, and `Off` lists none. Explanations of failed code lookups need no setting. A setting with an invalid value keeps its default, and the game log names the setting.
 
@@ -200,7 +222,7 @@ Reports are Markdown files in a `RuntimeOCD_reports` folder next to the game's o
 - `changes.md`: the entries that are new since the last report and those that were resolved, by kind and config file. "The last report" is the last one for a different mod list, game version or settings, so a report written again for the same setup keeps showing the changes since the setup last changed.
 - `full_report.md`: the summary, the changes and every entry, in one file to share as a single attachment.
 - `full_report.html`: the same as a web page, for anyone without a Markdown viewer. It is self-contained and loads nothing, so any browser opens it from disk.
-- `report.json`: every entry for other tools, with its id, kind, severity, config file, mods, targets and text, how many of its conflicts are new, whether it is an expected interaction or acknowledged, and whether it is a copy RuntimeOCD removed as identical; also the game version, the mods in load order and the mods that did not load. Each loaded mod has its version, whether it was added or updated since the last report, its folder, whether it has code, and the mods whose code its own code was built against.
+- `report.json`: every entry for other tools, with its id, kind, severity, config file, mods, targets and text, how many of its conflicts are new, whether it is an expected interaction or acknowledged, and whether it is a copy RuntimeOCD removed as identical; also the game version, the mods in load order and the mods that did not load. Each loaded mod has its display name, its version, whether it was added or updated since the last report, its folder, whether it has code, and the mods whose code its own code was built against.
 - `by kind/`: one file per kind of entry that has any, named so that sorting by name puts the most severe first (`1 Critical - Load Stopper.md`, `2 High - Removal.md`, ...). Each lists its entries by config file and names the mod behind each one.
 - `by mod/`: one file per mod involved. It starts with the other mods that acted on that mod's work (see below), then lists every entry the mod is part of, by config file.
 - `garbage_report.md`: the result of the last `ocd garbage` recording, if there was one.
@@ -225,7 +247,7 @@ Once you have reviewed an entry and found it fine, you can stop seeing it: add i
 
 Lists in the console show at most 15 lines, then how many more there are and where to find them: the reports have every entry, and the game log explains every exception group.
 
-- `ocd status`: settings in use, where the settings, reports and acknowledged entries are, features that could not be turned on or stopped after an error, and the game methods RuntimeOCD patches
+- `ocd status`: settings in use, where the settings, reports and acknowledged entries are, the warning about two versions of Harmony if there is one, features that could not be turned on or stopped after an error, and the game methods RuntimeOCD patches
 - `ocd report`: a digest of the last report (entries by severity and kind, and the mods with the most severe entries), where the reports are, and the paths of `full_report.html` and `summary.md`
 - `ocd patches` / `ocd patches all`: Stacked Rewrite, Contested Result and Bypassed Rewrite entries as they are now / also Shared Method entries, one line per method with the mods involved
 - `ocd lookups`: code lookups that found nothing, and patches that failed or were skipped, since the game started, with the mod that asked

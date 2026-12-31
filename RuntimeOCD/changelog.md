@@ -1,3 +1,9 @@
+# RuntimeOCD 2.4.1
+
+- Improved: The line about a new exception now names the entity it came from when that is known, such as npcTraderJen. That often points to the mod that changed the entity, even when none of its code was involved in the error.
+- Improved: The warning about two mixed versions of Harmony now says that mods and parts of the game can break in all sorts of ways, instead of naming a single symptom.
+
+
 # RuntimeOCD 2.4.0
 
 - New feature: One repeating error can no longer fill the game log, so logs stay small enough to share. The first 10 identical copies of an exception, error or warning are written. After that they are only counted, and about once a minute a line says how often the error came back. Exceptions of the same kind whose text changes each time are written 50 times before they are counted. The F1 console still shows every error. On by default (LimitRepeatedErrors in settings.json).
