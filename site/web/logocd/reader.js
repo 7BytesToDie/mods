@@ -461,7 +461,6 @@ class LogReader {
     const has = (g, what) => what.test(g.text) || g.body.some(l => what.test(l));
     const clash = groups.filter(g => has(g, CLASH)).sort((a, b) => a.line - b.line);
     const paths = thrown.filter(g => !g.used && has(g, PATHS));
-    const lost = 'The game\'s pathfinding did not start either, so zombies stand still instead of coming for you.';
     const {mixed} = this;
     if (!clash.length && !mixed) return [...this.pathfinding(paths), ...this.bepInEx()];
 
@@ -475,12 +474,13 @@ class LogReader {
     const others = known ? mixed.from.filter(x => x !== 'BepInEx') : blamed ? [] : this.harmonies.slice(0, 8).map(m => `[${m}]`);
     const from = bracketed(others.join(' ')), unused = blamed && bep?.severity === 'high', stuck = paths.length > 0 || !!mixed?.stuck;
     const first = [mixed, ...clash].filter(Boolean).sort((a, b) => a.line - b.line)[0], source = paths[0] || clash[0];
+    const broken = 'It got mixed up with the version that comes with the game, so mods and parts of the game can break in all sorts of ways.';
     const text = [], todo = [];
-    if (blamed) text.push(`BepInEx${this.bepinex?.version ? ` ${this.bepinex.version}` : ''}, another mod loader, starts before the game and brings its own version of Harmony, the tool that mods use to change the game's code. The version that comes with the game no longer works properly next to it, so mods fail in many places.`);
-    else text.push(`Mods use Harmony to change the game's code. ${clash.length ? 'Parts of the version that comes with the game are missing, because another version was loaded before it. Mods then fail in many places.' : 'Another version was loaded than the one that comes with the game, so mods that need the game\'s version can fail.'}`);
-    if (mixed?.loaded) text.push(`The game comes with version ${mixed.own}. RuntimeOCD also found ${mixed.loaded}.`);
+    if (blamed) text.push(`BepInEx${this.bepinex?.version ? ` ${this.bepinex.version}` : ''}, another mod loader, starts before the game and brings its own version of Harmony, the tool that mods use to change the game's code. ${broken}`);
+    else text.push(`Mods use Harmony to change the game's code. ${clash.length || stuck ? broken.replace(/^It/, 'Another version') : 'Another version was loaded instead of the one that comes with the game, so mods that need the game\'s version can fail.'}`);
+    if (mixed?.loaded) text.push(`The game comes with version ${mixed.own}. RuntimeOCD also found other versions of Harmony's files: ${mixed.loaded}.`);
     if (others.length) text.push(known ? `${blamed ? 'Another version also' : 'The other version'} came from ${joined(others)}.` : `These mods bring a Harmony of their own: ${joined(others)}.`);
-    if (stuck) text.push(lost);
+    if (paths.length) text.push('In this log, the game\'s pathfinding did not start.');
     if (unused) text.push('BepInEx found no plugins to load, so nothing here seems to need it. It is often left over from an overhaul such as Undead Legacy.');
     if (from.length) todo.push(`Update or remove ${joined(from.map(m => `[${m}]`))}.`);
     else if (others.length) todo.push('Remove the files named here.');
@@ -517,7 +517,7 @@ class LogReader {
     }];
     return [{
       ...finding, severity: 'high', title: 'BepInEx is installed, but nothing uses it',
-      text: `${name}, another mod loader, started with the game and found no plugins to load. It is often left over from an overhaul such as Undead Legacy. Leftovers like this can break other mods: zombies that stand still but can still hit you are one known result.`,
+      text: `${name}, another mod loader, started with the game and found no plugins to load. It is often left over from an overhaul such as Undead Legacy. Leftovers like this can break mods.`,
       todo: REMOVE_BEPINEX,
     }];
   }

@@ -200,7 +200,8 @@ test('blames BepInEx when its Harmony gets in the way, with or without plugins',
     second = 0;
     const r = read([...bepinex(`[Info   :   BepInEx] ${plugins}`), ...start(), ...mixed]);
     assert.deepEqual(r.findings.map(f => [f.kind, f.severity]), [['harmony', 'critical']]);
-    assert.match(r.findings[0].text, /^BepInEx 5\.0\.0\.0,.*zombies stand still/);
+    assert.match(r.findings[0].text, /^BepInEx 5\.0\.0\.0,.*pathfinding did not start/);
+    assert.doesNotMatch(r.findings[0].text, /zombies/);
     assert.deepEqual(r.findings[0].errors, ['[AlphaMod]']);
     assert.equal(/If you do not play an overhaul/.test(r.findings[0].todo), needed);
   }
@@ -213,13 +214,14 @@ test('finds two versions of Harmony without BepInEx', () => {
 });
 
 const warned = (from, loaded, rest) => at('WRN', `[RuntimeOCD] Two versions of Harmony are mixed up. Mods use Harmony to change the game's code. The game comes with version 9.0.0.0, but another version was loaded too${from}: ${loaded}. ${rest}`);
-const stands = "Mods can fail in many places, and the game's pathfinding cannot start, so zombies stand still. BepInEx is another mod loader.";
+const stands = "Mods and parts of the game can break in all sorts of ways, and the game's pathfinding cannot start. BepInEx is another mod loader.";
 test('shows RuntimeOCD\'s warning about BepInEx as the one Harmony finding', () => {
   for (const errors of [[], mixed]) {
     second = 0;
     const r = read([...bepinex('[Info   :   BepInEx] 0 plugins to load'), ...start(), ...warned(', from BepInEx', '0Harmony 2.0.0.0, MonoMod.Utils 3.0.0.1', stands), ...errors]);
     assert.deepEqual(r.findings.map(f => [f.kind, f.severity, f.title]), [['harmony', 'critical', 'BepInEx is breaking your mods']]);
-    assert.match(r.findings[0].text, /version 9\.0\.0\.0\. RuntimeOCD also found 0Harmony 2\.0\.0\.0, MonoMod\.Utils 3\.0\.0\.1\..*zombies stand still/);
+    assert.match(r.findings[0].text, /version 9\.0\.0\.0\. RuntimeOCD also found other versions of Harmony's files: 0Harmony 2\.0\.0\.0, MonoMod\.Utils 3\.0\.0\.1\./);
+    assert.equal(/pathfinding did not start/.test(r.findings[0].text), errors.length > 0);
     assert.deepEqual([r.ocd.other, r.warnings], [[], []]);
   }
 });
