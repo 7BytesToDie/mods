@@ -1,3 +1,13 @@
+# No Blurry Textures 1.4.0
+
+- New feature: Textures that a mod author left uncompressed are now compressed in the copies this mod makes, so they take about a quarter of the video memory. This covers textures of 512 pixels or more that are shown on models. Making these copies takes longer than before, and the original files are still never changed.
+- New feature: Mods that load their assets through Addressables, Unity's newer way of packing them, are now covered too. Before, their textures were left as they were.
+- New feature: Mods packed with LZMA, a compression that is small but slow to open, now get a copy that opens faster, even when their textures are fine. These copies take more disk space than the originals, and none are made when the disk is nearly full.
+- Improved: "nbt mods" and the stats file now also list each mod's uncompressed textures and their size.
+- Improved: When a mod no longer needs a copy, for example because its author fixed the textures, the old copy is now deleted.
+- Changed: All copies are made again once after this update. This happens in the background the first time you play, and the new copies are used from the next launch.
+
+
 # No Blurry Textures 1.3.1
 
 - Improved: Taking a mod out and putting it back no longer means that its textures have to be prepared again. The prepared copies are now kept for 30 days after a mod was last seen, or until the disk space is needed.
